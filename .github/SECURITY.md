@@ -2,7 +2,9 @@
 
 ## Supported Versions
 
-Only the latest released version and the `development` branch are supported with security updates.
+Development takes place in the `main` branch. Released versions are marked with Git tags.
+
+Only the latest released version and the `main` branch are supported with security updates.
 
 We only support the use of our software in [currently maintained PHP versions](https://www.php.net/supported-versions) meeting the minimum PHP version requirements expressed in the software's `compose.json` file. Use with unsupported (End of Life) versions of PHP is not supported. 
 
