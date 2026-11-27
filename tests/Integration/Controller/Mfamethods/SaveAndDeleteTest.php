@@ -13,12 +13,13 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Mfamethods;
 use Akeeba\Panopticon\Library\MultiFactorAuth\Plugin\TOTP;
+use Akeeba\Panopticon\Model\Mfa;
 use Akeeba\Panopticon\Tests\Integration\Controller\AbstractControllerIntegrationTestCase;
 use Akeeba\Panopticon\Tests\Integration\Controller\RedirectCaptureTrait;
 use OTPHP\TOTP as OtpTotp;
 
 /**
- * Mfamethods::save() with an empty title.
+ * Mfamethods::save() with an empty title, and the fallback redirect of Mfamethods::delete().
  */
 class SaveAndDeleteTest extends AbstractControllerIntegrationTestCase
 {
@@ -87,5 +88,36 @@ class SaveAndDeleteTest extends AbstractControllerIntegrationTestCase
 		)->loadResult();
 
 		$this->assertSame($this->container->language->text('PANOPTICON_MFA_TOTP_LBL_DISPLAYEDAS'), $title);
+	}
+
+	public function testDeleteFallbackRedirectPointsToTheUserEditPage(): void
+	{
+		/** @var Mfa $record */
+		$record = $this->container->mvcFactory->makeTempModel('Mfa');
+		$record->save(
+			[
+				'user_id' => $this->userId,
+				'title'   => 'Test',
+				'method'  => 'totp',
+				'default' => 0,
+				'options' => json_encode(['totp_secret' => self::TOTP_SECRET]),
+			]
+		);
+
+		$controller = $this->dispatch(
+			Mfamethods::class, 'delete', [
+				'view'    => 'mfamethods',
+				'task'    => 'delete',
+				'user_id' => $this->userId,
+				'id'      => (int) $record->id,
+			]
+		);
+
+		$target = (string) $this->pendingRedirect($controller);
+
+		$this->assertStringContainsString('view=users', $target);
+		$this->assertStringContainsString('task=edit', $target);
+		$this->assertMatchesRegularExpression('/[?&]id=' . $this->userId . '(&|$)/', $target);
+		$this->assertStringNotContainsString('id==', $target);
 	}
 }

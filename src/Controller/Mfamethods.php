@@ -381,7 +381,7 @@ class Mfamethods extends Controller
 
 		// Redirect
 		$url       = $this->container->router->route(
-			'index.php?view=users&task=edit&id==' . $user_id, false
+			'index.php?view=users&task=edit&id=' . $user_id, false
 		);
 		$returnURL = $this->input->getBase64('returnurl', '');
 		$url       = ReturnUrl::fromBase64($returnURL, $url);
