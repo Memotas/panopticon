@@ -350,9 +350,9 @@ trait AkeebaBackupIntegrationTrait
 					(array) $this->getConfig()->get('extensions.list'),
 					fn(bool $carry, object $item) => $carry ||
 					                                 (
-						                                 $item->type === 'package'
-						                                 && in_array($item->element, ['pkg_akeebabackup', 'pkg_akeeba', 'com_akeebabackup', 'com_akeeba'])
-						                                 && (!$onlyProfessional || str_contains(strtolower($item->description), 'professional'))
+						                                 ($item->type ?? null) === 'package'
+						                                 && in_array($item->element ?? null, ['pkg_akeebabackup', 'pkg_akeeba', 'com_akeebabackup', 'com_akeeba'])
+						                                 && (!$onlyProfessional || str_contains(strtolower($item->description ?? ''), 'professional'))
 					                                 ),
 					false
 				);
@@ -363,9 +363,9 @@ trait AkeebaBackupIntegrationTrait
 				(array) $this->getConfig()->get('extensions.list'),
 				fn(bool $carry, object $item) => $carry ||
 				                                 (
-					                                 $item->type === 'package'
-					                                 && in_array($item->element, ['pkg_akeebabackup', 'pkg_akeeba'])
-					                                 && (!$onlyProfessional || $item->downloadkey?->supported)
+					                                 ($item->type ?? null) === 'package'
+					                                 && in_array($item->element ?? null, ['pkg_akeebabackup', 'pkg_akeeba'])
+					                                 && (!$onlyProfessional || ($item->downloadkey->supported ?? false))
 				                                 ),
 				false
 			);
@@ -377,9 +377,9 @@ trait AkeebaBackupIntegrationTrait
 				(array) $this->getConfig()->get('extensions.list'),
 				fn(bool $carry, object $item) => $carry ||
 				                                 (
-					                                 $item->type === 'plugin'
-					                                 && $item->element === 'akeebabackupwp.php'
-					                                 && (!$onlyProfessional || str_contains(strtolower($item->name), 'professional'))
+					                                 ($item->type ?? null) === 'plugin'
+					                                 && ($item->element ?? null) === 'akeebabackupwp.php'
+					                                 && (!$onlyProfessional || str_contains(strtolower($item->name ?? ''), 'professional'))
 				                                 ),
 				false
 			);
@@ -1048,9 +1048,9 @@ trait AkeebaBackupIntegrationTrait
 		$backupRecordID = 0;
 		$archive        = '';
 
-		if ($data->body?->status != 200)
+		if (($data->body->status ?? null) != 200)
 		{
-			throw new RemoteError('Error ' . $data->body->status . ": " . $data->body->data);
+			throw new RemoteError('Error ' . ($data->body->status ?? '') . ": " . ($data->body->data ?? ''));
 		}
 
 		if (isset($data->body->data->BackupID))
