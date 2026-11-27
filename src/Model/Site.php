@@ -1085,14 +1085,14 @@ class Site extends DataModel
 		}
 
 		$extension = $extensions[$extensionId];
-		$dlKeyInfo = $extension?->downloadkey;
+		$dlKeyInfo = $extension->downloadkey ?? null;
 
-		if ($dlKeyInfo?->supported !== true || !is_array($dlKeyInfo?->updatesites) || empty($dlKeyInfo?->updatesites))
+		if (($dlKeyInfo->supported ?? null) !== true || !is_array($dlKeyInfo->updatesites ?? null) || empty($dlKeyInfo->updatesites))
 		{
 			throw new RuntimeException(
 				sprintf(
 					'Extension #%d (%s) in site #%d (%s) does not support Download Keys', $extensionId,
-					$extension->description, $this->getId(), $this->name
+					$extension->description ?? '', $this->getId(), $this->name
 				)
 			);
 		}
