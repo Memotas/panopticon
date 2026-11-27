@@ -29,6 +29,17 @@ $favIcon = $this->site->getFavicon(asDataUrl: true, onlyIfCached: true);
     <span class="flex-grow-1">{{{ $this->site->name }}}</span>
 </h3>
 
+@if($this->siteUnreachable)
+    <div class="alert alert-danger" id="pnp-overrides-unreachable">
+        <h4 class="alert-heading">
+            @lang('PANOPTICON_SITES_ERR_CONNECTION_ERROR')
+        </h4>
+        <p class="mb-0">
+            @lang('PANOPTICON_SITES_LBL_REFRESH_AND_RETRY')
+        </p>
+    </div>
+@endif
+
 <form action="@route('index.php?view=overrides')" method="post" name="adminForm" id="adminForm">
     <table class="table table-striped pnp-stacked align-middle" id="adminList" role="table">
         <caption class="visually-hidden">

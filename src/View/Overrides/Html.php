@@ -14,13 +14,23 @@ use Akeeba\Panopticon\Model\Site;
 use Akeeba\Panopticon\View\Trait\CrudTasksTrait;
 use Awf\Mvc\DataView\Html as BaseHtmlView;
 use Awf\Pagination\Pagination;
+use Awf\Utils\Collection;
 use Awf\Utils\Template;
+use GuzzleHttp\Exception\ConnectException;
 
 class Html extends BaseHtmlView
 {
 	use CrudTasksTrait;
 
 	public Site $site;
+
+	/**
+	 * Set when the remote site could not be reached while loading the list.
+	 *
+	 * @var   bool
+	 * @since 2.5.0
+	 */
+	public bool $siteUnreachable = false;
 
 	public function onBeforeBrowse()
 	{
@@ -39,9 +49,19 @@ class Html extends BaseHtmlView
 
 		$this->getModel()->setSite($this->site);
 
-		if (!parent::onBeforeBrowse())
+		try
 		{
-			return false;
+			if (!parent::onBeforeBrowse())
+			{
+				return false;
+			}
+		}
+		catch (ConnectException)
+		{
+			// The site is down or unreachable. Render the page with an error alert instead of an HTTP 500.
+			$this->siteUnreachable = true;
+			$this->items           = new Collection();
+			$this->itemsCount      = 0;
 		}
 
 		$this->lists->limitStart = $this->getModel()->getState('limitstart', 0);

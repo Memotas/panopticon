@@ -3273,6 +3273,11 @@ msgctxt "PANOPTICON_SITES_ERR_CONNECTION_ERROR"
 msgid "Could not connect to the remote site."
 msgstr "Uzak siteye bağlanılamadı."
 
+#, phpformat
+msgctxt "PANOPTICON_SITES_LBL_REFRESH_AND_RETRY"
+msgid "Go back to the site\'s page, make sure the site is reachable, refresh the site information, then try again."
+msgstr "Sitenin sayfasına geri dönün, sitenin erişilebilir olduğundan emin olun, site bilgilerini yenileyin ve yeniden deneyin."
+
 msgctxt "PANOPTICON_SITES_TABLE_COMMENT"
 msgid "Table of sites known to Panopticon"
 msgstr "Panopticon tarafından bilinen sitelerin tablosu"
