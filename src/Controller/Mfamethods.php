@@ -247,7 +247,7 @@ class Mfamethods extends Controller
 		if (empty($title))
 		{
 			$method = $model->getMethod($record->method);
-			$title  = $method['display'];
+			$title  = $method->display;
 		}
 
 		// Update the record's "default" flag

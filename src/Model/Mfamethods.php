@@ -7,6 +7,7 @@
 
 namespace Akeeba\Panopticon\Model;
 
+use Akeeba\Panopticon\Library\MultiFactorAuth\DataShape\MethodDescriptor;
 use Akeeba\Panopticon\Library\MultiFactorAuth\Helper;
 use Akeeba\Panopticon\Library\User\User;
 use Awf\Mvc\Model;
@@ -147,21 +148,23 @@ class Mfamethods extends Model
 	 *
 	 * @param   string  $method  The method to retrieve.
 	 *
-	 * @return  array
+	 * @return  MethodDescriptor
 	 * @since   1.0.0
 	 */
-	public function getMethod(string $method): array
+	public function getMethod(string $method): MethodDescriptor
 	{
 		if (!$this->methodExists($method))
 		{
-			return [
-				'name'          => $method,
-				'display'       => '',
-				'shortinfo'     => '',
-				'image'         => '',
-				'canDisable'    => true,
-				'allowMultiple' => true,
-			];
+			return new MethodDescriptor(
+				[
+					'name'          => $method,
+					'display'       => '',
+					'shortinfo'     => '',
+					'image'         => '',
+					'canDisable'    => true,
+					'allowMultiple' => true,
+				]
+			);
 		}
 
 		return $this->mfaMethods[$method];
@@ -344,13 +347,15 @@ class Mfamethods extends Model
 		}
 
 		// We also need to add the backup codes method
-		$this->mfaMethods['backupcodes'] = [
-			'name'          => 'backupcodes',
-			'display'       => $this->getLanguage()->text('PANOPTICON_MFA_LBL_BACKUPCODES'),
-			'shortinfo'     => $this->getLanguage()->text('PANOPTICON_MFA_LBL_BACKUPCODES_DESCRIPTION'),
-			'image'         => 'media/mfa/images/emergency.svg',
-			'canDisable'    => false,
-			'allowMultiple' => false,
-		];
+		$this->mfaMethods['backupcodes'] = new MethodDescriptor(
+			[
+				'name'          => 'backupcodes',
+				'display'       => $this->getLanguage()->text('PANOPTICON_MFA_LBL_BACKUPCODES'),
+				'shortinfo'     => $this->getLanguage()->text('PANOPTICON_MFA_LBL_BACKUPCODES_DESCRIPTION'),
+				'image'         => 'media/mfa/images/emergency.svg',
+				'canDisable'    => false,
+				'allowMultiple' => false,
+			]
+		);
 	}
 }
