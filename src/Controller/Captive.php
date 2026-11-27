@@ -9,6 +9,7 @@ namespace Akeeba\Panopticon\Controller;
 
 defined('AKEEBA') || die;
 
+use Akeeba\Panopticon\Library\Security\ReturnUrl;
 use Akeeba\Panopticon\Controller\Trait\ACLTrait;
 use Akeeba\Panopticon\Model\Backupcodes;
 use Awf\Container\Container;
@@ -204,7 +205,7 @@ class Captive extends Controller
 		$return_url = $sessionSegment->get('com_loginguard.return_url', '');
 
 		// If the return URL is not set or not inside this site redirect to the site's front page
-		if (empty($return_url) || !Uri::isInternal($return_url))
+		if (empty($return_url) || !ReturnUrl::isSafe((string) $return_url))
 		{
 			$return_url = Uri::base();
 		}

@@ -9,9 +9,9 @@ namespace Akeeba\Panopticon\Controller;
 
 defined('AKEEBA') || die;
 
+use Akeeba\Panopticon\Library\Security\ReturnUrl;
 use Akeeba\Panopticon\Model\Loginfailures;
 use Awf\Mvc\Controller;
-use Awf\Uri\Uri;
 use Awf\User\Exception\InvalidUser;
 use Exception;
 use Psr\Log\LoggerInterface;
@@ -173,20 +173,8 @@ class Login extends Controller
 
 		$url = $this->input->getBase64('return', '');
 
-		try
-		{
-			$url = base64_decode($url) ?: null;
-		}
-		catch (Throwable)
-		{
-			$url = null;
-		}
+		$url = ReturnUrl::fromBase64($url, '');
 
-		if (empty($url) || !Uri::isInternal($url))
-		{
-			return null;
-		}
-
-		return $url;
+		return $url === '' ? null : $url;
 	}
 }

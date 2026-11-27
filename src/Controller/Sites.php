@@ -18,6 +18,7 @@ use Akeeba\Panopticon\Exception\SiteConnectionException;
 use Akeeba\Panopticon\Library\Enumerations\CMSType;
 use Akeeba\Panopticon\Library\Queue\QueueInterface;
 use Akeeba\Panopticon\Library\Queue\QueueTypeEnum;
+use Akeeba\Panopticon\Library\Security\ReturnUrl;
 use Akeeba\Panopticon\Library\Task\Status;
 use Akeeba\Panopticon\Model\Exception\AkeebaBackupCannotConnectException;
 use Akeeba\Panopticon\Model\Exception\AkeebaBackupIsNotPro;
@@ -35,7 +36,6 @@ use Akeeba\Panopticon\View\Sites\Html;
 use Awf\Inflector\Inflector;
 use Awf\Mvc\DataController;
 use Awf\Registry\Registry;
-use Awf\Uri\Uri;
 use Exception;
 use GuzzleHttp\Exception\GuzzleException;
 use RuntimeException;
@@ -413,17 +413,7 @@ class Sites extends DataController
 			// Whatever
 		}
 
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		if (empty($returnUri))
 		{
@@ -464,17 +454,7 @@ class Sites extends DataController
 			$message = $this->getLanguage()->sprintf('PANOPTICON_SITE_ERR_REFRESHED_FAILED', $e->getMessage());
 		}
 
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		if (empty($returnUri))
 		{
@@ -517,17 +497,7 @@ class Sites extends DataController
 			);
 		}
 
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		if (empty($returnUri))
 		{
@@ -587,17 +557,7 @@ class Sites extends DataController
 			$message = $this->getLanguage()->sprintf('PANOPTICON_SITE_ERR_JUPDATE_SCHEDULE_FAILED', $e->getMessage());
 		}
 
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		if (empty($returnUri))
 		{
@@ -662,17 +622,7 @@ class Sites extends DataController
 			$message = $this->getLanguage()->sprintf('PANOPTICON_SITE_ERR_JUPDATE_UNSCHEDULE_FAILED', $e->getMessage());
 		}
 
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		if (empty($returnUri))
 		{
@@ -730,17 +680,7 @@ class Sites extends DataController
 			);
 		}
 
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		if (empty($returnUri))
 		{
@@ -809,17 +749,7 @@ class Sites extends DataController
 			);
 		}
 
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		if (empty($returnUri))
 		{
@@ -888,17 +818,7 @@ class Sites extends DataController
 			);
 		}
 
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		if (empty($returnUri))
 		{
@@ -958,17 +878,7 @@ class Sites extends DataController
 			);
 		}
 
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		if (empty($returnUri))
 		{
@@ -1155,17 +1065,7 @@ class Sites extends DataController
 			$message = $this->getLanguage()->sprintf('PANOPTICON_SITE_ERR_WPUPDATE_SCHEDULE_FAILED', $e->getMessage());
 		}
 
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		if (empty($returnUri))
 		{
@@ -1230,17 +1130,7 @@ class Sites extends DataController
 			$message = $this->getLanguage()->sprintf('PANOPTICON_SITE_ERR_WPUPDATE_UNSCHEDULE_FAILED', $e->getMessage());
 		}
 
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		if (empty($returnUri))
 		{
@@ -1300,17 +1190,7 @@ class Sites extends DataController
 			);
 		}
 
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		if (empty($returnUri))
 		{
@@ -1462,13 +1342,9 @@ class Sites extends DataController
 		{
 			// Redirect on error
 			$customURL = (string) $this->input->getBase64('returnurl', '');
-			$customURL = $customURL !== '' ? (string) @base64_decode($customURL) : '';
 
 			// Never redirect to another site, e.g. a phishing page.
-			if ($customURL !== '' && !Uri::isInternal($customURL))
-			{
-				$customURL = '';
-			}
+			$customURL = ReturnUrl::fromBase64($customURL, '');
 
 			$router = $this->container->router;
 			$url    = !empty($customURL)

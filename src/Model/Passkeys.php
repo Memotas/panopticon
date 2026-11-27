@@ -11,6 +11,7 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Library\Passkey\Authentication;
 use Akeeba\Panopticon\Library\Passkey\CredentialRepository;
+use Akeeba\Panopticon\Library\Security\ReturnUrl;
 use Akeeba\Panopticon\Library\User\User;
 use Awf\Container\Container;
 use Awf\Mvc\Model;
@@ -338,14 +339,10 @@ final class Passkeys extends Model
 
 		// Retrieve data from the request
 		$returnUrl ??= base64_encode((string) $session->get('passkey.returnUrl', Uri::current()));
-		$returnUrl = base64_decode($returnUrl);
 
 		// For security reasons the post-login redirection URL must be internal to the site.
-		if (!Uri::isInternal($returnUrl))
-		{
-			// If the URL wasn't an internal redirect to the site's root.
-			$returnUrl = Uri::base();
-		}
+		// If the URL wasn't an internal redirect to the site's root.
+		$returnUrl = ReturnUrl::fromBase64($returnUrl, Uri::base());
 
 		// Get the return URL
 		$session->set('passkey.returnUrl', $returnUrl);

@@ -10,13 +10,13 @@ namespace Akeeba\Panopticon\Controller;
 
 use Akeeba\Panopticon\Controller\Trait\ACLTrait;
 use Akeeba\Panopticon\Library\Enumerations\CMSType;
+use Akeeba\Panopticon\Library\Security\ReturnUrl;
 use Akeeba\Panopticon\Library\Task\Status;
 use Akeeba\Panopticon\Model\Site;
 use Akeeba\Panopticon\Model\Task;
 use Akeeba\Panopticon\Task\Trait\EnqueueJoomlaUpdateTrait;
 use Akeeba\Panopticon\Task\Trait\EnqueueWordPressUpdateTrait;
 use Awf\Mvc\DataController;
-use Awf\Uri\Uri;
 
 defined('AKEEBA') || die;
 
@@ -54,17 +54,7 @@ class Coreupdates extends DataController
 		$this->csrfProtection();
 
 		// Prepare the return URL before doing anything else
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		$returnUri = $returnUri ?: $this->getContainer()->router->route('index.php?view=coreupdates');
 
@@ -142,17 +132,7 @@ class Coreupdates extends DataController
 		$this->csrfProtection();
 
 		// Prepare the return URL before doing anything else
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		$returnUri = $returnUri ?: $this->getContainer()->router->route('index.php?view=coreupdates');
 
