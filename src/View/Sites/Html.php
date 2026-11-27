@@ -790,6 +790,10 @@ class Html extends DataViewHtml
 
 		$this->addTooltipJavaScript();
 
+		$document->lang('PANOPTICON_SITE_LBL_AJAX_FAILED');
+		$document->lang('PANOPTICON_SITE_LBL_AJAX_DONE');
+		$document->lang('PANOPTICON_APP_LBL_MESSAGE_CLOSE');
+
 		$document->addScriptOptions(
 			'akeebabackup', [
 				'enqueue' => $router->route(

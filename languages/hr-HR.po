@@ -6329,6 +6329,16 @@ msgid "Edit site to edit notes"
 msgstr "Uredite web-mjesto za uređivanje bilješki"
 
 #, phpformat
+msgctxt "PANOPTICON_SITE_LBL_AJAX_FAILED"
+msgid "The action could not be completed. Please reload the page and try again."
+msgstr "Radnju nije bilo moguće dovršiti. Ponovno učitajte stranicu i pokušajte ponovno."
+
+#, phpformat
+msgctxt "PANOPTICON_SITE_LBL_AJAX_DONE"
+msgid "Done."
+msgstr "Gotovo."
+
+#, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_TITLE"
 msgid "System Configuration"
 msgstr "Konfiguracija sustava"
