@@ -112,8 +112,12 @@ class Selfupdate extends Controller
 
 			$this->setRedirect(
 				$url,
-				$this->getLanguage()->text('PANOPTICON_SELFUPDATE_ERR_DOWNLOADFAILED') . ' ' . $e->getMessage()
+				$this->getLanguage()->text('PANOPTICON_SELFUPDATE_ERR_DOWNLOADFAILED') . ' ' . $e->getMessage(),
+				'error'
 			);
+
+			// Stop at the failed step; do not redirect on to the next one.
+			return;
 		}
 
 		$this->container->segment->setFlash('selfupdate.localfile', $targetFile);
@@ -155,8 +159,12 @@ class Selfupdate extends Controller
 
 			$this->setRedirect(
 				$url,
-				$this->getLanguage()->text('PANOPTICON_SELFUPDATE_ERR_EXTRACTFAILED') . ' ' . $e->getMessage()
+				$this->getLanguage()->text('PANOPTICON_SELFUPDATE_ERR_EXTRACTFAILED') . ' ' . $e->getMessage(),
+				'error'
 			);
+
+			// Stop at the failed step; do not redirect on to the next one.
+			return;
 		}
 
 		$token = $this->container->session->getCsrfToken()->getValue();
@@ -185,8 +193,12 @@ class Selfupdate extends Controller
 
 			$this->setRedirect(
 				$url,
-				$this->getLanguage()->text('PANOPTICON_SELFUPDATE_ERR_POSTINSTALLFAILED') . ' ' . $e->getMessage()
+				$this->getLanguage()->text('PANOPTICON_SELFUPDATE_ERR_POSTINSTALLFAILED') . ' ' . $e->getMessage(),
+				'error'
 			);
+
+			// Stop at the failed step; do not redirect on to the next one.
+			return;
 		}
 
 		$url = $this->container->router->route('index.php?view=selfupdate');

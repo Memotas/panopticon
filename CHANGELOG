@@ -14,6 +14,7 @@ Akeeba Panopticon 2.5.0
 # [HIGH] JSON API: task `params.sites` is limited to sites the user administers; `initiating_user` is forced to the caller [gh-1089]
 # [HIGH] Extension installation tasks re-check that the initiating user may install on each site before running [gh-1089]
 # [MEDIUM] `selfupdate:cleanup` left all tasks paused instead of resuming them
+# [MEDIUM] Self-update: a failed download, extraction or post-install step was shown as info and the update went on
 # [MEDIUM] Listing or deleting items failed with SQL error 1064 when the table name prefix contained a hyphen
 # [LOW] Self-update: the success message was never shown after an update
 # [LOW] Extensions: sorting by Site did nothing
