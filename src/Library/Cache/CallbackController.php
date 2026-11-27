@@ -42,9 +42,14 @@ class CallbackController
 	 * contract object instead. However, this is only available for Symfony Cache objects, not generic PSR-6 cache
 	 * pools.
 	 *
+	 * **IMPORTANT!** You MUST supply an explicit `$id` when the callback is a closure. This includes the first-class
+	 * callable syntax, e.g. `$this->foo(...)`. A closure has nothing which identifies it from one request to the next,
+	 * therefore a key generated for it could be shared with an unrelated closure, returning the wrong cached data.
+	 *
 	 * @param   callable                          $callback      The callback to call if there is no cached data.
 	 * @param   array                             $args          The arguments to the callback.
-	 * @param   string|null                       $id            The cache key. NULL to determine automatically.
+	 * @param   string|null                       $id            The cache key. NULL to determine automatically; this is not allowed
+	 *                                                           when the callback is a closure.
 	 * @param   \DateInterval|\DateTime|int|null  $expiration    Expiration date, or cache lifetime. NULL for global
 	 *                                                           default. 0 to force re-caching regardless of
 	 *                                                           expiration. Integers express seconds.
@@ -56,6 +61,7 @@ class CallbackController
 	 * @return  mixed
 	 * @throws InvalidArgumentException
 	 * @throws CacheException
+	 * @throws \LogicException  If the callback is a closure and no cache key is supplied.
 	 */
 	public function get(
 		callable                         $callback,
@@ -175,12 +181,10 @@ class CallbackController
 
 	protected function makeId(callable $callback, array $args = []): string
 	{
-		// Closures can't be serialized. Instead, we use the object ID.
-		if ($callback instanceof \closure)
+		// Closures can't be told apart across requests, whether passed directly or as [$closure, '__invoke'].
+		if ($callback instanceof \Closure || (\is_array($callback) && $callback[0] instanceof \Closure))
 		{
-			$objectId = spl_object_id($callback);
-
-			return hash('sha1', $objectId . serialize([$args]));
+			throw new \LogicException('You must provide an explicit cache key when the callback is a closure.');
 		}
 
 		if (\is_array($callback) && \is_object($callback[0]))
