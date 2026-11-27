@@ -214,9 +214,13 @@ SVG
 			$totp = \OTPHP\TOTP::generate();
 		}
 
-		// Make sure the code is valid
-		$code = $input->get('code', '000000');
-		$totp->verify($code, null, 15);
+		// Make sure the code is valid. Keep the pending secret in the session so the user can retry with the same QR code.
+		$code = (string) $input->get('code', '000000', 'string');
+
+		if (!$totp->verify($code, null, 15))
+		{
+			throw new \RuntimeException($this->getLanguage()->text('PANOPTICON_MFA_ERR_INVALID_CODE'), 403);
+		}
 
 		$container->segment->set('totp.secret', null);
 
