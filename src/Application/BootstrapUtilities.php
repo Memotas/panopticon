@@ -163,10 +163,12 @@ final class BootstrapUtilities
 		 * - The error_reporting configuration option is set to `maximum`
 		 */
 		if (
-			!self::hasConfiguration()
-			|| (defined('AKEEBADEBUG') && constant('AKEEBADEBUG'))
-			|| self::getInitialConfiguration()->get('debug', false)
-			|| self::getInitialConfiguration()->get('error_reporting', 'default') !== 'maximum'
+			self::shouldUseDebugErrorHandler(
+				self::hasConfiguration(),
+				defined('AKEEBADEBUG') && constant('AKEEBADEBUG'),
+				(bool) self::getInitialConfiguration()->get('debug', false),
+				(string) self::getInitialConfiguration()->get('error_reporting', 'default')
+			)
 		)
 		{
 			$errorHandler->setExceptionHandler(
@@ -176,6 +178,31 @@ final class BootstrapUtilities
 				]
 			);
 		}
+	}
+
+	/**
+	 * Should the exception handler render the full debug page (stack trace, request and session data)?
+	 *
+	 * Yes only when no configuration file is present (initial setup), the AKEEBADEBUG constant is set, the `debug`
+	 * configuration option is enabled, or the `error_reporting` configuration option is `maximum`. In every other
+	 * case the user gets the friendly, non-debug error page.
+	 *
+	 * @param   bool    $hasConfiguration  Is there a configuration file?
+	 * @param   bool    $akeebaDebug       Is the AKEEBADEBUG constant defined and true?
+	 * @param   bool    $debugOption       The value of the `debug` configuration option.
+	 * @param   string  $errorReporting    The value of the `error_reporting` configuration option.
+	 *
+	 * @return  bool
+	 * @since   2.5.0
+	 */
+	public static function shouldUseDebugErrorHandler(
+		bool $hasConfiguration, bool $akeebaDebug, bool $debugOption, string $errorReporting
+	): bool
+	{
+		return !$hasConfiguration
+		       || $akeebaDebug
+		       || $debugOption
+		       || $errorReporting === 'maximum';
 	}
 
 	/**
