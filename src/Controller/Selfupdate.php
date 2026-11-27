@@ -189,10 +189,8 @@ class Selfupdate extends Controller
 			);
 		}
 
-		$url = $this->container->router->route(
-			'index.php?view=selfupdate', $this->getLanguage()->text('PANOPTICON_SELFUPDATE_LBL_SUCCESS')
-		);
+		$url = $this->container->router->route('index.php?view=selfupdate');
 
-		$this->setRedirect($url);
+		$this->setRedirect($url, $this->getLanguage()->text('PANOPTICON_SELFUPDATE_LBL_SUCCESS'), 'success');
 	}
 }
