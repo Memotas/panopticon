@@ -33,7 +33,7 @@ defined('AKEEBA') || die;
 
 <div class="container">
     <p class="info">
-        If you have a paid subscription and would like to get help for an error please print the page into a PDF file. Attach the PDF file to your support request. Do remember to tell us exactly what you were doing when the error occurred.
+		If you are submitting an issue on our GitHub project about this, please print the page into a PDF file. Attach the PDF file to your issue. Do remember to tell us exactly what you were doing when the error occurred.
     </p>
 </div>
 
