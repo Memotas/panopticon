@@ -9,6 +9,7 @@ namespace Akeeba\Panopticon\Controller\Trait;
 
 use Akeeba\Panopticon\Model\Reports;
 use Akeeba\Panopticon\Model\Site;
+use Awf\Text\Text;
 use Awf\Uri\Uri;
 use Exception;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
@@ -331,6 +332,8 @@ trait AkeebaBackupIntegrationTrait
 		$user  = $this->container->userManager->getUser();
 		$db    = $this->container->db;
 
+		$connectionError = null;
+
 		try
 		{
 			$db->lockTable('#__sites');
@@ -347,9 +350,22 @@ trait AkeebaBackupIntegrationTrait
 
 			$this->saveSite(
 				$model,
-				function (Site $model): void
+				function (Site $model) use (&$connectionError): void
 				{
-					$dirty = $model->testAkeebaBackupConnection(true);
+					/**
+					 * Ask for exceptions so the cause of a failure is known, but do not let one escape: it would
+					 * skip saveSite()'s save and lose the diagnostic state (info, endpoint, last response) which
+					 * testAkeebaBackupConnection() has already applied to the model. It is raised after saving.
+					 */
+					try
+					{
+						$dirty = $model->testAkeebaBackupConnection(true, true);
+					}
+					catch (Throwable $e)
+					{
+						$connectionError = $e;
+						$dirty           = true;
+					}
 
 					$container = $this->getContainer();
 					/** @var FilesystemAdapter $pool */
@@ -383,6 +399,13 @@ trait AkeebaBackupIntegrationTrait
 		finally
 		{
 			$db->unlockTables();
+		}
+
+		if ($connectionError !== null)
+		{
+			throw trim($connectionError->getMessage()) !== ''
+				? $connectionError
+				: new \RuntimeException(Text::_('PANOPTICON_SITES_ERR_CONNECTION_ERROR'), previous: $connectionError);
 		}
 
 		return true;
