@@ -85,7 +85,8 @@ test.describe("site page links", () => {
 
 	// BUG (found by this spec, older than #1106): the `read` task is open to every logged-in user (ACL map
 	// 'read' => ['*'] in src/Controller/Sites.php) and nothing checks the user's privilege on the site, so a user with
-	// no privilege on a site gets its full page. Remove test.fail() when it is fixed.
+	// no privilege on a site gets its full page. The fix is on the separate branch `security/site-read-acl` (commit
+	// 859ec3cc), which this branch does not include: flip this test.fail() once both branches are merged.
 	test("a viewer is refused the site page of a site outside their groups", async ({browser}) => {
 		test.fail(true, "view=site&task=read does not check the user's privilege on the site");
 

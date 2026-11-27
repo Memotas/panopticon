@@ -13,12 +13,7 @@ test.describe("site page state across re-renders", () => {
 	test.beforeEach(() => resetSites());
 
 	test("extension filter buttons and the collapsed card survive a re-render", async ({page}) => {
-		// The tooltip errors this sequence can provoke (a console error, and a TypeError inside Bootstrap's tooltip when a
-		// hide callback of a disposed instance fires) are asserted by the test.fail() spec below.
-		const watch = watchPage(page, [
-			/Bootstrap doesn't allow more than one instance per element/,
-			/Cannot convert undefined or null to object/,
-		]);
+		const watch = watchPage(page);
 		const {joomla} = fixtures();
 
 		await page.goto(sitePath(joomla));
@@ -59,13 +54,7 @@ test.describe("site page state across re-renders", () => {
 		await watch.check();
 	});
 
-	// BUG (found by this spec): the search text lives in an <input> inside the re-rendered section and is not stored
-	// anywhere, unlike the filter buttons (localStorage). After a re-render the field is empty again, while the rows
-	// stay filtered by the old text until the next click. #1106 says this state must survive. Remove test.fail() when
-	// it is fixed.
 	test("the extensions search text survives a re-render", async ({page}) => {
-		test.fail(true, "Search text is lost when the extensions section is re-rendered");
-
 		const {joomla} = fixtures();
 
 		await page.goto(sitePath(joomla));
@@ -90,12 +79,7 @@ test.describe("site page state across re-renders", () => {
 		await watch.check();
 	});
 
-	// BUG (found by this spec): after a section re-render, toggling a filter button logs "Bootstrap doesn't allow more
-	// than one instance per element. Bound instance: bs.tooltip": the tooltips of the replaced section are initialised
-	// twice. Remove test.fail() when it is fixed.
 	test("using the filters after a re-render logs no console error", async ({page}) => {
-		test.fail(true, "Tooltips are initialised twice after a section re-render (Bootstrap console error)");
-
 		const watch = watchPage(page);
 		const {joomla} = fixtures();
 
@@ -108,8 +92,7 @@ test.describe("site page state across re-renders", () => {
 	});
 
 	test("clearing the filter after a re-render shows every extension again", async ({page}) => {
-		// The tooltip console errors this sequence provokes are asserted by the two specs above.
-		const watch = watchPage(page, [/Bootstrap doesn't allow more than one instance per element/]);
+		const watch = watchPage(page);
 		const {joomla} = fixtures();
 
 		await page.goto(sitePath(joomla));
