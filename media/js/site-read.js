@@ -573,7 +573,9 @@
      * Common behaviour:
      * - Modified clicks (middle button, Ctrl, Meta, Shift, Alt) are left to the browser.
      * - A busy element (data-pnp-busy) ignores further clicks; it gets aria-disabled, .disabled and a spinner.
-     * - A network failure navigates to the original href. Any other failure (non-2xx, non-JSON, empty body, a JSON
+     * - A network failure of an "action" shows an error toast and does NOT navigate: the server may have finished
+     *   the action already, and following the GET href would repeat it. A network failure of a "refresh" navigates
+     *   to the original href, which is a harmless read. Any other failure (non-2xx, non-JSON, empty body, a JSON
      *   body with `error`/`code` and no `type`) shows an error toast and does not navigate.
      * - A URL on a different origin is never fetched; the browser navigates normally.
      * - Valid values of data-pnp-force are only akeebaBackupForce and adminToolsForce.
@@ -706,7 +708,7 @@
      * Run an action, or a forced refresh, through fetch() and show the result.
      *
      * @param {HTMLElement} el    The element which triggered it (gets the busy state).
-     * @param {string}      href  The original URL (the fallback when the network fails).
+     * @param {string}      href  The original URL (the fallback without JavaScript, or when a refresh fails to connect).
      * @param {string}      mode  "action" or "refresh".
      * @param {string|null} force "akeebaBackupForce" or "adminToolsForce" (refresh mode only).
      */
@@ -771,8 +773,16 @@
             }
             catch (e)
             {
-                // Network failure: behave as if JavaScript was not there.
-                window.location.href = href;
+                // Network failure. The server may have completed the action before the connection dropped, so an
+                // action must not be repeated by following its href. A refresh is a harmless read.
+                if (mode === "refresh")
+                {
+                    window.location.href = href;
+                }
+                else
+                {
+                    showToast("error", Text("PANOPTICON_SITE_LBL_AJAX_FAILED"));
+                }
 
                 return;
             }
