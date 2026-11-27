@@ -11,6 +11,7 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Application;
 use Akeeba\Panopticon\Controller\Trait\ACLTrait;
+use Akeeba\Panopticon\Library\Security\ReturnUrl;
 use Akeeba\Panopticon\Library\Task\TasksPausedTrait;
 use Akeeba\Panopticon\Model\Main as MainModel;
 use Awf\Container\Container;
@@ -64,13 +65,11 @@ class Main extends Controller
 			$this->getContainer()->segment->set('panopticon.forced_language', $lang ?: null);
 		}
 
-		if ($customURL = $this->input->getBase64('returnurl', ''))
-		{
-			$customURL = base64_decode($customURL);
-		}
-
 		$this->setRedirect(
-			!empty($customURL) ? $customURL : $this->container->router->route('index.php')
+			ReturnUrl::fromBase64(
+				$this->input->getBase64('returnurl', ''),
+				$this->container->router->route('index.php')
+			)
 		);
 	}
 
