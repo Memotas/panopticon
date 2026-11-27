@@ -840,11 +840,11 @@ class Task extends DataModel
 					// Don't worry about it.
 				}
 			}
-
-			@ob_end_clean();
-
-			return true;
 		}
+
+		@ob_end_clean();
+
+		return true;
 	}
 
 	public function cleanUpStuckTasks(): void

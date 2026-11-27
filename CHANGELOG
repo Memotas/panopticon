@@ -19,6 +19,7 @@ Akeeba Panopticon 2.5.0
 # [LOW] Push notifications: one subscription with an unknown encoding held up every other pending notification [gh-1095]
 # [LOW] Push notifications: a user who knew another user's push endpoint could unsubscribe them [gh-1096]
 # [LOW] Joomla core updates: the data exchanged with the site was encrypted with code PHP 8.1 and 8.5 deprecate
+# [LOW] PHP 8.6: deprecation notice about returning from a finally block in the task runner
 
 Akeeba Panopticon 2.4.0
 ================================================================================
