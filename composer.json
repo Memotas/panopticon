@@ -348,9 +348,14 @@
 		"test:install": [
 			"Composer\\Config::disableProcessTimeout",
 			"tests/Installation/run.sh"
+		],
+		"test:browser": [
+			"Composer\\Config::disableProcessTimeout",
+			"tests/browser/run.sh"
 		]
 	},
 	"scripts-descriptions": {
-		"test:install": "New-installation release gate: unzips the release ZIP in Docker and runs the setup wizard in a browser (slow; options after --)"
+		"test:install": "New-installation release gate: unzips the release ZIP in Docker and runs the setup wizard in a browser (slow; options after --)",
+		"test:browser": "Playwright browser tests of the site page and every main view, on a throwaway Docker stack (slow; options after --)"
 	}
 }

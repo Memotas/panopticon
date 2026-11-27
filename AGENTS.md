@@ -22,7 +22,7 @@ composer run-script scss
 php cli/panopticon.php list
 ```
 
-Tests: `composer test`, `composer test:unit`, `composer test:integration`; new-installation release gate: `composer test:install`. Writing or debugging tests: see `tests/AGENTS.md`.
+Tests: `composer test`, `composer test:unit`, `composer test:integration`; browser tests: `composer test:browser`; new-installation release gate: `composer test:install`. Writing or debugging tests: see `tests/AGENTS.md`.
 
 ## Always-on rules
 
@@ -45,6 +45,7 @@ Project memory lives in `.claude/memory/`. Read the matching file before startin
 | [`outbound-http.md`](.claude/memory/outbound-http.md) | Before writing any code that makes an HTTP request or opens an outbound connection |
 | [`coding-conventions.md`](.claude/memory/coding-conventions.md) | Before writing or reformatting PHP, SCSS, JS or JSON |
 | [`testing.md`](.claude/memory/testing.md) | Before writing or running tests, or when PHPUnit is missing from `vendor/` |
+| [`browser-tests.md`](.claude/memory/browser-tests.md) | Before writing or running the Playwright browser tests (`tests/browser/`), or when one fails |
 | [`release-and-docker.md`](.claude/memory/release-and-docker.md) | Before a release, or before building, testing or publishing the Docker image |
 | [`related-projects.md`](.claude/memory/related-projects.md) | Before touching the connector extensions or wiki working copies |
 | [`build-and-distribution.md`](.claude/memory/build-and-distribution.md) | Before adding files under `assets/`, editing SCSS partials, or updating an NPM package copied by `copy-static` (e.g. ALTCHA) |
