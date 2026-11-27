@@ -23,6 +23,7 @@ Akeeba Panopticon 2.5.0
 # [LOW] Joomla core updates: the data exchanged with the site was encrypted with code PHP 8.1 and 8.5 deprecate
 # [LOW] PHP 8.6: deprecation notice about returning from a finally block in the task runner
 # [LOW] PHP 8.6: deprecation notices about spl_object_hash() in the HTTP client and cache code
+# [LOW] Akeeba Backup: relinking errors were shown as an informational message
 
 Akeeba Panopticon 2.4.0
 ================================================================================

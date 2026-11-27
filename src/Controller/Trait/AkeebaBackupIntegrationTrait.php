@@ -41,8 +41,11 @@ trait AkeebaBackupIntegrationTrait
 		{
 			$this->setRedirectWithMessage(
 				$this->container->router->route(sprintf('index.php?view=site&task=read&id=%d&akeebaBackupForce=1', $id)),
-				$e->getMessage()
+				$e->getMessage(),
+				'error'
 			);
+
+			return true;
 		}
 
 		$this->setRedirectWithMessage(
