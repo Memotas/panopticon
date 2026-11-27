@@ -10,6 +10,7 @@ Akeeba Panopticon 2.5.0
 ~ Cache: a callback which is a closure now requires an explicit cache key
 ~ Self-update: a previously downloaded package is reused only if its SHA-256 checksum matches the release
 ~ Self-update: a rejected security token at the final step now asks you to finish the update instead of failing
+~ Self-update: after a failed update, scheduled tasks stay paused until it completes or a Super User resumes them
 # [HIGH] Dashboard: action buttons still led to a raw HTML fragment after the table auto-refreshed [gh-1088]
 # [HIGH] JSON API: tasks created or modified with `params` or `storage` were saved with NULL parameters [gh-1089]
 # [HIGH] User registration: the ALTCHA CAPTCHA never loaded or completed, so every registration was rejected

@@ -8500,6 +8500,30 @@ msgctxt "PANOPTICON_SELFUPDATE_ERR_POSTINSTALLFAILED"
 msgid "Could not execute the post-update actions."
 msgstr "Nepodařilo se provést akce po aktualizaci."
 
+msgctxt "PANOPTICON_SELFUPDATE_ERR_TASKS_STAY_PAUSED"
+msgid "Scheduled tasks stay paused until an update completes successfully. They also resume when you open the dashboard, or when you use the Resume tasks anyway button on the self-update page."
+msgstr "Naplánované úlohy zůstanou pozastaveny, dokud se aktualizace úspěšně nedokončí. Obnoví se také po otevření nástěnky nebo po použití tlačítka „Přesto obnovit úlohy“ na stránce samoaktualizace."
+
+msgctxt "PANOPTICON_SELFUPDATE_ERR_POST_ONLY"
+msgid "This action can only be taken using the Resume tasks anyway button."
+msgstr "Tuto akci lze provést pouze tlačítkem „Přesto obnovit úlohy“."
+
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_HEAD"
+msgid "Scheduled tasks are paused"
+msgstr "Naplánované úlohy jsou pozastaveny"
+
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_BODY"
+msgid "Scheduled tasks are paused because a Panopticon update did not complete. Run the update again to resume them. You can also resume them without updating; opening the dashboard does the same."
+msgstr "Naplánované úlohy jsou pozastaveny, protože se aktualizace Panopticonu nedokončila. Spusťte aktualizaci znovu a úlohy se obnoví. Můžete je obnovit i bez aktualizace; stejný účinek má otevření nástěnky."
+
+msgctxt "PANOPTICON_SELFUPDATE_BTN_RESUME_TASKS"
+msgid "Resume tasks anyway"
+msgstr "Přesto obnovit úlohy"
+
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_RESUMED"
+msgid "Scheduled tasks were resumed although the update did not complete."
+msgstr "Naplánované úlohy byly obnoveny, přestože se aktualizace nedokončila."
+
 msgctxt "PANOPTICON_SELFUPDATE_LBL_SUCCESS"
 msgid "Successfully updated Panopticon"
 msgstr "Panopticon byl úspěšně aktualizován"

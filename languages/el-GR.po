@@ -8675,6 +8675,30 @@ msgctxt "PANOPTICON_SELFUPDATE_ERR_POSTINSTALLFAILED"
 msgid "Could not execute the post-update actions."
 msgstr "Δεν ήταν δυνατή η εκτέλεση των ενεργειών μετά την ενημέρωση."
 
+msgctxt "PANOPTICON_SELFUPDATE_ERR_TASKS_STAY_PAUSED"
+msgid "Scheduled tasks stay paused until an update completes successfully. They also resume when you open the dashboard, or when you use the Resume tasks anyway button on the self-update page."
+msgstr "Οι προγραμματισμένες εργασίες παραμένουν σε παύση μέχρι να ολοκληρωθεί με επιτυχία μια ενημέρωση. Συνεχίζονται επίσης όταν ανοίξετε τον πίνακα ελέγχου ή όταν χρησιμοποιήσετε το κουμπί «Συνέχιση των εργασιών παρ’ όλα αυτά» στη σελίδα αυτο-ενημέρωσης."
+
+msgctxt "PANOPTICON_SELFUPDATE_ERR_POST_ONLY"
+msgid "This action can only be taken using the Resume tasks anyway button."
+msgstr "Αυτή η ενέργεια μπορεί να γίνει μόνο με το κουμπί «Συνέχιση των εργασιών παρ’ όλα αυτά»."
+
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_HEAD"
+msgid "Scheduled tasks are paused"
+msgstr "Οι προγραμματισμένες εργασίες βρίσκονται σε παύση"
+
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_BODY"
+msgid "Scheduled tasks are paused because a Panopticon update did not complete. Run the update again to resume them. You can also resume them without updating; opening the dashboard does the same."
+msgstr "Οι προγραμματισμένες εργασίες βρίσκονται σε παύση επειδή μια ενημέρωση του Panopticon δεν ολοκληρώθηκε. Εκτελέστε ξανά την ενημέρωση για να συνεχιστούν. Μπορείτε επίσης να τις συνεχίσετε χωρίς ενημέρωση· το ίδιο αποτέλεσμα έχει το άνοιγμα του πίνακα ελέγχου."
+
+msgctxt "PANOPTICON_SELFUPDATE_BTN_RESUME_TASKS"
+msgid "Resume tasks anyway"
+msgstr "Συνέχιση των εργασιών παρ’ όλα αυτά"
+
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_RESUMED"
+msgid "Scheduled tasks were resumed although the update did not complete."
+msgstr "Οι προγραμματισμένες εργασίες συνεχίστηκαν, παρόλο που η ενημέρωση δεν ολοκληρώθηκε."
+
 msgctxt "PANOPTICON_SELFUPDATE_LBL_SUCCESS"
 msgid "Successfully updated Panopticon"
 msgstr "Ενημερώθηκε με επιτυχία το Panopticon"

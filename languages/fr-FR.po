@@ -7774,6 +7774,36 @@ msgid "Could not execute the post-update actions."
 msgstr "Impossible d’exécuter les actions post-mise à jour."
 
 #, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_ERR_TASKS_STAY_PAUSED"
+msgid "Scheduled tasks stay paused until an update completes successfully. They also resume when you open the dashboard, or when you use the Resume tasks anyway button on the self-update page."
+msgstr "Les tâches planifiées restent suspendues jusqu’à ce qu’une mise à jour se termine avec succès. Elles reprennent aussi lorsque vous ouvrez le tableau de bord, ou lorsque vous utilisez le bouton « Reprendre les tâches malgré tout » de la page d’auto-mise à jour."
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_ERR_POST_ONLY"
+msgid "This action can only be taken using the Resume tasks anyway button."
+msgstr "Cette action n’est possible qu’avec le bouton « Reprendre les tâches malgré tout »."
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_HEAD"
+msgid "Scheduled tasks are paused"
+msgstr "Les tâches planifiées sont suspendues"
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_BODY"
+msgid "Scheduled tasks are paused because a Panopticon update did not complete. Run the update again to resume them. You can also resume them without updating; opening the dashboard does the same."
+msgstr "Les tâches planifiées sont suspendues, car une mise à jour de Panopticon ne s’est pas terminée. Relancez la mise à jour pour les reprendre. Vous pouvez aussi les reprendre sans mettre à jour ; l’ouverture du tableau de bord produit le même effet."
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_BTN_RESUME_TASKS"
+msgid "Resume tasks anyway"
+msgstr "Reprendre les tâches malgré tout"
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_RESUMED"
+msgid "Scheduled tasks were resumed although the update did not complete."
+msgstr "Les tâches planifiées ont repris, bien que la mise à jour ne se soit pas terminée."
+
+#, phpformat
 msgctxt "PANOPTICON_SELFUPDATE_LBL_SUCCESS"
 msgid "Successfully updated Panopticon"
 msgstr "Mise à jour réussie de Panopticon"

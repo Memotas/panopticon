@@ -8759,6 +8759,30 @@ msgctxt "PANOPTICON_SELFUPDATE_ERR_POSTINSTALLFAILED"
 msgid "Could not execute the post-update actions."
 msgstr "Güncelleme sonrası eylemler yürütülemedi."
 
+msgctxt "PANOPTICON_SELFUPDATE_ERR_TASKS_STAY_PAUSED"
+msgid "Scheduled tasks stay paused until an update completes successfully. They also resume when you open the dashboard, or when you use the Resume tasks anyway button on the self-update page."
+msgstr "Zamanlanmış görevler, bir güncelleme başarıyla tamamlanana kadar duraklatılmış kalır. Kontrol panelini açtığınızda veya otomatik güncelleme sayfasındaki “Görevleri yine de sürdür” düğmesini kullandığınızda da sürdürülürler."
+
+msgctxt "PANOPTICON_SELFUPDATE_ERR_POST_ONLY"
+msgid "This action can only be taken using the Resume tasks anyway button."
+msgstr "Bu işlem yalnızca “Görevleri yine de sürdür” düğmesiyle yapılabilir."
+
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_HEAD"
+msgid "Scheduled tasks are paused"
+msgstr "Zamanlanmış görevler duraklatıldı"
+
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_BODY"
+msgid "Scheduled tasks are paused because a Panopticon update did not complete. Run the update again to resume them. You can also resume them without updating; opening the dashboard does the same."
+msgstr "Panopticon güncellemesi tamamlanmadığı için zamanlanmış görevler duraklatıldı. Bunları sürdürmek için güncellemeyi yeniden çalıştırın. Güncelleme yapmadan da sürdürebilirsiniz; kontrol panelini açmak da aynı etkiyi yapar."
+
+msgctxt "PANOPTICON_SELFUPDATE_BTN_RESUME_TASKS"
+msgid "Resume tasks anyway"
+msgstr "Görevleri yine de sürdür"
+
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_RESUMED"
+msgid "Scheduled tasks were resumed although the update did not complete."
+msgstr "Güncelleme tamamlanmadığı halde zamanlanmış görevler sürdürüldü."
+
 msgctxt "PANOPTICON_SELFUPDATE_LBL_SUCCESS"
 msgid "Successfully updated Panopticon"
 msgstr "Panopticon başarıyla güncellendi"

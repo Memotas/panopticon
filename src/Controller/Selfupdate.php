@@ -27,11 +27,11 @@ class Selfupdate extends Controller
 
 	public function onBeforeDefault(): bool
 	{
-		if ($this->getTasksPausedFlag())
-		{
-			$this->setTasksPausedFlag(false);
-		}
-
+		/**
+		 * Do NOT clear the paused flag here. Every failed update step redirects to this page, so clearing it would
+		 * resume the scheduled tasks right after a failed update. They stay paused until an update completes, the
+		 * dashboard is opened, or a Super User uses the Resume tasks button.
+		 */
 		$force = $this->input->getInt('force', false);
 
 		if ($force)
@@ -46,9 +46,55 @@ class Selfupdate extends Controller
 			$this->redirect();
 		}
 
-		$this->getView()->force = $force;
+		$this->getView()->force       = $force;
+		$this->getView()->tasksPaused = $this->getTasksPausedFlag();
 
 		return true;
+	}
+
+	/**
+	 * Resume the scheduled tasks although the update did not complete.
+	 *
+	 * POST-only and CSRF-protected: it changes state. Only Super Users get here (see $aclChecks).
+	 */
+	public function resumetasks()
+	{
+		$this->csrfProtection();
+
+		$url = $this->container->router->route('index.php?view=selfupdate');
+
+		if (strtoupper($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST')
+		{
+			$this->setRedirect($url, $this->getLanguage()->text('PANOPTICON_SELFUPDATE_ERR_POST_ONLY'), 'error');
+
+			return;
+		}
+
+		$this->setTasksPausedFlag(false);
+
+		$user = $this->container->userManager->getUser();
+
+		$this->container->loggerFactory->get('selfupdate')->warning(
+			'Scheduled tasks were resumed manually although the self-update did not complete',
+			['user_id' => (int) $user->getId(), 'username' => $user->getUsername()]
+		);
+
+		$this->setRedirect($url, $this->getLanguage()->text('PANOPTICON_SELFUPDATE_LBL_TASKS_RESUMED'), 'warning');
+	}
+
+	/**
+	 * Builds the message for a failed step. When the tasks are paused, it says that they stay paused.
+	 */
+	private function failureMessage(string $languageKey, \Throwable $e): string
+	{
+		$message = $this->getLanguage()->text($languageKey) . ' ' . $e->getMessage();
+
+		if ($this->getTasksPausedFlag())
+		{
+			$message .= ' ' . $this->getLanguage()->text('PANOPTICON_SELFUPDATE_ERR_TASKS_STAY_PAUSED');
+		}
+
+		return $message;
 	}
 
 	public function preupdate()
@@ -112,7 +158,7 @@ class Selfupdate extends Controller
 
 			$this->setRedirect(
 				$url,
-				$this->getLanguage()->text('PANOPTICON_SELFUPDATE_ERR_DOWNLOADFAILED') . ' ' . $e->getMessage(),
+				$this->failureMessage('PANOPTICON_SELFUPDATE_ERR_DOWNLOADFAILED', $e),
 				'error'
 			);
 
@@ -181,7 +227,7 @@ class Selfupdate extends Controller
 
 			$this->setRedirect(
 				$url,
-				$this->getLanguage()->text('PANOPTICON_SELFUPDATE_ERR_EXTRACTFAILED') . ' ' . $e->getMessage(),
+				$this->failureMessage('PANOPTICON_SELFUPDATE_ERR_EXTRACTFAILED', $e),
 				'error'
 			);
 
@@ -232,7 +278,7 @@ class Selfupdate extends Controller
 
 			$this->setRedirect(
 				$url,
-				$this->getLanguage()->text('PANOPTICON_SELFUPDATE_ERR_POSTINSTALLFAILED') . ' ' . $e->getMessage(),
+				$this->failureMessage('PANOPTICON_SELFUPDATE_ERR_POSTINSTALLFAILED', $e),
 				'error'
 			);
 

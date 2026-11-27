@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: 2.5.0\n"
-"POT-Creation-Date: 2026-11-27 10:56:29\n"
+"POT-Creation-Date: 2026-11-27 13:53:29\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -8470,6 +8470,36 @@ msgstr ""
 #, phpformat
 msgctxt "PANOPTICON_SELFUPDATE_ERR_POSTINSTALLFAILED"
 msgid "Could not execute the post-update actions."
+msgstr ""
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_ERR_TASKS_STAY_PAUSED"
+msgid "Scheduled tasks stay paused until an update completes successfully. They also resume when you open the dashboard, or when you use the Resume tasks anyway button on the self-update page."
+msgstr ""
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_ERR_POST_ONLY"
+msgid "This action can only be taken using the Resume tasks anyway button."
+msgstr ""
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_HEAD"
+msgid "Scheduled tasks are paused"
+msgstr ""
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_BODY"
+msgid "Scheduled tasks are paused because a Panopticon update did not complete. Run the update again to resume them. You can also resume them without updating; opening the dashboard does the same."
+msgstr ""
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_BTN_RESUME_TASKS"
+msgid "Resume tasks anyway"
+msgstr ""
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_RESUMED"
+msgid "Scheduled tasks were resumed although the update did not complete."
 msgstr ""
 
 #, phpformat

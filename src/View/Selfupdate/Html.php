@@ -21,6 +21,9 @@ class Html extends BaseHtmlView
 
 	public bool $force = false;
 
+	/** Are the scheduled tasks paused, e.g. because an update did not complete? */
+	public bool $tasksPaused = false;
+
 	public ?UpdateInformation $updateInformation = null;
 
 	public ?VersionInformation $latestversion = null;

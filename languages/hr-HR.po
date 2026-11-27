@@ -7774,6 +7774,36 @@ msgid "Could not execute the post-update actions."
 msgstr "Nije moguće izvršiti radnje nakon ažuriranja."
 
 #, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_ERR_TASKS_STAY_PAUSED"
+msgid "Scheduled tasks stay paused until an update completes successfully. They also resume when you open the dashboard, or when you use the Resume tasks anyway button on the self-update page."
+msgstr "Zakazani zadaci ostaju pauzirani dok se ažuriranje ne završi uspješno. Nastavljaju se i kada otvorite nadzornu ploču ili kada na stranici automatskog ažuriranja upotrijebite gumb „Ipak nastavi zadatke”."
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_ERR_POST_ONLY"
+msgid "This action can only be taken using the Resume tasks anyway button."
+msgstr "Ova se radnja može izvesti samo gumbom „Ipak nastavi zadatke”."
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_HEAD"
+msgid "Scheduled tasks are paused"
+msgstr "Zakazani zadaci su pauzirani"
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_BODY"
+msgid "Scheduled tasks are paused because a Panopticon update did not complete. Run the update again to resume them. You can also resume them without updating; opening the dashboard does the same."
+msgstr "Zakazani zadaci su pauzirani jer se ažuriranje programa Panopticon nije dovršilo. Ponovno pokrenite ažuriranje da biste ih nastavili. Možete ih nastaviti i bez ažuriranja; isti učinak ima otvaranje nadzorne ploče."
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_BTN_RESUME_TASKS"
+msgid "Resume tasks anyway"
+msgstr "Ipak nastavi zadatke"
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_RESUMED"
+msgid "Scheduled tasks were resumed although the update did not complete."
+msgstr "Zakazani zadaci su nastavljeni iako se ažuriranje nije dovršilo."
+
+#, phpformat
 msgctxt "PANOPTICON_SELFUPDATE_LBL_SUCCESS"
 msgid "Successfully updated Panopticon"
 msgstr "Panopticon je uspješno ažuriran"
