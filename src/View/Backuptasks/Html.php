@@ -77,9 +77,9 @@ JS;
 
 	public function getProfileOptions(): array
 	{
-		static $profiles = null;
+		static $profilesBySite = [];
 
-		$profiles ??= $this->site->akeebaBackupGetProfiles(true);
+		$profiles = $profilesBySite[$this->site->id] ??= $this->site->akeebaBackupGetProfiles(true);
 
 		$ret = [];
 
