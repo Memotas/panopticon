@@ -16,7 +16,8 @@ use Awf\Mvc\DataView\Html as BaseHtmlView;
 use Awf\Pagination\Pagination;
 use Awf\Utils\Collection;
 use Awf\Utils\Template;
-use GuzzleHttp\Exception\ConnectException;
+use GuzzleHttp\Exception\BadResponseException;
+use GuzzleHttp\Exception\TransferException;
 
 class Html extends BaseHtmlView
 {
@@ -31,6 +32,16 @@ class Html extends BaseHtmlView
 	 * @since 2.5.0
 	 */
 	public bool $siteUnreachable = false;
+
+	/**
+	 * The HTTP status code of the remote site's error response, when it answered with one.
+	 *
+	 * Null when the site did not answer at all (see $siteUnreachable).
+	 *
+	 * @var   int|null
+	 * @since 2.5.0
+	 */
+	public ?int $siteHttpStatus = null;
 
 	public function onBeforeBrowse()
 	{
@@ -56,10 +67,12 @@ class Html extends BaseHtmlView
 				return false;
 			}
 		}
-		catch (ConnectException)
+		catch (TransferException $e)
 		{
-			// The site is down or unreachable. Render the page with an error alert instead of an HTTP 500.
+			// The site is down, unreachable, or answered with an HTTP error (4xx, 5xx). Render the page with an error
+			// alert instead of an HTTP 500.
 			$this->siteUnreachable = true;
+			$this->siteHttpStatus  = $e instanceof BadResponseException ? $e->getResponse()->getStatusCode() : null;
 			$this->items           = new Collection();
 			$this->itemsCount      = 0;
 		}

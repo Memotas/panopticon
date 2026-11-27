@@ -15,7 +15,12 @@ use Akeeba\Panopticon\Application;
 use Akeeba\Panopticon\Controller\Overrides;
 use Akeeba\Panopticon\Tests\Integration\Controller\AbstractControllerIntegrationTestCase;
 use Awf\Application\ApplicationServiceProvider;
+use Akeeba\Panopticon\Library\Http\HttpFactory;
 use Awf\Uri\Uri;
+use GuzzleHttp\Client;
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Psr7\Response;
 
 /**
  * The overrides page for a site we cannot reach must render an error alert, not throw (HTTP 500).
@@ -64,6 +69,52 @@ class UnreachableSiteTest extends AbstractControllerIntegrationTestCase
 		$this->assertStringContainsString('alert-danger', $html);
 		$this->assertStringContainsString(
 			$this->container->language->text('PANOPTICON_SITES_ERR_CONNECTION_ERROR'),
+			$html
+		);
+		$this->assertStringContainsString(
+			$this->container->language->text('PANOPTICON_SITES_LBL_REFRESH_AND_RETRY'),
+			$html
+		);
+	}
+
+	public function testSiteAnsweringWithAnHttpErrorRendersAnErrorAlertInsteadOfThrowing(): void
+	{
+		$handler = new MockHandler([new Response(500, [], 'Internal Server Error')]);
+
+		$originalHttpFactory = $this->container->httpFactory;
+		unset($this->container['httpFactory']);
+		$this->container['httpFactory'] = fn($c) => new class($c, $handler) extends HttpFactory {
+			public function __construct($container, private MockHandler $handler)
+			{
+				parent::__construct($container);
+			}
+
+			public function makeClient(
+				?HandlerStack $stack = null,
+				array $clientOptions = [],
+				bool $cache = true,
+				?int $cacheTTL = null,
+				bool $singleton = true
+			): Client
+			{
+				return new Client(['handler' => HandlerStack::create($this->handler)]);
+			}
+		};
+
+		try
+		{
+			$site = $this->createSite(['url' => 'https://test-http-error.example/']);
+			$html = $this->render(['view' => 'overrides', 'task' => 'browse', 'site_id' => (int) $site->getId()]);
+		}
+		finally
+		{
+			unset($this->container['httpFactory']);
+			$this->container['httpFactory'] = $originalHttpFactory;
+		}
+
+		$this->assertStringContainsString('alert-danger', $html);
+		$this->assertStringContainsString(
+			sprintf($this->container->language->text('PANOPTICON_SITES_ERR_HTTP_ERROR'), 500),
 			$html
 		);
 		$this->assertStringContainsString(

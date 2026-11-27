@@ -3328,6 +3328,11 @@ msgid "Could not connect to the remote site."
 msgstr ""
 
 #, phpformat
+msgctxt "PANOPTICON_SITES_ERR_HTTP_ERROR"
+msgid "The site responded with an error (HTTP %d)."
+msgstr ""
+
+#, phpformat
 msgctxt "PANOPTICON_SITES_LBL_REFRESH_AND_RETRY"
 msgid "Go back to the site\'s page, make sure the site is reachable, refresh the site information, then try again."
 msgstr ""

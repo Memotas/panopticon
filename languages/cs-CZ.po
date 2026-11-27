@@ -3278,6 +3278,11 @@ msgid "Could not connect to the remote site."
 msgstr "Nepodařilo se připojit k vzdálené stránce."
 
 #, phpformat
+msgctxt "PANOPTICON_SITES_ERR_HTTP_ERROR"
+msgid "The site responded with an error (HTTP %d)."
+msgstr "Stránka odpověděla chybou (HTTP %d)."
+
+#, phpformat
 msgctxt "PANOPTICON_SITES_LBL_REFRESH_AND_RETRY"
 msgid "Go back to the site\'s page, make sure the site is reachable, refresh the site information, then try again."
 msgstr "Vraťte se na stránku webu, ujistěte se, že je web dostupný, obnovte informace o webu a zkuste to znovu."
