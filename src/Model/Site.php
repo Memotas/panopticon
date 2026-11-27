@@ -712,7 +712,8 @@ class Site extends DataModel
 		$url     = match ($cmsType)
 		{
 			CMSType::JOOMLA => $this->getBaseUrl() . '/administrator',
-			CMSType::WORDPRESS => $this->getBaseUrl() . '/wp-admin'
+			CMSType::WORDPRESS => $this->getBaseUrl() . '/wp-admin',
+			default => $this->getBaseUrl(),
 		};
 
 		$config = $this->getConfig();
@@ -726,7 +727,8 @@ class Site extends DataModel
 		$standardAdmin = match ($cmsType)
 		{
 			CMSType::JOOMLA => 'administrator',
-			CMSType::WORDPRESS => 'wp-admin'
+			CMSType::WORDPRESS => 'wp-admin',
+			default => 'administrator',
 		};
 
 		if (!$withCustomAdminDir)
@@ -1218,7 +1220,7 @@ class Site extends DataModel
 	{
 		$cmsType = $this->getConfig()->get('cmsType', 'joomla') ?: 'joomla';
 
-		return CMSType::from($cmsType);
+		return CMSType::tryFrom($cmsType) ?? CMSType::UNKNOWN;
 	}
 
 	/**

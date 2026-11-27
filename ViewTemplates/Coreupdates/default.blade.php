@@ -185,7 +185,8 @@ JS;
 						$item->isWordPressUpdateTaskScheduled(),
                         $item->isWordPressUpdateTaskStuck(),
                         $item->isWordPressUpdateTaskRunning()
-                    ]
+                    ],
+					default => [false, false, false],
                 }
 				?>
             <tr>
