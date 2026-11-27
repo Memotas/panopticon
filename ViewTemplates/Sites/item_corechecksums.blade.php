@@ -87,6 +87,7 @@ $lastFailure   = $this->coreChecksumsLastFailure;
                             $this->item->getId(),
                             $token
                         ))"
+               data-pnp-ajax="action"
                class="btn btn-primary btn-sm" role="button">
                 <span class="fa fa-play" aria-hidden="true"></span>
                 @lang('PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_RUN')

@@ -23,7 +23,7 @@ $lastRefreshResponse = $this->siteConfig->get('akeebabackup.lastRefreshResponse'
 
 @section('abReload')
     <a class="btn btn-outline-secondary btn-sm" role="button"
-       href="@route(sprintf('index.php?view=site&task=read&id=%d&akeebaBackupForce=1', $this->item->getId()))"
+       data-pnp-ajax="refresh" data-pnp-force="akeebaBackupForce" href="@route(sprintf('index.php?view=site&task=read&id=%d&akeebaBackupForce=1', $this->item->getId()))"
        data-bs-toggle="tooltip" data-bs-placement="bottom"
        data-bs-title="@lang('PANOPTICON_SITES_LBL_AKEEBABACKUP_REFRESH')"
     >
@@ -110,7 +110,7 @@ $lastRefreshResponse = $this->siteConfig->get('akeebabackup.lastRefreshResponse'
                     @lang('PANOPTICON_SITES_LBL_AKEEBABACKUP_NOTLINKED_SOLUTION_ADMIN')
                 </p>
                 <p>
-                    <a href="@route(sprintf('index.php?view=site&task=akeebaBackupRelink&id=%d&%s=1', $this->item->getId(), $token))"
+                    <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=akeebaBackupRelink&id=%d&%s=1', $this->item->getId(), $token))"
                        role="button" class="btn btn-primary">
                         <span class="fa fa-refresh" aria-hidden="true"></span>
                         @lang('PANOPTICON_SITES_LBL_AKEEBABACKUP_RELINK')
@@ -147,7 +147,7 @@ $lastRefreshResponse = $this->siteConfig->get('akeebabackup.lastRefreshResponse'
                 @lang('PANOPTICON_SITES_LBL_AKEEBABACKUP_NOTFOUND_SOLUTION')
             </p>
             <p>
-                <a href="@route(sprintf('index.php?view=site&task=akeebaBackupRelink&id=%d&%s=1', $this->item->getId(), $token))"
+                <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=akeebaBackupRelink&id=%d&%s=1', $this->item->getId(), $token))"
                    role="button" class="btn btn-primary">
                     <span class="fa fa-refresh" aria-hidden="true"></span>
                     @lang('PANOPTICON_SITES_LBL_AKEEBABACKUP_RELINK')
@@ -185,7 +185,7 @@ $lastRefreshResponse = $this->siteConfig->get('akeebabackup.lastRefreshResponse'
         </details>
         @if ($this->canEdit)
             <p>
-                <a href="@route(sprintf('index.php?view=site&task=akeebaBackupRelink&id=%d&%s=1', $this->item->getId(), $token))"
+                <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=akeebaBackupRelink&id=%d&%s=1', $this->item->getId(), $token))"
                    role="button" class="btn btn-primary">
                     <span class="fa fa-refresh" aria-hidden="true"></span>
                     @lang('PANOPTICON_SITES_LBL_AKEEBABACKUP_RELINK')
@@ -209,7 +209,7 @@ $lastRefreshResponse = $this->siteConfig->get('akeebabackup.lastRefreshResponse'
     </p>
     @if ($this->canEdit)
         <p>
-            <a href="@route(sprintf('index.php?view=site&task=akeebaBackupRelink&id=%d&%s=1', $this->item->getId(), $token))"
+            <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=akeebaBackupRelink&id=%d&%s=1', $this->item->getId(), $token))"
                role="button" class="btn btn-primary">
                 <span class="fa fa-refresh" aria-hidden="true"></span>
                 @lang('PANOPTICON_SITES_LBL_AKEEBABACKUP_RELINK')
@@ -322,7 +322,7 @@ $lastRefreshResponse = $this->siteConfig->get('akeebabackup.lastRefreshResponse'
         </div>
 
         <div class="col-12">
-            <a href="@route(sprintf('index.php?view=site&task=read&id=%d&akeebaBackupForce=1', $this->item->getId()))"
+            <a data-pnp-ajax="refresh" data-pnp-force="akeebaBackupForce" href="@route(sprintf('index.php?view=site&task=read&id=%d&akeebaBackupForce=1', $this->item->getId()))"
                role="button" class="btn btn-secondary">
                 <span class="fa fa-refresh" aria-hidden="true"></span>
                 @lang('PANOPTICON_SITES_LBL_AKEEBABACKUP_REFRESH')
@@ -521,7 +521,7 @@ $lastRefreshResponse = $this->siteConfig->get('akeebabackup.lastRefreshResponse'
                         @if($this->canEdit)
                             <td valign="middle" class="text-end" data-label="@lang('PANOPTICON_SITES_LBL_AKEEBABACKUP_ACTIONS')">
                                 @if (in_array(strtolower($record->meta), ['ok', 'complete']))
-                                    <a href="@route(sprintf('index.php?view=sites&task=akeebaBackupDeleteFiles&id=%s&backup_id=%d&%s=1', $this->item->getId(), $record->id, $token))"
+                                    <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=sites&task=akeebaBackupDeleteFiles&id=%s&backup_id=%d&%s=1', $this->item->getId(), $record->id, $token))"
                                        role="button" class="btn btn-outline-danger"
                                        data-bs-toggle="tooltip" data-bs-placement="bottom"
                                        data-bs-title="@lang('PANOPTICON_SITES_LBL_AKEEBABACKUP_DELETEFILES')">
@@ -530,7 +530,7 @@ $lastRefreshResponse = $this->siteConfig->get('akeebabackup.lastRefreshResponse'
                                     </a>
                                 @endif
 
-                                <a href="@route(sprintf('index.php?view=sites&task=akeebaBackupDelete&id=%s&backup_id=%d&%s=1', $this->item->getId(), $record->id, $token))"
+                                <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=sites&task=akeebaBackupDelete&id=%s&backup_id=%d&%s=1', $this->item->getId(), $record->id, $token))"
                                    role="button" class="btn btn-danger"
                                    data-bs-toggle="tooltip" data-bs-placement="bottom"
                                    data-bs-title="@lang('PANOPTICON_SITES_LBL_AKEEBABACKUP_DELETE')">

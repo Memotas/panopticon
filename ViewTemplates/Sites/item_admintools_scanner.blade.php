@@ -112,7 +112,7 @@ $token = $this->container->session->getCsrfToken()->getValue();
     </div>
 
     <div class="col-12 flex-grow-1">
-        <a href="@route(sprintf('index.php?view=sites&task=adminToolsEnqueue&id=%d&%s=1', $this->item->id,$this->container->session->getCsrfToken()->getValue()))"
+        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=sites&task=adminToolsEnqueue&id=%d&%s=1', $this->item->id,$this->container->session->getCsrfToken()->getValue()))"
            class="btn btn-primary" role="button" id="adminToolsScanButton">
             <span class="fa fa-play me-1" aria-hidden="true"></span>
             @lang('PANOPTICON_SITES_LBL_ADMINTOOLS_STARTSCAN')
@@ -120,7 +120,7 @@ $token = $this->container->session->getCsrfToken()->getValue();
     </div>
 
     <div class="col-12">
-        <a href="@route(sprintf('index.php?view=site&task=read&id=%d&adminToolsForce=1', $this->item->getId()))"
+        <a data-pnp-ajax="refresh" data-pnp-force="adminToolsForce" href="@route(sprintf('index.php?view=site&task=read&id=%d&adminToolsForce=1', $this->item->getId()))"
            role="button" class="btn btn-secondary">
             <span class="fa fa-refresh" aria-hidden="true"></span>
             @lang('PANOPTICON_SITES_LBL_ADMINTOOLS_REFRESH')
