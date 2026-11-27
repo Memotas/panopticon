@@ -991,10 +991,7 @@ class Sites extends DataController
 		}
 
 		// Redirect
-		if ($customURL = $this->input->getBase64('returnurl', ''))
-		{
-			$customURL = base64_decode($customURL);
-		}
+		$customURL = ReturnUrl::fromBase64($this->input->getBase64('returnurl', ''), '');
 
 		$router = $this->container->router;
 
@@ -1873,10 +1870,7 @@ class Sites extends DataController
 		// Redirect on error
 		$id = $model->getId();
 
-		if ($customURL = $this->input->getBase64('returnurl', ''))
-		{
-			$customURL = base64_decode($customURL);
-		}
+		$customURL = ReturnUrl::fromBase64($this->input->getBase64('returnurl', ''), '');
 
 		$router = $this->container->router;
 

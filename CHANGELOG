@@ -25,6 +25,7 @@ Akeeba Panopticon 2.5.0
 # [LOW] PHP 8.6: deprecation notices about spl_object_hash() in the HTTP client and cache code
 # [LOW] Sites: an external return URL was followed when editing a site was not allowed
 # [LOW] Language switch: an external return URL was followed
+# [LOW] Sites: an external return URL was followed after saving a download key or a failed save
 
 Akeeba Panopticon 2.4.0
 ================================================================================
