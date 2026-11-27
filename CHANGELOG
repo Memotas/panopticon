@@ -24,6 +24,7 @@ Akeeba Panopticon 2.5.0
 # [LOW] PHP 8.6: deprecation notice about returning from a finally block in the task runner
 # [LOW] PHP 8.6: deprecation notices about spl_object_hash() in the HTTP client and cache code
 # [LOW] Akeeba Backup: relinking errors were shown as an informational message
+# [LOW] Akeeba Backup: PHP warning when the site could not be reached
 
 Akeeba Panopticon 2.4.0
 ================================================================================

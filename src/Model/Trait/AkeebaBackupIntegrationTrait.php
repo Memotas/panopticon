@@ -98,6 +98,8 @@ trait AkeebaBackupIntegrationTrait
 
 		$options[RequestOptions::HTTP_ERRORS] = false;
 
+		$response = null;
+
 		try
 		{
 			$response = $client->get($url, $options);
