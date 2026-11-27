@@ -16,9 +16,9 @@ use Awf\Utils\Ip;
 use Composer\CaBundle\CaBundle;
 use Dotenv\Dotenv;
 use ReflectionException;
-use ReflectionMethod;
 use ReflectionObject;
 use Symfony\Component\ErrorHandler\ErrorHandler;
+use Symfony\Component\ErrorHandler\ErrorRenderer\CliErrorRenderer;
 use Symfony\Component\ErrorHandler\ErrorRenderer\HtmlErrorRenderer;
 use Throwable;
 
@@ -159,17 +159,102 @@ final class BootstrapUtilities
 		 * Decide, when an exception actually happens, between the full debug page and the friendly page.
 		 *
 		 * We cannot decide now: whether the logged in user is a Super User is only known once the application has
-		 * booted. The handler below is therefore a thin wrapper around two Symfony error handlers.
+		 * booted. The handler below is therefore a thin wrapper around Symfony's renderers.
 		 */
-		$debugHandler = new ErrorHandler(null, true);
-		$render       = new ReflectionMethod(ErrorHandler::class, 'renderException');
-
 		$errorHandler->setExceptionHandler(
-			static function (Throwable $exception) use ($errorHandler, $debugHandler, $render): void
+			static function (Throwable $exception): void
 			{
-				$render->invoke(self::shouldRenderDebugPageNow() ? $debugHandler : $errorHandler, $exception);
+				self::renderUncaughtException($exception, self::shouldRenderDebugPageNow());
 			}
 		);
+	}
+
+	/**
+	 * Log, then render, an uncaught exception, using only Symfony's public renderer API.
+	 *
+	 * Symfony only logs an uncaught exception to PHP's error log when its own renderException() is the exception
+	 * handler. We install a custom handler, so we log it ourselves, in the same format.
+	 *
+	 * @param   Throwable  $exception  The uncaught exception.
+	 * @param   bool       $debug      Render the full debug page (true) or the friendly page (false)?
+	 *
+	 * @return  void
+	 * @since   2.5.0
+	 */
+	public static function renderUncaughtException(Throwable $exception, bool $debug): void
+	{
+		self::logUncaughtException($exception);
+
+		$renderer = in_array(PHP_SAPI, ['cli', 'phpdbg', 'embed'], true)
+			? new CliErrorRenderer()
+			: new HtmlErrorRenderer($debug);
+
+		$flattened = $renderer->render($exception);
+
+		if (!headers_sent())
+		{
+			http_response_code($flattened->getStatusCode());
+
+			foreach ($flattened->getHeaders() as $name => $value)
+			{
+				header($name . ': ' . $value, false);
+			}
+		}
+
+		echo $flattened->getAsString();
+	}
+
+	/**
+	 * Write an uncaught exception to PHP's error log the way PHP and Symfony's ErrorHandler do.
+	 *
+	 * Mirrors the logging branch of Symfony's ErrorHandler::handleException(). Never throws.
+	 *
+	 * @param   Throwable  $exception  The uncaught exception.
+	 *
+	 * @return  void
+	 * @since   2.5.0
+	 */
+	private static function logUncaughtException(Throwable $exception): void
+	{
+		if (!(error_reporting() & E_ERROR) || !filter_var(ini_get('log_errors'), FILTER_VALIDATE_BOOL))
+		{
+			return;
+		}
+
+		$errorLog = ini_get('error_log');
+
+		// In CLI, PHP logs to STDERR when error_log is empty, and the exception is displayed anyway.
+		if (!$errorLog && in_array(PHP_SAPI, ['cli', 'phpdbg', 'embed'], true))
+		{
+			return;
+		}
+
+		try
+		{
+			$text = preg_replace('/@anonymous\x00[^\s:(]*/', '@anonymous', (string) $exception) ?? '';
+			$message = sprintf(
+				"PHP Fatal error:  Uncaught %s\n  thrown in %s on line %d", $text, $exception->getFile(),
+				$exception->getLine()
+			);
+
+			if ($errorLog === 'syslog' && function_exists('openlog') && function_exists('syslog'))
+			{
+				$facility = (string) ini_get('syslog.facility');
+				$facility = $facility === 'security'
+					? 'LOG_AUTH'
+					: (str_starts_with($facility, 'LOG_') ? $facility : 'LOG_' . strtoupper($facility));
+				openlog((string) ini_get('syslog.ident'), 0, defined($facility) ? constant($facility) : LOG_USER);
+				syslog(LOG_ERR, $message);
+			}
+			else
+			{
+				error_log($message, $errorLog ? 0 : 4);
+			}
+		}
+		catch (Throwable)
+		{
+			// Logging must never get in the way of showing the error page.
+		}
 	}
 
 	/**
