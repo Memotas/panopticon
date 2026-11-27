@@ -204,7 +204,9 @@ final class BootstrapUtilities
 
 			return self::shouldUseDebugErrorHandler(
 				$hasConfiguration, (bool) $akeebaDebug, $debugOption, $errorReporting,
-				self::isSuperUser(self::getCurrentUserWithoutSideEffects(...))
+				self::isSuperUser(
+					self::getCurrentUserWithoutSideEffects(...), self::isCurrentUserMfaSatisfied(...)
+				)
 			);
 		}
 		catch (Throwable)
@@ -236,23 +238,104 @@ final class BootstrapUtilities
 	}
 
 	/**
+	 * Has the current user completed multi-factor authentication, or is MFA not applicable to them?
+	 *
+	 * Reads the session flag the app sets after the captive page (or when the user has no MFA), without writing to
+	 * the session. When the flag is not set, the user is only considered authenticated if they have no usable MFA
+	 * record. Any Throwable means "not satisfied".
+	 *
+	 * @param   bool      $mfaCheckedFlag  The `panopticon.mfa_checked` session flag.
+	 * @param   callable  $hasUsableMfa    Returns true if the user has at least one usable MFA record.
+	 *
+	 * @return  bool
+	 * @since   2.5.0
+	 */
+	public static function isMfaSatisfied(bool $mfaCheckedFlag, callable $hasUsableMfa): bool
+	{
+		if ($mfaCheckedFlag)
+		{
+			return true;
+		}
+
+		try
+		{
+			return !$hasUsableMfa();
+		}
+		catch (Throwable)
+		{
+			return false;
+		}
+	}
+
+	/**
+	 * Side-effect free MFA check for the current user. Mirrors MFATrait::needsMFA() (which is private and has no
+	 * redirect-free, write-free public equivalent) using the same helper functions.
+	 *
+	 * @return  bool
+	 * @since   2.5.0
+	 */
+	private static function isCurrentUserMfaSatisfied(): bool
+	{
+		$container = Factory::getContainer();
+		$flag      = (bool) $container->segment->get('panopticon.mfa_checked', false);
+
+		return self::isMfaSatisfied(
+			$flag,
+			function () use ($container): bool
+			{
+				$userId  = (int) $container->userManager->getUser()->getId();
+				$records = \Akeeba\Panopticon\Library\MultiFactorAuth\Helper::getUserMfaRecords($container, $userId);
+
+				if (count($records) < 1)
+				{
+					return false;
+				}
+
+				$methodNames = array_map(
+					fn($m) => $m->name,
+					\Akeeba\Panopticon\Library\MultiFactorAuth\Helper::getMfaMethods()
+				);
+
+				foreach ($records as $record)
+				{
+					if (in_array($record->method, $methodNames))
+					{
+						return true;
+					}
+				}
+
+				return false;
+			}
+		);
+	}
+
+	/**
 	 * Is the user returned by the provider a (real, not guest) Super User?
 	 *
 	 * Fails safe: a null user, a guest, or *any* Throwable (no container, no database, a half-booted application)
 	 * means "not a Super User".
 	 *
-	 * @param   callable  $userProvider  Returns the current user object, or null.
+	 * A user who has entered their password but has not completed multi-factor authentication yet is not fully
+	 * authenticated, therefore they are not a Super User for the purposes of this check.
+	 *
+	 * @param   callable  $userProvider   Returns the current user object, or null.
+	 * @param   callable  $mfaSatisfied   Returns true when the user is fully authenticated (MFA done or not needed).
 	 *
 	 * @return  bool
 	 * @since   2.5.0
 	 */
-	public static function isSuperUser(callable $userProvider): bool
+	public static function isSuperUser(callable $userProvider, callable $mfaSatisfied): bool
 	{
 		try
 		{
 			$user = $userProvider();
 
 			if (!is_object($user) || (int) $user->getId() <= 0)
+			{
+				return false;
+			}
+
+			if ($mfaSatisfied() !== true)
 			{
 				return false;
 			}

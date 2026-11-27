@@ -27,7 +27,7 @@ class SuperUserDetectionTest extends AbstractIntegrationTestCase
 		$user = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
 		$id   = (int) $user->getId();
 
-		$this->assertTrue(BootstrapUtilities::isSuperUser(fn() => $this->container->userManager->getUser($id)));
+		$this->assertTrue(BootstrapUtilities::isSuperUser(fn() => $this->container->userManager->getUser($id), fn() => true));
 	}
 
 	public function testRegularUserIsNotDetected(): void
@@ -35,11 +35,11 @@ class SuperUserDetectionTest extends AbstractIntegrationTestCase
 		$user = $this->createUser(['parameters' => ['acl.panopticon.admin' => 1]]);
 		$id   = (int) $user->getId();
 
-		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => $this->container->userManager->getUser($id)));
+		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => $this->container->userManager->getUser($id), fn() => true));
 	}
 
 	public function testGuestIsNotDetected(): void
 	{
-		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => $this->container->userManager->getUser(0)));
+		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => $this->container->userManager->getUser(0), fn() => true));
 	}
 }

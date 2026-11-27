@@ -86,7 +86,7 @@ class ErrorHandlerDebugSelectionTest extends AbstractUnitTestCase
 			}
 		};
 
-		$this->assertTrue(BootstrapUtilities::isSuperUser(fn() => $user));
+		$this->assertTrue(BootstrapUtilities::isSuperUser(fn() => $user, fn() => true));
 	}
 
 	public function testNonSuperUserIsNotASuperUser(): void
@@ -96,7 +96,7 @@ class ErrorHandlerDebugSelectionTest extends AbstractUnitTestCase
 			public function getPrivilege(string $privilege, bool $default = false): bool { return false; }
 		};
 
-		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => $user));
+		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => $user, fn() => true));
 	}
 
 	public function testGuestIsNotASuperUserEvenIfThePrivilegeLookupSaysYes(): void
@@ -106,21 +106,74 @@ class ErrorHandlerDebugSelectionTest extends AbstractUnitTestCase
 			public function getPrivilege(string $privilege, bool $default = false): bool { return true; }
 		};
 
-		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => $user));
+		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => $user, fn() => true));
 	}
 
 	public function testNoUserIsNotASuperUser(): void
 	{
-		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => null));
+		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => null, fn() => true));
 	}
 
 	public function testExceptionWhileDetectingTheUserIsNotASuperUser(): void
 	{
-		$this->assertFalse(BootstrapUtilities::isSuperUser(function () { throw new \RuntimeException('No DB'); }));
+		$this->assertFalse(BootstrapUtilities::isSuperUser(function () { throw new \RuntimeException('No DB'); }, fn() => true));
 	}
 
 	public function testErrorWhileDetectingTheUserIsNotASuperUser(): void
 	{
-		$this->assertFalse(BootstrapUtilities::isSuperUser(function () { return (new \stdClass())->foo(); }));
+		$this->assertFalse(BootstrapUtilities::isSuperUser(function () { return (new \stdClass())->foo(); }, fn() => true));
+	}
+
+	private function superUser(): object
+	{
+		return new class {
+			public function getId(): int { return 1; }
+			public function getPrivilege(string $privilege, bool $default = false): bool { return true; }
+		};
+	}
+
+	public function testSuperUserWhoHasNotCompletedMfaIsNotASuperUser(): void
+	{
+		$user = $this->superUser();
+
+		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => $user, fn() => false));
+	}
+
+	public function testSuperUserWhoCompletedMfaIsASuperUser(): void
+	{
+		$user = $this->superUser();
+
+		$this->assertTrue(BootstrapUtilities::isSuperUser(fn() => $user, fn() => true));
+	}
+
+	public function testFailureCheckingMfaIsNotASuperUser(): void
+	{
+		$user = $this->superUser();
+
+		$this->assertFalse(
+			BootstrapUtilities::isSuperUser(fn() => $user, function () { throw new \RuntimeException('No DB'); })
+		);
+	}
+
+	public function testMfaIsCompleteWhenTheSessionFlagIsSet(): void
+	{
+		$this->assertTrue(BootstrapUtilities::isMfaSatisfied(true, fn() => true));
+	}
+
+	public function testMfaIsCompleteWhenTheUserHasNoUsableMfaMethods(): void
+	{
+		$this->assertTrue(BootstrapUtilities::isMfaSatisfied(false, fn() => false));
+	}
+
+	public function testMfaIsNotCompleteWhenTheUserHasMfaButNoFlag(): void
+	{
+		$this->assertFalse(BootstrapUtilities::isMfaSatisfied(false, fn() => true));
+	}
+
+	public function testMfaIsNotCompleteWhenTheMfaLookupFails(): void
+	{
+		$this->assertFalse(
+			BootstrapUtilities::isMfaSatisfied(false, function () { throw new \RuntimeException('No DB'); })
+		);
 	}
 }
