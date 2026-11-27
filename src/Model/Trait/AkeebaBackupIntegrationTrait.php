@@ -114,10 +114,8 @@ trait AkeebaBackupIntegrationTrait
 			{
 				$throwThis ??= $e;
 			}
-			finally
-			{
-				$bodyContent = $response?->getBody()?->getContents();
-			}
+
+			$bodyContent = $response?->getBody()?->getContents();
 		}
 
 		$refreshResponse = (object) [
