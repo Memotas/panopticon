@@ -404,7 +404,7 @@
      * @param {string}  sectionKey  The section key (e.g., "extensions", "backup").
      * @param {Element} wrapper     The section wrapper div.
      */
-    const reinitializeSection = (sectionKey, wrapper) =>
+    const reinitializeSection = (sectionKey, wrapper, {searchText = null} = {}) =>
     {
         // Restore collapsible state (must happen before any Bootstrap Collapse init)
         restoreCollapsibles(wrapper);
@@ -420,6 +420,15 @@
         {
             attachExtensionFilterHandlers();
             restoreExtensionFilters();
+
+            // The search text is not persisted: it only has to survive a re-render, not a page reload.
+            const searchInput = document.getElementById("extensions-filter-search");
+
+            if (searchInput && searchText !== null)
+            {
+                searchInput.value = searchText;
+            }
+
             applyExtensionFilters();
         }
 
@@ -466,6 +475,11 @@
                 continue;
             }
 
+            // The search text lives in the section which is about to be replaced. Keep it for the new input.
+            const searchText = key === "extensions"
+                ? (document.getElementById("extensions-filter-search")?.value ?? "")
+                : null;
+
             // Dispose existing UI component instances
             disposeTooltipsIn(wrapper);
             disposeCollapsiblesIn(wrapper);
@@ -474,7 +488,7 @@
             wrapper.innerHTML = section.html;
 
             // Reinitialize UI components (synchronous — no visual flash)
-            reinitializeSection(key, wrapper);
+            reinitializeSection(key, wrapper, {searchText});
 
             // Store new hash
             sectionHashes[key] = section.hash;
