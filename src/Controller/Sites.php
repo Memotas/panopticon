@@ -1340,6 +1340,161 @@ class Sites extends DataController
 		$model = $this->getModel();
 		$model->find($id);
 
+		$this->applyForceFlagsFromRequest($model);
+
+		$sections = $this->renderSiteSections($model);
+
+		header('Content-Type: application/json; charset=utf-8');
+		echo json_encode($sections, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+		$this->container->application->close();
+	}
+
+	/**
+	 * Copies the akeebaBackupForce / adminToolsForce flags of this request, and only this request, to the model.
+	 *
+	 * Setting them explicitly means the model never falls back to getUserStateFromRequest(), which would persist
+	 * them in the session and make every later auto-refresh keep forcing remote calls.
+	 *
+	 * @param   SiteModel  $model  The site model whose state is set.
+	 *
+	 * @return  void
+	 * @since   2.5.0
+	 */
+	protected function applyForceFlagsFromRequest(SiteModel $model): void
+	{
+		$model->setState('akeebaBackupForce', $this->input->getBool('akeebaBackupForce', false));
+		$model->setState('adminToolsForce', $this->input->getBool('adminToolsForce', false));
+	}
+
+	/**
+	 * Overrides the redirection for actions requested with fetch() (see isAjaxRequest()).
+	 *
+	 * Instead of redirecting (and queueing a flash message for the next full page load), it emits a JSON document
+	 * with the message and the freshly rendered site sections. The redirect URL and any `return` parameter are
+	 * deliberately never included.
+	 *
+	 * @return  bool
+	 * @since   2.5.0
+	 */
+	public function redirect(): bool
+	{
+		if (!$this->isAjaxRequest())
+		{
+			return parent::redirect();
+		}
+
+		$data = $this->getAjaxResponseData();
+
+		header('Content-Type: application/json; charset=utf-8');
+		echo json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+		$this->container->application->close();
+
+		return true;
+	}
+
+	/**
+	 * Builds the JSON-serialisable payload of an action requested through fetch().
+	 *
+	 * @return  array{type: string, message: string, sections: array}
+	 * @since   2.5.0
+	 */
+	protected function getAjaxResponseData(): array
+	{
+		// Messages are plain text for the JS (it uses textContent), so remove any markup.
+		$message = trim(html_entity_decode(strip_tags((string) ($this->message ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+
+		return [
+			'type'     => (string) ($this->messageType ?: 'info'),
+			'message'  => $message,
+			'sections' => $this->getAjaxSections(),
+		];
+	}
+
+	/**
+	 * Renders the site sections for the site an AJAX action targeted, if the user may view it.
+	 *
+	 * The site is `site_id` when given (extension / plugin update scheduling use `id` for the extension / plugin),
+	 * otherwise `id`.
+	 *
+	 * @return  array
+	 * @since   2.5.0
+	 */
+	private function getAjaxSections(): array
+	{
+		$siteId = $this->input->get->getInt('site_id', 0) ?: $this->input->getInt('id', 0);
+
+		if ($siteId <= 0)
+		{
+			return [];
+		}
+
+		try
+		{
+			/** @var SiteModel $site */
+			$site = $this->getModel(
+				'Site', [
+					'modelTemporaryInstance' => true,
+					'modelClearState'        => true,
+					'modelClearInput'        => true,
+				]
+			);
+
+			$site->find($siteId);
+
+			if (empty($site->getId()))
+			{
+				return [];
+			}
+
+			$user = $this->container->userManager->getUser();
+
+			if (
+				$user->getId() <= 0
+				|| !($user->authorise('panopticon.view', $site) || $user->authorise('panopticon.admin', $site))
+			)
+			{
+				return [];
+			}
+
+			// Relinking Akeeba Backup replaces the remote profile data: show the fresh data, not the cache.
+			$site->setState('akeebaBackupForce', strtolower((string) $this->doTask) === 'akeebabackuprelink');
+			$site->setState('adminToolsForce', false);
+
+			return $this->renderSiteSections($site);
+		}
+		catch (Throwable)
+		{
+			return [];
+		}
+	}
+
+	/**
+	 * Is this request an action initiated through fetch() which expects a JSON response?
+	 *
+	 * We use `format=json&ajax=1`. With `format=json`, AWF's Dispatcher already answers ACL failures with
+	 * {"code":"403","error":"..."}; uncaught exceptions are rendered by the Symfony error handler as an HTML error
+	 * page with a non-2xx status regardless of the format, which the JS treats as a failure. `format=json` does not
+	 * select any view for these tasks since they end in redirect(), where we echo the JSON and close the
+	 * application, so nothing wraps or corrupts the output. Hence no need for `format=raw`.
+	 *
+	 * @return  bool
+	 * @since   2.5.0
+	 */
+	private function isAjaxRequest(): bool
+	{
+		return $this->input->getCmd('format', '') === 'json' && $this->input->getBool('ajax', false);
+	}
+
+	/**
+	 * Renders the sections of the site read page, as server-rendered HTML with their hashes.
+	 *
+	 * @param   SiteModel  $model  The loaded site. Its `akeebaBackupForce` / `adminToolsForce` state is honoured.
+	 *
+	 * @return  array<string, array{html: string, hash: string}>
+	 * @since   2.5.0
+	 */
+	private function renderSiteSections(SiteModel $model): array
+	{
 		// Create an Html view instance to render section templates
 		$htmlView = new Html($this->container);
 		$htmlView->setDefaultModel($model);
@@ -1403,9 +1558,7 @@ class Sites extends DataController
 			$sections['corechecksums'] = ['html' => $html, 'hash' => md5($html)];
 		}
 
-		header('Content-Type: application/json; charset=utf-8');
-		echo json_encode($sections, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-		$this->container->application->close();
+		return $sections;
 	}
 
 	protected function onBeforeBrowse(): bool
