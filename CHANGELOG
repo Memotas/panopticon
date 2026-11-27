@@ -29,6 +29,7 @@ Akeeba Panopticon 2.5.0
 # [LOW] Tasks: an external return URL was followed when removing or unpublishing a system task
 # [LOW] Users: an external return URL was followed after changing MFA or passkey settings or a failed save
 # [LOW] System Configuration: an external return URL was followed after saving
+# [LOW] MFA methods: an external return URL was followed after disabling, saving or deleting a method
 
 Akeeba Panopticon 2.4.0
 ================================================================================
