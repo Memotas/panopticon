@@ -175,12 +175,12 @@ class CallbackController
 
 	protected function makeId(callable $callback, array $args = []): string
 	{
-		// Closures can't be serialized. Instead, we use the object hash.
+		// Closures can't be serialized. Instead, we use the object ID.
 		if ($callback instanceof \closure)
 		{
-			$hash = spl_object_hash($callback);
+			$objectId = spl_object_id($callback);
 
-			return hash('sha1', $hash . serialize([$args]));
+			return hash('sha1', $objectId . serialize([$args]));
 		}
 
 		if (\is_array($callback) && \is_object($callback[0]))

@@ -80,7 +80,7 @@ class HttpFactory
 
 		$signature = hash(
 			'md5',
-			($stack ? spl_object_hash($stack) : '*NULL*')
+			($stack ? spl_object_id($stack) : '*NULL*')
 			. '#' .
 			($optionsSignature ?? '*UNSERIALISABLE*')
 			. '#' .
