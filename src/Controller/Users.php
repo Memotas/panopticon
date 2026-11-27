@@ -13,6 +13,7 @@ use Akeeba\Panopticon\Controller\Trait\ACLTrait;
 use Akeeba\Panopticon\Factory;
 use Akeeba\Panopticon\Library\Captcha\CaptchaFactory;
 use Akeeba\Panopticon\Library\Passkey\Authentication;
+use Akeeba\Panopticon\Library\Security\ReturnUrl;
 use Akeeba\Panopticon\View\Users\Html;
 use Awf\Mvc\DataController;
 use Awf\Utils\ArrayHelper;
@@ -490,9 +491,13 @@ class Users extends DataController
 			return true;
 		}
 
-		$returnUrl = $this->input->getBase64('returnUrl');
+		// Only redirect when there is a safe return URL; otherwise keep the default redirection.
+		$returnUrl = ReturnUrl::fromBase64($this->input->getBase64('returnUrl', ''), '');
 
-		$this->setRedirect(base64_decode($returnUrl));
+		if ($returnUrl !== '')
+		{
+			$this->setRedirect($returnUrl);
+		}
 
 		return true;
 	}
@@ -716,12 +721,8 @@ class Users extends DataController
 			$this->container->segment->setFlash($sessionKey, $data);
 
 			// Redirect on error
-			if ($customURL = $this->input->getBase64('returnurl', ''))
-			{
-				$customURL = base64_decode($customURL);
-			}
-
-			$router = $this->container->router;
+			$customURL = ReturnUrl::fromBase64($this->input->getBase64('returnurl', ''), '');
+			$router    = $this->container->router;
 
 			if (!empty($customURL))
 			{
