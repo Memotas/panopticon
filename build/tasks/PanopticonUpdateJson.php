@@ -200,6 +200,8 @@ class PanopticonUpdateJson extends Task
 
 		$date        = (new DateTime($release['published_at']))->format('Y-m-d');
 		$downloadUrl = null;
+		$sha256      = null;
+		$size        = null;
 
 		foreach ($release['assets'] ?? [] as $asset)
 		{
@@ -210,16 +212,39 @@ class PanopticonUpdateJson extends Task
 			)
 			{
 				$downloadUrl = $asset['browser_download_url'];
+
+				// GitHub reports the digest as "sha256:<hex>". Only publish a well-formed one.
+				$digest = $asset['digest'] ?? '';
+
+				if (is_string($digest) && preg_match('/^sha256:([0-9a-f]{64})$/i', $digest, $matches))
+				{
+					$sha256 = strtolower($matches[1]);
+				}
+
+				$size = isset($asset['size']) && is_int($asset['size']) && $asset['size'] > 0 ? $asset['size'] : null;
 				break;
 			}
 		}
 
-		return [
+		$data = [
 			'version'      => $version,
 			'date'         => $date,
 			'infoURL'      => $release['html_url'],
 			'download'     => $downloadUrl,
 			'releaseNotes' => $release['body'] ?? '',
 		];
+
+		// Lets the self-update verify the package it downloads, or reuses.
+		if ($sha256 !== null)
+		{
+			$data['sha256'] = $sha256;
+		}
+
+		if ($size !== null)
+		{
+			$data['size'] = $size;
+		}
+
+		return $data;
 	}
 }

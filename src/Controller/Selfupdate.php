@@ -151,6 +151,28 @@ class Selfupdate extends Controller
 		{
 			$sourceFile = $this->container->segment->getFlash('selfupdate.localfile');
 
+			if (empty($sourceFile))
+			{
+				/**
+				 * The download step did not hand over a package. Use a staged update.zip only if it matches the
+				 * checksum of the release; otherwise it may be a leftover or incomplete file, so download again.
+				 * The download step always sets the flash, so this cannot loop.
+				 */
+				$sourceFile = $model->resolveUpdatePackagePath();
+
+				if ($sourceFile === null || !$model->packageMatchesLatest($sourceFile))
+				{
+					$token = $this->container->session->getCsrfToken()->getValue();
+
+					$this->setRedirect(
+						$this->container->router->route('index.php?view=selfupdate&task=update')
+						. '&' . urlencode($token) . '=1'
+					);
+
+					return;
+				}
+			}
+
 			$model->performInstall($sourceFile);
 		}
 		catch (\Exception $e)

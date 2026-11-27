@@ -361,39 +361,77 @@ class Selfupdate extends Model
 
 		$options[RequestOptions::TIMEOUT] = 180.0;
 
-		// If the file already exists do a HEAD to see if we have already downloaded it.
-		try
+		$expectedSha256 = $this->getLatestVersion()->sha256;
+
+		/**
+		 * Reuse an existing package only when we know the release's checksum and the file matches it. In every other
+		 * case (no checksum known, a mismatch, an unreadable file) it is a leftover or incomplete download: discard it.
+		 */
+		if (is_file($targetLocation))
 		{
-			if (is_file($targetLocation))
+			if ($this->packageMatchesLatest($targetLocation))
 			{
-				$oldLength = @filesize($targetLocation) ?: 0;
-				$oldMD5    = hash_file('md5', $targetLocation) ?: '00000000000000000000000000000000';
-				$response  = $httpClient->head($url, $options);
-				$newLength = $response->getHeader('Content-Length');
-				$newMD5    = $response->getHeader('Content-MD5');
-				$newLength = is_array($newLength) ? array_pop($newLength) : $newLength;
-				$newMD5    = is_array($newMD5) ? array_pop($newMD5) : $newMD5;
-				$newMD5    = empty($newMD5) ? null : bin2hex(base64_decode($newMD5));
-
-				if ($oldLength === $newLength && (empty($newMD5) || strtolower($newMD5) === strtolower($oldMD5)))
-				{
-					return $targetLocation;
-				}
-
-				@unlink($targetLocation);
+				return $targetLocation;
 			}
-		}
-		catch (GuzzleException)
-		{
-			// No worries if it failed.
+
 			@unlink($targetLocation);
 		}
 
 		// Download the file
 		$options['sink'] = $targetLocation;
-		$response        = $httpClient->get($url, $options);
+
+		try
+		{
+			$httpClient->get($url, $options);
+		}
+		catch (\Throwable $e)
+		{
+			// Never leave a partial package behind.
+			@unlink($targetLocation);
+
+			throw $e;
+		}
+
+		if ($expectedSha256 !== null && !$this->packageMatchesLatest($targetLocation))
+		{
+			@unlink($targetLocation);
+
+			throw new RuntimeException(
+				'The downloaded update package does not match the checksum published for this release.'
+			);
+		}
 
 		return $targetLocation;
+	}
+
+	/**
+	 * Does the given file match the SHA-256 checksum published for the latest version?
+	 *
+	 * Returns FALSE when no checksum is known, so an unverifiable file is never treated as genuine.
+	 *
+	 * @param   string  $path  The package file.
+	 *
+	 * @return  bool
+	 * @since   2.5.0
+	 */
+	public function packageMatchesLatest(string $path): bool
+	{
+		$latest   = $this->getLatestVersion();
+		$expected = $latest?->sha256;
+
+		if (empty($expected) || !is_file($path) || !is_readable($path))
+		{
+			return false;
+		}
+
+		if ($latest->size !== null && @filesize($path) !== $latest->size)
+		{
+			return false;
+		}
+
+		$actual = @hash_file('sha256', $path);
+
+		return is_string($actual) && hash_equals($expected, strtolower($actual));
 	}
 
 	/**

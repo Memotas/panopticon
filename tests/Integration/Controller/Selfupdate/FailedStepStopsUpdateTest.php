@@ -49,6 +49,9 @@ class FailedStepStopsUpdateTest extends AbstractSelfupdateTestCase
 		$model = $this->createMock(SelfupdateModel::class);
 		$model->method('performInstall')->willThrowException(new \RuntimeException('Extract boom'));
 
+		// The package the download step handed over.
+		$this->container->segment->setFlash('selfupdate.localfile', '/tmp/update.zip');
+
 		$controller = $this->runSelfupdate('install', [], $model);
 
 		$this->assertStoppedWithError(
