@@ -149,25 +149,13 @@ class Overrides extends Model
 		$container  = $this->container;
 		$httpClient = $container->httpFactory->makeClient(cache: true, cacheTTL: 10);
 
-		try
-		{
-			$response = $httpClient->get($url, $options);
-		}
-		catch (\Throwable $e)
-		{
-			return $e;
-		}
+		// Guzzle exceptions (connection failures, HTTP errors) propagate to the caller, as in getItems().
+		$response = $httpClient->get($url, $options);
 
-		try
-		{
-			$rawData = @json_decode($this->sanitizeJson($response->getBody()->getContents()));
-		}
-		catch (\Exception)
-		{
-			return null;
-		}
+		// json_decode() does not throw without JSON_THROW_ON_ERROR; invalid JSON gives null, i.e. "no such override".
+		$rawData = @json_decode($this->sanitizeJson($response->getBody()->getContents()));
 
-		$data = $rawData?->data?->attributes;
+		$data = $rawData->data->attributes ?? null;
 
 		if (empty($data))
 		{

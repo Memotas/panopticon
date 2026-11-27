@@ -30,18 +30,7 @@ $favIcon = $this->site->getFavicon(asDataUrl: true, onlyIfCached: true);
 </h3>
 
 @if($this->siteUnreachable)
-    <div class="alert alert-danger" id="pnp-overrides-unreachable">
-        <h4 class="alert-heading">
-            @if($this->siteHttpStatus !== null)
-                {{{ sprintf($this->getLanguage()->text('PANOPTICON_SITES_ERR_HTTP_ERROR'), $this->siteHttpStatus) }}}
-            @else
-                @lang('PANOPTICON_SITES_ERR_CONNECTION_ERROR')
-            @endif
-        </h4>
-        <p class="mb-0">
-            @lang('PANOPTICON_SITES_LBL_REFRESH_AND_RETRY')
-        </p>
-    </div>
+    @include('Overrides/site_error')
 @endif
 
 <form action="@route('index.php?view=overrides')" method="post" name="adminForm" id="adminForm">

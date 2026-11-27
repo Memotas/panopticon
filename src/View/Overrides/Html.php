@@ -26,7 +26,7 @@ class Html extends BaseHtmlView
 	public Site $site;
 
 	/**
-	 * Set when the remote site could not be reached while loading the list.
+	 * Set when the remote site could not be reached, or answered with an HTTP error, while loading the data.
 	 *
 	 * @var   bool
 	 * @since 2.5.0
@@ -106,7 +106,18 @@ class Html extends BaseHtmlView
 		$model = $this->getModel();
 		$model->setSite($this->site);
 
-		$this->item = $model->getItem();
+		try
+		{
+			$this->item = $model->getItem();
+		}
+		catch (TransferException $e)
+		{
+			// The site is down, unreachable, or answered with an HTTP error (4xx, 5xx). Show an error alert instead
+			// of claiming that the override does not exist.
+			$this->siteUnreachable = true;
+			$this->siteHttpStatus  = $e instanceof BadResponseException ? $e->getResponse()->getStatusCode() : null;
+			$this->item            = null;
+		}
 
 		if (!parent::onBeforeRead())
 		{

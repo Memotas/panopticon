@@ -23,6 +23,7 @@ Akeeba Panopticon 2.5.0
 # [LOW] PHP 8.6: deprecation notice about returning from a finally block in the task runner
 # [LOW] PHP 8.6: deprecation notices about spl_object_hash() in the HTTP client and cache code
 # [LOW] Overrides and Backup Schedules pages failed if the site was unreachable or answered with an HTTP error
+# [LOW] Overrides: an unreachable site or a site error was reported as a missing template override
 
 Akeeba Panopticon 2.4.0
 ================================================================================
