@@ -329,6 +329,8 @@
     /**
      * Dispose the Bootstrap Tooltip of an element, if it has one.
      *
+     * NOTE: a copy of disposeTooltip() in main.js. Keep the two in sync.
+     *
      * A tooltip which is showing, or fading out, has a queued callback (it checks the trigger state when the
      * transition ends). Disposing the instance before that callback runs makes it throw "Cannot convert undefined or
      * null to object" in _isWithActiveTrigger. So a visible tooltip is hidden first, and disposed once it says it is
