@@ -91,26 +91,33 @@ trait AkeebaBackupIntegrationTrait
 			default => [null, null]
 		};
 
-		if ($url === null)
-		{
-			// TODO Raise exception: unsupported site
-		}
-
+		$options ??= [];
 		$options[RequestOptions::HTTP_ERRORS] = false;
 
-		$response = null;
+		$response    = null;
+		$bodyContent = null;
 
-		try
+		if ($url === null)
 		{
-			$response = $client->get($url, $options);
+			// Unsupported site type: there is no API URL to call. Fall through with no response, like a failed request.
+			$throwThis ??= new AkeebaBackupCannotConnectException(
+				'Akeeba Backup integration is only available for Joomla! and WordPress sites.'
+			);
 		}
-		catch (GuzzleException $e)
+		else
 		{
-			$throwThis ??= $e;
-		}
-		finally
-		{
-			$bodyContent = $response?->getBody()?->getContents();
+			try
+			{
+				$response = $client->get($url, $options);
+			}
+			catch (GuzzleException $e)
+			{
+				$throwThis ??= $e;
+			}
+			finally
+			{
+				$bodyContent = $response?->getBody()?->getContents();
+			}
 		}
 
 		$refreshResponse = (object) [

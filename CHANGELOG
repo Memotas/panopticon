@@ -26,6 +26,7 @@ Akeeba Panopticon 2.5.0
 # [LOW] Akeeba Backup: relinking errors were shown as an informational message
 # [LOW] Akeeba Backup: PHP warning when the site could not be reached
 # [LOW] Akeeba Backup: relinking showed success when the site's Akeeba Backup could not be reached
+# [LOW] Akeeba Backup: testing the connection of an unsupported site type caused a PHP error
 
 Akeeba Panopticon 2.4.0
 ================================================================================
