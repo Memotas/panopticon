@@ -26,6 +26,7 @@ Akeeba Panopticon 2.5.0
 # [LOW] Sites: an external return URL was followed when editing a site was not allowed
 # [LOW] Language switch: an external return URL was followed
 # [LOW] Sites: an external return URL was followed after saving a download key or a failed save
+# [LOW] Tasks: an external return URL was followed when removing or unpublishing a system task
 
 Akeeba Panopticon 2.4.0
 ================================================================================
