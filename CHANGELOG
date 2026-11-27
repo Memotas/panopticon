@@ -20,6 +20,7 @@ Akeeba Panopticon 2.5.0
 # [MEDIUM] Listing or deleting items failed with SQL error 1064 when the table name prefix contained a hyphen
 # [LOW] Self-update: the success message was never shown after an update
 # [LOW] Self-update: a leftover or incomplete update package could be installed instead of downloading the update
+# [LOW] JSON API: /v1/selfupdate/install could install a leftover or incomplete update package
 # [LOW] Extensions: sorting by Site did nothing
 # [LOW] Push notifications: the VAPID contact was always noreply@example.com, not the Mail From address [gh-1094]
 # [LOW] Push notifications: one subscription with an unknown encoding held up every other pending notification [gh-1095]
