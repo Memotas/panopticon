@@ -13,6 +13,7 @@ use Akeeba\Panopticon\Controller\Trait\ACLTrait;
 use Akeeba\Panopticon\Controller\Trait\AdminToolsIntegrationTrait;
 use Akeeba\Panopticon\Controller\Trait\CoreChecksumsIntegrationTrait;
 use Akeeba\Panopticon\Controller\Trait\AkeebaBackupIntegrationTrait;
+use Akeeba\Panopticon\Exception\AccessDenied;
 use Akeeba\Panopticon\Exception\AkeebaBackup\AkeebaBackupNotInstalled;
 use Akeeba\Panopticon\Exception\SiteConnectionException;
 use Akeeba\Panopticon\Library\Enumerations\CMSType;
@@ -1446,6 +1447,52 @@ class Sites extends DataController
 		}
 
 		return parent::onBeforeAdd();
+	}
+
+	/**
+	 * Can the current user read (open the overview page of) this site?
+	 *
+	 * The `read` ACL entry is `*`, so the per-site check has to happen here, against the real site. The rule matches
+	 * what the Browse page lists: a Super User, or a user with the `view` privilege on the site (globally or through
+	 * one of the site's groups), or the user who created the site.
+	 *
+	 * Deliberate decision: `editown` alone does NOT grant read access. canAddEditOrSave() lets an owner with
+	 * `editown` edit their own site, but the site's creator can read it anyway (the Browse page lists it), so
+	 * `editown` adds nothing here.
+	 *
+	 * @param   SiteModel  $site  The site to check
+	 *
+	 * @return  bool
+	 */
+	protected function canReadSite(SiteModel $site): bool
+	{
+		$user = $this->container->userManager->getUser();
+
+		if ($user->getId() <= 0 || empty($site->getId()))
+		{
+			return false;
+		}
+
+		return $user->authorise('panopticon.view', $site)
+		       || (int) $site->created_by === (int) $user->getId();
+	}
+
+	protected function onBeforeRead(): bool
+	{
+		/** @var SiteModel $model */
+		$model = $this->getModel();
+
+		if (!$model->getId())
+		{
+			$this->getIDsFromRequest($model, true);
+		}
+
+		if (!$this->canReadSite($model))
+		{
+			throw new AccessDenied();
+		}
+
+		return parent::onBeforeRead();
 	}
 
 	protected function onBeforeEdit(): bool
