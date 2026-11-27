@@ -60,4 +60,67 @@ class ErrorHandlerDebugSelectionTest extends AbstractUnitTestCase
 	{
 		$this->assertTrue(BootstrapUtilities::shouldUseDebugErrorHandler(false, false, false, 'default'));
 	}
+
+	public function testSuperUserUsesDebugPage(): void
+	{
+		$this->assertTrue(BootstrapUtilities::shouldUseDebugErrorHandler(true, false, false, 'default', true));
+	}
+
+	public function testNoSuperUserAndNoDebugUsesNonDebugPage(): void
+	{
+		$this->assertFalse(BootstrapUtilities::shouldUseDebugErrorHandler(true, false, false, 'default', false));
+	}
+
+	public function testMissingConfigurationUsesDebugPageEvenWithoutSuperUser(): void
+	{
+		$this->assertTrue(BootstrapUtilities::shouldUseDebugErrorHandler(false, false, false, 'default', false));
+	}
+
+	public function testSuperUserIsDetectedFromTheUserProvider(): void
+	{
+		$user = new class {
+			public function getId(): int { return 1; }
+			public function getPrivilege(string $privilege, bool $default = false): bool
+			{
+				return $privilege === 'panopticon.super';
+			}
+		};
+
+		$this->assertTrue(BootstrapUtilities::isSuperUser(fn() => $user));
+	}
+
+	public function testNonSuperUserIsNotASuperUser(): void
+	{
+		$user = new class {
+			public function getId(): int { return 2; }
+			public function getPrivilege(string $privilege, bool $default = false): bool { return false; }
+		};
+
+		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => $user));
+	}
+
+	public function testGuestIsNotASuperUserEvenIfThePrivilegeLookupSaysYes(): void
+	{
+		$user = new class {
+			public function getId(): int { return 0; }
+			public function getPrivilege(string $privilege, bool $default = false): bool { return true; }
+		};
+
+		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => $user));
+	}
+
+	public function testNoUserIsNotASuperUser(): void
+	{
+		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => null));
+	}
+
+	public function testExceptionWhileDetectingTheUserIsNotASuperUser(): void
+	{
+		$this->assertFalse(BootstrapUtilities::isSuperUser(function () { throw new \RuntimeException('No DB'); }));
+	}
+
+	public function testErrorWhileDetectingTheUserIsNotASuperUser(): void
+	{
+		$this->assertFalse(BootstrapUtilities::isSuperUser(function () { return (new \stdClass())->foo(); }));
+	}
 }

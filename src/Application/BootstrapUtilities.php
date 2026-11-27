@@ -16,6 +16,7 @@ use Awf\Utils\Ip;
 use Composer\CaBundle\CaBundle;
 use Dotenv\Dotenv;
 use ReflectionException;
+use ReflectionMethod;
 use ReflectionObject;
 use Symfony\Component\ErrorHandler\ErrorHandler;
 use Symfony\Component\ErrorHandler\ErrorRenderer\HtmlErrorRenderer;
@@ -155,54 +156,144 @@ final class BootstrapUtilities
 		$errorHandler->throwAt(0, true);
 
 		/**
-		 * Set up maximum error handling in the following conditions:
+		 * Decide, when an exception actually happens, between the full debug page and the friendly page.
 		 *
-		 * - No configuration file is present (initial setup)
-		 * - The AKEEBADEBUG constant is set and is true
-		 * - The debug configuration option is enabled
-		 * - The error_reporting configuration option is set to `maximum`
+		 * We cannot decide now: whether the logged in user is a Super User is only known once the application has
+		 * booted. The handler below is therefore a thin wrapper around two Symfony error handlers.
 		 */
-		if (
-			self::shouldUseDebugErrorHandler(
-				self::hasConfiguration(),
-				defined('AKEEBADEBUG') && constant('AKEEBADEBUG'),
-				(bool) self::getInitialConfiguration()->get('debug', false),
-				(string) self::getInitialConfiguration()->get('error_reporting', 'default')
-			)
-		)
+		$debugHandler = new ErrorHandler(null, true);
+		$render       = new ReflectionMethod(ErrorHandler::class, 'renderException');
+
+		$errorHandler->setExceptionHandler(
+			static function (Throwable $exception) use ($errorHandler, $debugHandler, $render): void
+			{
+				$render->invoke(self::shouldRenderDebugPageNow() ? $debugHandler : $errorHandler, $exception);
+			}
+		);
+	}
+
+	/**
+	 * Evaluate, at the time an exception is being rendered, whether the full debug page may be shown.
+	 *
+	 * The configuration-based flags are cheap and are evaluated first. The Super User check, which touches the
+	 * container, the session and potentially the database, only runs when none of them is enough.
+	 *
+	 * Never throws: if anything goes wrong evaluating the flags, the friendly page is shown.
+	 *
+	 * @return  bool
+	 * @since   2.5.0
+	 */
+	private static function shouldRenderDebugPageNow(): bool
+	{
+		try
 		{
-			$errorHandler->setExceptionHandler(
-				[
-					new ErrorHandler(null, true),
-					'renderException',
-				]
+			$hasConfiguration = self::hasConfiguration();
+			$akeebaDebug      = defined('AKEEBADEBUG') && constant('AKEEBADEBUG');
+			$config           = self::getInitialConfiguration();
+			$debugOption      = (bool) $config->get('debug', false);
+			$errorReporting   = (string) $config->get('error_reporting', 'default');
+
+			$flagsOnly = self::shouldUseDebugErrorHandler(
+				$hasConfiguration, (bool) $akeebaDebug, $debugOption, $errorReporting, false
 			);
+
+			if ($flagsOnly)
+			{
+				return true;
+			}
+
+			return self::shouldUseDebugErrorHandler(
+				$hasConfiguration, (bool) $akeebaDebug, $debugOption, $errorReporting,
+				self::isSuperUser(self::getCurrentUserWithoutSideEffects(...))
+			);
+		}
+		catch (Throwable)
+		{
+			return false;
+		}
+	}
+
+	/**
+	 * Get the currently logged in user, but only if the session is already running.
+	 *
+	 * Reading the session segment would start a session (sending headers) if none is active. We are rendering an
+	 * error page, possibly before the application has booted, so we must not do that: no active session simply means
+	 * "nobody we know is logged in".
+	 *
+	 * @return  object|null
+	 * @since   2.5.0
+	 */
+	private static function getCurrentUserWithoutSideEffects(): ?object
+	{
+		$container = Factory::getContainer();
+
+		if (!$container->session->isStarted())
+		{
+			return null;
+		}
+
+		return $container->userManager->getUser();
+	}
+
+	/**
+	 * Is the user returned by the provider a (real, not guest) Super User?
+	 *
+	 * Fails safe: a null user, a guest, or *any* Throwable (no container, no database, a half-booted application)
+	 * means "not a Super User".
+	 *
+	 * @param   callable  $userProvider  Returns the current user object, or null.
+	 *
+	 * @return  bool
+	 * @since   2.5.0
+	 */
+	public static function isSuperUser(callable $userProvider): bool
+	{
+		try
+		{
+			$user = $userProvider();
+
+			if (!is_object($user) || (int) $user->getId() <= 0)
+			{
+				return false;
+			}
+
+			return (bool) $user->getPrivilege('panopticon.super', false);
+		}
+		catch (Throwable)
+		{
+			return false;
 		}
 	}
 
 	/**
 	 * Should the exception handler render the full debug page (stack trace, request and session data)?
 	 *
-	 * Yes only when no configuration file is present (initial setup), the AKEEBADEBUG constant is set, the `debug`
-	 * configuration option is enabled, or the `error_reporting` configuration option is `maximum`. In every other
-	 * case the user gets the friendly, non-debug error page.
+	 * Yes when the AKEEBADEBUG constant is set, the `debug` configuration option is enabled, the `error_reporting`
+	 * configuration option is `maximum`, or the current user is a Super User. In every other case the user gets the
+	 * friendly, non-debug error page.
+	 *
+	 * Deliberate exception: with no configuration file (initial setup) we show the full page. There are no users,
+	 * sessions or secrets yet, and the person running the setup wizard needs the details to fix their server.
 	 *
 	 * @param   bool    $hasConfiguration  Is there a configuration file?
 	 * @param   bool    $akeebaDebug       Is the AKEEBADEBUG constant defined and true?
 	 * @param   bool    $debugOption       The value of the `debug` configuration option.
 	 * @param   string  $errorReporting    The value of the `error_reporting` configuration option.
+	 * @param   bool    $isSuperUser       Is the currently logged in user a Super User?
 	 *
 	 * @return  bool
 	 * @since   2.5.0
 	 */
 	public static function shouldUseDebugErrorHandler(
-		bool $hasConfiguration, bool $akeebaDebug, bool $debugOption, string $errorReporting
+		bool $hasConfiguration, bool $akeebaDebug, bool $debugOption, string $errorReporting,
+		bool $isSuperUser = false
 	): bool
 	{
 		return !$hasConfiguration
 		       || $akeebaDebug
 		       || $debugOption
-		       || $errorReporting === 'maximum';
+		       || $errorReporting === 'maximum'
+		       || $isSuperUser;
 	}
 
 	/**
