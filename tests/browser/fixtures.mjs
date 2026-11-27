@@ -149,19 +149,11 @@ function wordpressConfig()
 export function provision()
 {
 	// The entrypoint's admin is a Super User (user:create makes one). The viewer has no privileges of their own: they
-	// get them through a group. user:add exits non-zero even on success (AWF's saveUser() returns void), which
-	// execFileSync reports as an error: seed() verifies that the users exist.
-	try
-	{
-		cli(
-			"user:add", `--username=${viewer.username}`, `--password=${viewer.password}`, `--email=${viewer.email}`,
-			"--name=E2E Viewer", "--overwrite"
-		);
-	}
-	catch (e)
-	{
-		// See above.
-	}
+	// get them through a group, which seed() creates.
+	cli(
+		"user:add", `--username=${viewer.username}`, `--password=${viewer.password}`, `--email=${viewer.email}`,
+		"--name=E2E Viewer", "--overwrite"
+	);
 
 	return seed();
 }
@@ -179,14 +171,7 @@ function seed()
 	sql(`DELETE FROM #__sites WHERE name LIKE 'E2E %'`);
 	sql(`DELETE FROM #__groups WHERE title = 'E2E viewers'`);
 
-	try
-	{
-		cli("group:add", "--title=E2E viewers", "--privilege=panopticon.view");
-	}
-	catch (e)
-	{
-		// Same cosmetic non-zero exit as user:create: verify by looking for the row.
-	}
+	cli("group:add", "--title=E2E viewers", "--privilege=panopticon.view");
 
 	const groupId = Number(sql(`SELECT id FROM #__groups WHERE title = 'E2E viewers'`));
 
