@@ -1461,9 +1461,13 @@ class Sites extends DataController
 		if (!$this->canAddEditOrSave($model))
 		{
 			// Redirect on error
-			if ($customURL = $this->input->getBase64('returnurl', ''))
+			$customURL = (string) $this->input->getBase64('returnurl', '');
+			$customURL = $customURL !== '' ? (string) @base64_decode($customURL) : '';
+
+			// Never redirect to another site, e.g. a phishing page.
+			if ($customURL !== '' && !Uri::isInternal($customURL))
 			{
-				$customURL = base64_decode($customURL);
+				$customURL = '';
 			}
 
 			$router = $this->container->router;
