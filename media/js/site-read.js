@@ -151,13 +151,19 @@
      */
     const attachExtensionFilterHandlers = () =>
     {
-        [].slice.call(document.querySelectorAll(".extensionFilter")).forEach((el) =>
+        const attach = (el) =>
         {
-            el.addEventListener("click", applyExtensionFilters)
-        });
+            if (!el || el.dataset.pnpFilterBound)
+            {
+                return;
+            }
 
-        document.getElementById("extensions-filter-search-button")?.
-            addEventListener("click", applyExtensionFilters);
+            el.dataset.pnpFilterBound = "1";
+            el.addEventListener("click", applyExtensionFilters);
+        };
+
+        [].slice.call(document.querySelectorAll(".extensionFilter")).forEach(attach);
+        attach(document.getElementById("extensions-filter-search-button"));
     };
 
     // =========================================================================
@@ -321,20 +327,42 @@
     const TOOLTIP_SELECTOR = "[data-toggle-tooltip=\"tooltip\"],[data-bs-toggle=\"tooltip\"],[data-bs-tooltip=\"tooltip\"]";
 
     /**
+     * Dispose the Bootstrap Tooltip of an element, if it has one.
+     *
+     * A tooltip which is showing, or fading out, has a queued callback (it checks the trigger state when the
+     * transition ends). Disposing the instance before that callback runs makes it throw "Cannot convert undefined or
+     * null to object" in _isWithActiveTrigger. So a visible tooltip is hidden first, and disposed once it says it is
+     * hidden. This also removes its tip node from the document.
+     *
+     * @param {Element} el
+     */
+    const disposeTooltip = (el) =>
+    {
+        const tooltip = bootstrap.Tooltip.getInstance(el);
+
+        if (!tooltip)
+        {
+            return;
+        }
+
+        // aria-describedby is set when the tip is created, and removed when it has finished hiding.
+        if (!el.hasAttribute("aria-describedby"))
+        {
+            tooltip.dispose();
+
+            return;
+        }
+
+        el.addEventListener("hidden.bs.tooltip", () => tooltip.dispose(), {once: true});
+        tooltip.hide();
+    };
+
+    /**
      * Dispose all Bootstrap Tooltip instances within a root element.
      */
     const disposeTooltipsIn = (root) =>
     {
-        root.querySelectorAll(TOOLTIP_SELECTOR)
-            .forEach((el) =>
-            {
-                const tooltip = bootstrap.Tooltip.getInstance(el);
-
-                if (tooltip)
-                {
-                    tooltip.dispose();
-                }
-            });
+        root.querySelectorAll(TOOLTIP_SELECTOR).forEach(disposeTooltip);
     };
 
     /**
@@ -343,7 +371,7 @@
     const initTooltipsIn = (root) =>
     {
         root.querySelectorAll(TOOLTIP_SELECTOR)
-            .forEach((el) => new bootstrap.Tooltip(el));
+            .forEach((el) => bootstrap.Tooltip.getOrCreateInstance(el));
     };
 
     /**
@@ -679,10 +707,9 @@
         el.setAttribute("aria-disabled", "true");
         el.classList.add("disabled");
 
-        // A showing tooltip on a button which is about to be replaced would leave an orphan node in <body>.
-        const tooltip     = bootstrap.Tooltip.getInstance(el);
-        const hadTooltip  = !!tooltip;
-        tooltip?.dispose();
+        // A showing tooltip on a button which is about to be replaced would linger. Hide it; do not dispose it. If the section is replaced, applySections() disposes it safely. If not, it keeps
+        // working when the busy state ends.
+        bootstrap.Tooltip.getInstance(el)?.hide();
 
         const icon = el.querySelector(".fa, .fas, .far, .fab, [class*=\"fa-\"]");
         let spinner = null;
@@ -709,11 +736,6 @@
             if (spinner && icon && spinner.isConnected)
             {
                 spinner.replaceWith(icon);
-            }
-
-            if (hadTooltip && !bootstrap.Tooltip.getInstance(el))
-            {
-                new bootstrap.Tooltip(el);
             }
         };
     };

@@ -146,16 +146,18 @@ $hasError            = !empty($lastError);
             <strong>@lang('PANOPTICON_SITE_LBL_EXTENSIONS_FILTERS')</strong>
 
             @foreach($this->extensionFilters as $filterName => $icon)
-                <button type="button"
-                        class="btn btn-outline-secondary extensionFilter"
-                        data-bs-toggle="button"
-                        data-ext-filter="{{ $filterName }}"
-                        data-toggle-tooltip="tooltip"
-                        data-bs-title="{{{ str_replace('"', '\'', $this->getLanguage()->text('PANOPTICON_SITE_LBL_EXTENSIONS_' . str_replace('-', '_', $filterName))) }}}"
+                <span data-toggle-tooltip="tooltip"
+                      data-bs-title="{{{ str_replace('"', '\'', $this->getLanguage()->text('PANOPTICON_SITE_LBL_EXTENSIONS_' . str_replace('-', '_', $filterName))) }}}"
                 >
-                    <span class="fa {{ $icon }}" aria-hidden="true"></span>
-                    <span class="visually-hidden">@lang('PANOPTICON_SITE_LBL_EXTENSIONS_' . str_replace('-', '_', $filterName))</span>
-                </button>
+                    <button type="button"
+                            class="btn btn-outline-secondary extensionFilter"
+                            data-bs-toggle="button"
+                            data-ext-filter="{{ $filterName }}"
+                    >
+                        <span class="fa {{ $icon }}" aria-hidden="true"></span>
+                        <span class="visually-hidden">@lang('PANOPTICON_SITE_LBL_EXTENSIONS_' . str_replace('-', '_', $filterName))</span>
+                    </button>
+                </span>
 
             @endforeach
         </div>
