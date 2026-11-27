@@ -7779,6 +7779,21 @@ msgid "Successfully updated Panopticon"
 msgstr "Panopticon aggiornato con successo"
 
 #, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_POSTINSTALL_CONFIRM_HEAD"
+msgid "One more step to finish the update"
+msgstr "Ancora un passaggio per completare l’aggiornamento"
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_POSTINSTALL_CONFIRM_BODY"
+msgid "The new files have been installed, but the final update step has not run yet because your security token could not be verified. Click the button to finish the update."
+msgstr "I nuovi file sono stati installati, ma l’ultimo passaggio dell’aggiornamento non è ancora stato eseguito perché non è stato possibile verificare il token di sicurezza. Fai clic sul pulsante per completare l’aggiornamento."
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_BTN_POSTINSTALL_CONFIRM"
+msgid "Finish the update"
+msgstr "Completa l’aggiornamento"
+
+#, phpformat
 msgctxt "PANOPTICON_SELFUPDATE_LBL_NOT_LOADED_HEAD"
 msgid "The updates cannot be loaded"
 msgstr "Gli aggiornamenti non possono essere caricati"

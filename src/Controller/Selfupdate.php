@@ -176,7 +176,24 @@ class Selfupdate extends Controller
 
 	public function postinstall()
 	{
-		$this->csrfProtection();
+		/**
+		 * The new code's first request may not see the token the old code put in the URL. The files are already
+		 * replaced at this point, so failing hard would leave the update unfinished. Instead, ask the user to
+		 * confirm; the button POSTs a fresh token, which csrfProtection() checks below on the next request.
+		 *
+		 * This page changes no state. Only this task is relaxed; all others fail on an invalid token.
+		 */
+		try
+		{
+			$this->csrfProtection();
+		}
+		catch (\Exception)
+		{
+			$this->getView()->setLayout('postinstall_confirm');
+			$this->display();
+
+			return;
+		}
 
 		/** @var \Akeeba\Panopticon\Model\Selfupdate $model */
 		$model = $this->getModel();

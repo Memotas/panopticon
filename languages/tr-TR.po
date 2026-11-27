@@ -8763,6 +8763,18 @@ msgctxt "PANOPTICON_SELFUPDATE_LBL_SUCCESS"
 msgid "Successfully updated Panopticon"
 msgstr "Panopticon başarıyla güncellendi"
 
+msgctxt "PANOPTICON_SELFUPDATE_LBL_POSTINSTALL_CONFIRM_HEAD"
+msgid "One more step to finish the update"
+msgstr "Güncellemeyi bitirmek için bir adım daha"
+
+msgctxt "PANOPTICON_SELFUPDATE_LBL_POSTINSTALL_CONFIRM_BODY"
+msgid "The new files have been installed, but the final update step has not run yet because your security token could not be verified. Click the button to finish the update."
+msgstr "Yeni dosyalar yüklendi ancak güvenlik belirteciniz doğrulanamadığı için güncellemenin son adımı henüz çalıştırılmadı. Güncellemeyi bitirmek için düğmeye tıklayın."
+
+msgctxt "PANOPTICON_SELFUPDATE_BTN_POSTINSTALL_CONFIRM"
+msgid "Finish the update"
+msgstr "Güncellemeyi bitir"
+
 msgctxt "PANOPTICON_SELFUPDATE_LBL_NOT_LOADED_HEAD"
 msgid "The updates cannot be loaded"
 msgstr "Güncellemeler yüklenemiyor"

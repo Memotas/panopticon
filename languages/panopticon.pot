@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: 2.5.0\n"
-"POT-Creation-Date: 2026-11-11 11:35:21\n"
+"POT-Creation-Date: 2026-11-27 10:56:29\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -8475,6 +8475,21 @@ msgstr ""
 #, phpformat
 msgctxt "PANOPTICON_SELFUPDATE_LBL_SUCCESS"
 msgid "Successfully updated Panopticon"
+msgstr ""
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_POSTINSTALL_CONFIRM_HEAD"
+msgid "One more step to finish the update"
+msgstr ""
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_POSTINSTALL_CONFIRM_BODY"
+msgid "The new files have been installed, but the final update step has not run yet because your security token could not be verified. Click the button to finish the update."
+msgstr ""
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_BTN_POSTINSTALL_CONFIRM"
+msgid "Finish the update"
 msgstr ""
 
 #, phpformat

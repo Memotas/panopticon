@@ -8679,6 +8679,18 @@ msgctxt "PANOPTICON_SELFUPDATE_LBL_SUCCESS"
 msgid "Successfully updated Panopticon"
 msgstr "Ενημερώθηκε με επιτυχία το Panopticon"
 
+msgctxt "PANOPTICON_SELFUPDATE_LBL_POSTINSTALL_CONFIRM_HEAD"
+msgid "One more step to finish the update"
+msgstr "Ένα ακόμη βήμα για την ολοκλήρωση της ενημέρωσης"
+
+msgctxt "PANOPTICON_SELFUPDATE_LBL_POSTINSTALL_CONFIRM_BODY"
+msgid "The new files have been installed, but the final update step has not run yet because your security token could not be verified. Click the button to finish the update."
+msgstr "Τα νέα αρχεία έχουν εγκατασταθεί, αλλά το τελικό βήμα της ενημέρωσης δεν έχει εκτελεστεί ακόμη, επειδή δεν ήταν δυνατή η επαλήθευση του διακριτικού ασφαλείας σας. Κάντε κλικ στο κουμπί για να ολοκληρώσετε την ενημέρωση."
+
+msgctxt "PANOPTICON_SELFUPDATE_BTN_POSTINSTALL_CONFIRM"
+msgid "Finish the update"
+msgstr "Ολοκλήρωση της ενημέρωσης"
+
 msgctxt "PANOPTICON_SELFUPDATE_LBL_NOT_LOADED_HEAD"
 msgid "The updates cannot be loaded"
 msgstr "Δεν είναι δυνατή η φόρτωση των ενημερώσεων"
