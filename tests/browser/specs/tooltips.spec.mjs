@@ -94,4 +94,16 @@ test.describe("tooltips are initialised once", () => {
 		expect(await trigger.evaluate((el) => bootstrap.Tooltip.getInstance(el)._config.html)).toBe(true);
 		await watch.check();
 	});
+
+	test("the API token form shows one tooltip on the expand/collapse button", async ({page}) => {
+		const watch = watchPage(page);
+
+		await countTooltipConstructions(page);
+		await page.goto("/index.php?view=apitokens&task=add");
+		const trigger = page.locator("main [data-bs-tooltip=tooltip]").first();
+		await expect(trigger).toBeVisible();
+		await expectSingleTooltip(page, trigger);
+		expect(await doubled(page), "elements with more than one Tooltip constructed").toEqual([]);
+		await watch.check();
+	});
 });

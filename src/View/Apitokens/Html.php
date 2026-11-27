@@ -63,6 +63,7 @@ class Html extends BaseHtmlView
 
 		$this->populateApiUrls();
 		$this->populateQuota();
+		$this->addTooltipJavaScript();
 		$this->tokenValue = '';
 
 		return $result;
@@ -74,6 +75,7 @@ class Html extends BaseHtmlView
 
 		$this->populateApiUrls();
 		$this->populateQuota();
+		$this->addTooltipJavaScript();
 
 		/** @var Apitoken $model */
 		$model = $this->getModel();
@@ -114,6 +116,23 @@ class Html extends BaseHtmlView
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Initialises the Bootstrap tooltips of the token form.
+	 *
+	 * @return  void
+	 */
+	private function addTooltipJavaScript(): void
+	{
+		$js = <<< JS
+window.addEventListener('DOMContentLoaded', () => {
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"],[data-bs-tooltip="tooltip"]')
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => bootstrap.Tooltip.getOrCreateInstance(tooltipTriggerEl))
+    });
+
+JS;
+		$this->container->application->getDocument()->addScriptDeclaration($js);
 	}
 
 	private function populateApiUrls(): void
