@@ -1347,7 +1347,7 @@ class Sites extends DataController
 			$url    = !empty($customURL)
 				? $customURL
 				: $router->route(
-					'index.php?&view=' . Inflector::pluralize($this->view)
+					'index.php?view=' . Inflector::pluralize($this->view)
 				);
 			$this->setRedirect($url, $this->getLanguage()->text('AWF_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 'error');
 

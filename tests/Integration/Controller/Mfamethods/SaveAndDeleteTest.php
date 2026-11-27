@@ -120,4 +120,64 @@ class SaveAndDeleteTest extends AbstractControllerIntegrationTestCase
 		$this->assertMatchesRegularExpression('/[?&]id=' . $this->userId . '(&|$)/', $target);
 		$this->assertStringNotContainsString('id==', $target);
 	}
+
+	public function testSaveErrorRedirectUrlHasNoStrayAmpersand(): void
+	{
+		// A method plugin which rejects the submitted setup, as the Passkeys plugin does with a bad attestation.
+		$dispatcher = $this->container->eventDispatcher;
+		$rejecting  = new class($dispatcher, $this->container, $this->container->language) extends TOTP {
+			public function onMfaSaveSetup(\Akeeba\Panopticon\Model\Mfa $record, \Awf\Input\Input $input): array
+			{
+				throw new \RuntimeException('Rejected');
+			}
+		};
+
+		// The router normalises a stray "?&", so the visible redirect looks the same either way. Record what the
+		// controller hands to the router instead.
+		$originalRouter = $this->container->router;
+		$routed         = [];
+		$recorder       = new class($originalRouter, $routed) {
+			public function __construct(private object $inner, private array &$routed)
+			{
+			}
+
+			public function __call(string $name, array $arguments): mixed
+			{
+				if ($name === 'route')
+				{
+					$this->routed[] = $arguments[0];
+				}
+
+				return $this->inner->$name(...$arguments);
+			}
+		};
+
+		unset($this->container['router']);
+		$this->container['router'] = $recorder;
+
+		try
+		{
+			$this->dispatch(
+				Mfamethods::class, 'save', [
+					'view'    => 'mfamethods',
+					'task'    => 'save',
+					'user_id' => $this->userId,
+					'id'      => 0,
+					'method'  => 'totp',
+					'title'   => 'Test',
+				]
+			);
+		}
+		finally
+		{
+			unset($this->container['router']);
+			$this->container['router'] = fn() => $originalRouter;
+			$dispatcher->detach($rejecting);
+		}
+
+		$routed = array_values(array_filter($routed, fn(string $url) => str_contains($url, 'view=mfamethod')));
+
+		$this->assertCount(1, $routed);
+		$this->assertStringStartsWith('index.php?view=mfamethod', $routed[0]);
+	}
 }

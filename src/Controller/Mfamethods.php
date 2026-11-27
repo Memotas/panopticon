@@ -216,7 +216,7 @@ class Mfamethods extends Controller
 		catch (RuntimeException $e)
 		{
 			// Go back to the edit page
-			$nonSefUrl = 'index.php?&view=mfamethod&task=';
+			$nonSefUrl = 'index.php?view=mfamethod&task=';
 
 			if ($id)
 			{
