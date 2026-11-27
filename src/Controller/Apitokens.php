@@ -10,6 +10,7 @@ namespace Akeeba\Panopticon\Controller;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Trait\ACLTrait;
+use Akeeba\Panopticon\Controller\Trait\SafeReturnUrlTrait;
 use Akeeba\Panopticon\Library\Enumerations\ApiScope;
 use Akeeba\Panopticon\Model\Apitoken;
 use Akeeba\Panopticon\Model\AuditLog;
@@ -29,6 +30,7 @@ use Awf\Utils\Ip;
 class Apitokens extends DataController
 {
 	use ACLTrait;
+	use SafeReturnUrlTrait;
 
 	/**
 	 * IDs of tokens about to be deleted, captured before {@see DataController::remove()}
@@ -40,6 +42,8 @@ class Apitokens extends DataController
 
 	public function execute($task)
 	{
+		$this->guardReturnUrlInput();
+
 		$this->aclCheck($task);
 
 		// Gate: users whose effective token limit is 0 may only browse and delete.

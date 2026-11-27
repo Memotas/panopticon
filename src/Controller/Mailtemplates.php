@@ -10,14 +10,18 @@ namespace Akeeba\Panopticon\Controller;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Trait\ACLTrait;
+use Akeeba\Panopticon\Controller\Trait\SafeReturnUrlTrait;
 use Awf\Mvc\DataController;
 
 class Mailtemplates extends DataController
 {
 	use ACLTrait;
+	use SafeReturnUrlTrait;
 
 	public function execute($task)
 	{
+		$this->guardReturnUrlInput();
+
 		$this->aclCheck($task);
 
 		return parent::execute($task);

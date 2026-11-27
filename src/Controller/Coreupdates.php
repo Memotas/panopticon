@@ -9,6 +9,7 @@ namespace Akeeba\Panopticon\Controller;
 
 
 use Akeeba\Panopticon\Controller\Trait\ACLTrait;
+use Akeeba\Panopticon\Controller\Trait\SafeReturnUrlTrait;
 use Akeeba\Panopticon\Library\Enumerations\CMSType;
 use Akeeba\Panopticon\Library\Security\ReturnUrl;
 use Akeeba\Panopticon\Library\Task\Status;
@@ -25,9 +26,12 @@ class Coreupdates extends DataController
 	use EnqueueJoomlaUpdateTrait;
 	use EnqueueWordPressUpdateTrait;
 	use ACLTrait;
+	use SafeReturnUrlTrait;
 
 	public function execute($task)
 	{
+		$this->guardReturnUrlInput();
+
 		$this->aclCheck($task);
 
 		return parent::execute($task);
