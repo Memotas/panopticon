@@ -117,7 +117,7 @@ $hasError            = !empty($lastError);
 
 @section('extUpdateReloadButton')
     <a class="btn btn-outline-secondary btn-sm" role="button"
-       href="@route(sprintf('index.php?view=site&task=refreshExtensionsInformation&id=%d&%s=1', $this->item->id, $token))"
+       data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=refreshExtensionsInformation&id=%d&%s=1', $this->item->id, $token))"
        data-bs-toggle="tooltip" data-bs-placement="bottom"
        data-bs-title="@lang('PANOPTICON_SITE_LBL_EXTENSIONS_UPDATE_INFO')"
     >
@@ -200,12 +200,12 @@ $hasError            = !empty($lastError);
                         @sprintf('PANOPTICON_SITE_LBL_EXTENSION_UPDATE_MAYBE_STUCK_HELP', $this->getContainer()->html->basic->date($extensionsUpdateTask->last_execution, $this->getLanguage()->text('DATE_FORMAT_LC7')))
                     </div>
                     <div class="d-flex flex-row align-items-center gap-4 mt-3">
-                        <a href="@route(sprintf('index.php?view=site&task=resetExtensionUpdate&resetqueue=0&id=%d&%s=1', $this->item->id, $token))"
+                        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=resetExtensionUpdate&resetqueue=0&id=%d&%s=1', $this->item->id, $token))"
                            class="btn btn-success" role="button">
                             <span class="fa fa-refresh" aria-hidden="true"></span>
                             @lang('PANOPTICON_SITE_LBL_EXTENSION_UPDATE_RESCHEDULE')
                         </a>
-                        <a href="@route(sprintf('index.php?view=site&task=resetExtensionUpdate&resetqueue=1&id=%d&%s=1', $this->item->id, $token))"
+                        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=resetExtensionUpdate&resetqueue=1&id=%d&%s=1', $this->item->id, $token))"
                            class="btn btn-outline-danger btn-sm" role="button">
                             <span class="fa fa-fw fa-xmark-circle" aria-hidden="true"></span>
                             @lang('PANOPTICON_SITE_LBL_EXTENSION_UPDATE_CANCEL')
@@ -250,7 +250,7 @@ $hasError            = !empty($lastError);
                 @endif
 
                 {{-- Button to reset the error (by removing the failed task) --}}
-                <a href="@route(sprintf('index.php?view=site&task=clearExtensionUpdatesScheduleError&id=%d&%s=1', $this->item->id, $token))"
+                <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=clearExtensionUpdatesScheduleError&id=%d&%s=1', $this->item->id, $token))"
                    class="btn btn-primary mt-3" role="button">
                     <span class="fa fa-eraser" aria-hidden="true"></span>
                     @lang('PANOPTICON_SITE_LBL_JUPDATE_SCHEDULE_CLEAR_ERROR')
@@ -267,12 +267,12 @@ $hasError            = !empty($lastError);
                 @lang('PANOPTICON_SITE_LBL_EXTENSION_UPDATE_STUCK_HELP')
             </div>
             <div class="d-flex flex-row align-items-center gap-4 mt-3">
-                <a href="@route(sprintf('index.php?view=site&task=resetExtensionUpdate&resetqueue=0&id=%d&%s=1', $this->item->id, $token))"
+                <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=resetExtensionUpdate&resetqueue=0&id=%d&%s=1', $this->item->id, $token))"
                    class="btn btn-success" role="button">
                     <span class="fa fa-refresh" aria-hidden="true"></span>
                     @lang('PANOPTICON_SITE_LBL_EXTENSION_UPDATE_RESCHEDULE')
                 </a>
-                <a href="@route(sprintf('index.php?view=site&task=resetExtensionUpdate&resetqueue=1&id=%d&%s=1', $this->item->id, $token))"
+                <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=resetExtensionUpdate&resetqueue=1&id=%d&%s=1', $this->item->id, $token))"
                    class="btn btn-outline-danger btn-sm" role="button">
                     <span class="fa fa-fw fa-xmark-circle" aria-hidden="true"></span>
                     @lang('PANOPTICON_SITE_LBL_EXTENSION_UPDATE_CANCEL')
@@ -549,14 +549,14 @@ $hasError            = !empty($lastError);
                                     <?php $pluginKey = ($item->type === 'plugin' ? 'plg_' : 'tpl_') . str_replace('/', '_', $item->extension_id) ?>
                                     <a class="btn btn-sm btn-outline-primary" role="button"
                                        title="@sprintf('PANOPTICON_SITE_LBL_EXTENSION_UPDATE_SCHEDULE_UPDATE', $this->escape($item->version->new))"
-                                       href="@route(sprintf('index.php?view=site&task=schedulePluginUpdate&site_id=%d&id=%s&%s=1', $this->item->id, $pluginKey, $token))">
+                                       data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=schedulePluginUpdate&site_id=%d&id=%s&%s=1', $this->item->id, $pluginKey, $token))">
                                         <span class="fa fa-bolt" aria-hidden="true"></span>
                                         <span class="visually-hidden">@sprintf('PANOPTICON_SITE_LBL_EXTENSION_UPDATE_SCHEDULE_UPDATE', $this->escape($item->version->new))</span>
                                     </a>
                                 @else
                                     <a class="btn btn-sm btn-outline-primary" role="button"
                                        title="@sprintf('PANOPTICON_SITE_LBL_EXTENSION_UPDATE_SCHEDULE_UPDATE', $this->escape($item->version->new))"
-                                       href="@route(sprintf('index.php?view=site&task=scheduleExtensionUpdate&site_id=%d&id=%d&%s=1', $this->item->id, $item->extension_id, $token))">
+                                       data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=scheduleExtensionUpdate&site_id=%d&id=%d&%s=1', $this->item->id, $item->extension_id, $token))">
                                         <span class="fa fa-bolt" aria-hidden="true"></span>
                                         <span class="visually-hidden">@sprintf('PANOPTICON_SITE_LBL_EXTENSION_UPDATE_SCHEDULE_UPDATE', $this->escape($item->version->new))</span>
                                     </a>
