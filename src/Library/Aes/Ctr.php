@@ -81,7 +81,7 @@ abstract class Ctr
 		$pwBytes = [];
 		for ($i = 0; $i < $nBytes; $i++)
 		{
-			$pwBytes[$i] = ord(substr($password, $i, 1)) & 0xff;
+			$pwBytes[$i] = self::byteAt($password, $i);
 		}
 		$key = self::Cipher($pwBytes, self::KeyExpansion($pwBytes));
 		$key = array_merge($key, array_slice($key, 0, $nBytes - 16));  // expand key to 16/24/32 bytes long
@@ -95,7 +95,7 @@ abstract class Ctr
 		// encode nonce with seconds in 1st 4 bytes, and (repeated) ms part filling 2nd 4 bytes
 		for ($i = 0; $i < 4; $i++)
 		{
-			$counterBlock[$i] = @self::urs($nonceSec, $i * 8) & 0xff;
+			$counterBlock[$i] = self::urs($nonceSec, $i * 8) & 0xff;
 		}
 		for ($i = 0; $i < 4; $i++)
 		{
@@ -120,11 +120,11 @@ abstract class Ctr
 			// done in two stages for 32-bit ops: using two words allows us to go past 2^32 blocks (68GB)
 			for ($c = 0; $c < 4; $c++)
 			{
-				$counterBlock[15 - $c] = @self::urs($b, $c * 8) & 0xff;
+				$counterBlock[15 - $c] = self::urs($b, $c * 8) & 0xff;
 			}
 			for ($c = 0; $c < 4; $c++)
 			{
-				$counterBlock[15 - $c - 4] = @self::urs($b / 0x100000000, $c * 8);
+				$counterBlock[15 - $c - 4] = self::urs($b / 0x100000000, $c * 8);
 			}
 
 			$cipherCntr = self::Cipher($counterBlock, $keySchedule);  // -- encrypt counter block --
@@ -175,7 +175,7 @@ abstract class Ctr
 
 		for ($i = 0; $i < $nBytes; $i++)
 		{
-			$pwBytes[$i] = ord(substr($password, $i, 1)) & 0xff;
+			$pwBytes[$i] = self::byteAt($password, $i);
 		}
 
 		$key = self::Cipher($pwBytes, self::KeyExpansion($pwBytes));
@@ -187,7 +187,7 @@ abstract class Ctr
 
 		for ($i = 0; $i < 8; $i++)
 		{
-			$counterBlock[$i] = ord(substr($ctrTxt, $i, 1));
+			$counterBlock[$i] = self::byteAt($ctrTxt, $i);
 		}
 
 		// generate key schedule
@@ -212,12 +212,12 @@ abstract class Ctr
 			// set counter (block #) in last 8 bytes of counter block (leaving nonce in 1st 8 bytes)
 			for ($c = 0; $c < 4; $c++)
 			{
-				$counterBlock[15 - $c] = @self::urs($b, $c * 8) & 0xff;
+				$counterBlock[15 - $c] = self::urs($b, $c * 8) & 0xff;
 			}
 
 			for ($c = 0; $c < 4; $c++)
 			{
-				$counterBlock[15 - $c - 4] = @self::urs(($b + 1) / 0x100000000 - 1, $c * 8) & 0xff;
+				$counterBlock[15 - $c - 4] = self::urs(($b + 1) / 0x100000000 - 1, $c * 8) & 0xff;
 			}
 
 			$cipherCntr = self::Cipher($counterBlock, $keySchedule);  // encrypt counter block
@@ -431,8 +431,32 @@ abstract class Ctr
 		return $w;
 	}
 
+	/**
+	 * Returns the value of the byte at an offset of a binary string, or 0 past its end.
+	 *
+	 * Passwords shorter than the key are padded with zero bytes this way. ord() of the empty string substr() returns
+	 * past the end of a string is 0 too, but deprecated since PHP 8.5.
+	 *
+	 * @param   string  $string  The binary string
+	 * @param   int     $offset  The byte offset
+	 *
+	 * @return  int
+	 */
+	protected static function byteAt($string, $offset): int
+	{
+		$byte = substr((string) $string, $offset, 1);
+
+		return $byte === '' ? 0 : ord($byte);
+	}
+
 	protected static function urs($a, $b)
 	{
+		/**
+		 * The counter block arithmetic passes fractional floats, e.g. ($b + 1) / 0x100000000 - 1. Truncate them toward
+		 * zero, as the implicit float to int conversion of the bitwise AND below did; that conversion is deprecated for
+		 * floats with a fractional part since PHP 8.1. Do not use floor(): it turns -0.99... into -1, i.e. 0xffffffff.
+		 */
+		$a = (int) $a;
 		$a &= 0xffffffff;
 		$b &= 0x1f;  // (bounds check)
 		if ($a & 0x80000000 && $b > 0)
