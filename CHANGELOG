@@ -1,7 +1,7 @@
 <?php die(); ?>
 Akeeba Panopticon 2.5.0
 ================================================================================
-! Security fixes: return URLs, site access checks, JSON API task params, MFA, error page details (AWF 1.5.0)
+! Security fixes: return URLs, site access checks, JSON API task params, MFA, error page details
 + Extensions: sort by site, extension or version, and filter by installed version or outdated / not-highest version
 + Extensions: new button to reset all filters and sorting to the default
 + Dashboard: core file integrity status indicator (never checked / OK / modified files / check failed) [gh-1079]
