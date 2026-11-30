@@ -7,7 +7,7 @@ Twilight [1.2]
 Aurora [2.0]
 Daybreak [2.1 / 2.2 / 2.3]
 Sunrise [2.4]
-Cockcrow
+Cockcrow [2.5]
 Sunup
 Morning
 Daylight

@@ -1,6 +1,7 @@
 <?php die(); ?>
 Akeeba Panopticon 2.5.0
 ================================================================================
+! Security fixes: return URLs, site access checks, JSON API task params, MFA, error page details (AWF 1.5.0)
 + Extensions: sort by site, extension or version, and filter by installed version or outdated / not-highest version
 + Extensions: new button to reset all filters and sorting to the default
 + Dashboard: core file integrity status indicator (never checked / OK / modified files / check failed) [gh-1079]
@@ -17,8 +18,8 @@ Akeeba Panopticon 2.5.0
 # [HIGH] Dashboard: action buttons still led to a raw HTML fragment after the table auto-refreshed [gh-1088]
 # [HIGH] JSON API: tasks created or modified with `params` or `storage` were saved with NULL parameters [gh-1089]
 # [HIGH] User registration: the ALTCHA CAPTCHA never loaded or completed, so every registration was rejected
-# [HIGH] JSON API: task `params.sites` is limited to sites the user administers; `initiating_user` is forced to the caller [gh-1089]
-# [HIGH] Extension installation tasks re-check that the initiating user may install on each site before running [gh-1089]
+# [HIGH] JSON API: task params could target sites the user does not administer, or run as another user [gh-1089]
+# [HIGH] Extension install tasks could run on sites the initiating user may no longer install on [gh-1089]
 # [HIGH] Any logged-in user could view the overview page of sites they had no access to
 # [MEDIUM] `selfupdate:cleanup` left all tasks paused instead of resuming them
 # [MEDIUM] Self-update: a failed download, extraction or post-install step was shown as info and the update went on
