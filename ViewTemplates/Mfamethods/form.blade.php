@@ -12,12 +12,7 @@ use Awf\Uri\Uri;
 
 /** @var \Akeeba\Panopticon\View\Mfamethods\Html $this */
 
-$cancelURL = $this->container->router->route('index.php?view=users&task=edit&id=' . $this->user->getId());
-
-if (!empty($this->returnURL))
-{
-	$cancelURL = $this->escape(base64_decode($this->returnURL));
-}
+$cancelURL = $this->escape($this->getCancelURL());
 
 $recordId = (int) ($this->record->id ?? 0);
 $method   = $this->record->method ?? $this->getModel()->getState('method');

@@ -9,6 +9,7 @@ namespace Akeeba\Panopticon\View\Mfamethods;
 
 defined('AKEEBA') || die;
 
+use Akeeba\Panopticon\Library\Security\ReturnUrl;
 use Akeeba\Panopticon\Library\User\User;
 use Akeeba\Panopticon\Model\Mfamethods;
 use Akeeba\Panopticon\View\Trait\CrudTasksTrait;
@@ -29,6 +30,22 @@ class Html extends BaseHtmlView
 	public array $backupCodes = [];
 
 	public bool $isEditExisting = false;
+
+	/**
+	 * The URL the Cancel / Back button leads to: the return URL if it is safe, otherwise the user's edit page.
+	 *
+	 * The return URL comes from the request. A `javascript:` or external URL must never reach an `href`; HTML escaping
+	 * does not neutralise it. The result is NOT HTML-escaped; escape it on output.
+	 *
+	 * @return  string
+	 * @since   2.5.0
+	 */
+	public function getCancelURL(): string
+	{
+		$default = $this->container->router->route('index.php?view=users&task=edit&id=' . $this->user->getId());
+
+		return ReturnUrl::fromBase64($this->returnURL, $default);
+	}
 
 	public function display($tpl = null)
 	{
@@ -71,12 +88,7 @@ class Html extends BaseHtmlView
 
 		if ($this->record->method == 'backupcodes')
 		{
-			$cancelURL = $this->container->router->route('index.php?view=users&task=edit&id=' . $this->user->getId());
-
-			if (!empty($this->returnURL))
-			{
-				$cancelURL = $this->escape(base64_decode($this->returnURL));
-			}
+			$cancelURL = $this->escape($this->getCancelURL());
 
 			$refreshURL = $this->container->router->route(
 				sprintf(

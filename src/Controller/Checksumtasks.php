@@ -8,6 +8,7 @@
 namespace Akeeba\Panopticon\Controller;
 
 use Akeeba\Panopticon\Controller\Trait\ACLTrait;
+use Akeeba\Panopticon\Controller\Trait\SafeReturnUrlTrait;
 use Akeeba\Panopticon\Exception\AccessDenied;
 use Akeeba\Panopticon\Model\Site;
 use Akeeba\Panopticon\Model\Task;
@@ -20,6 +21,7 @@ defined('AKEEBA') || die;
 class Checksumtasks extends DataController
 {
 	use ACLTrait;
+	use SafeReturnUrlTrait;
 
 	private Site $site;
 
@@ -49,6 +51,8 @@ class Checksumtasks extends DataController
 
 	public function execute($task)
 	{
+		$this->guardReturnUrlInput();
+
 		$this->aclCheck($task);
 
 		$siteId     = $this->input->getInt('site_id', null);

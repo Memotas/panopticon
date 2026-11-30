@@ -10,6 +10,7 @@ namespace Akeeba\Panopticon\Controller;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Trait\ACLTrait;
+use Akeeba\Panopticon\Controller\Trait\SafeReturnUrlTrait;
 use Akeeba\Panopticon\Controller\Trait\AdminToolsIntegrationTrait;
 use Akeeba\Panopticon\Controller\Trait\CoreChecksumsIntegrationTrait;
 use Akeeba\Panopticon\Controller\Trait\AkeebaBackupIntegrationTrait;
@@ -45,6 +46,7 @@ use Throwable;
 class Sites extends DataController
 {
 	use ACLTrait;
+	use SafeReturnUrlTrait;
 	use EnqueueJoomlaUpdateTrait;
 	use EnqueueWordPressUpdateTrait;
 	use EnqueueExtensionUpdateTrait;
@@ -61,6 +63,8 @@ class Sites extends DataController
 
 	public function execute($task)
 	{
+		$this->guardReturnUrlInput();
+
 		$this->aclCheck($task);
 
 		return parent::execute($task);

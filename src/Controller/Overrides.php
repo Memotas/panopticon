@@ -10,6 +10,7 @@ namespace Akeeba\Panopticon\Controller;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Trait\ACLTrait;
+use Akeeba\Panopticon\Controller\Trait\SafeReturnUrlTrait;
 use Akeeba\Panopticon\Exception\AccessDenied;
 use Akeeba\Panopticon\Model\Site;
 use Awf\Mvc\DataController;
@@ -18,6 +19,7 @@ use Awf\Uri\Uri;
 class Overrides extends DataController
 {
 	use ACLTrait;
+	use SafeReturnUrlTrait;
 
 	private Site $site;
 
@@ -41,6 +43,8 @@ class Overrides extends DataController
 
 	public function execute($task)
 	{
+		$this->guardReturnUrlInput();
+
 		// First, do the standard ACL check
 		$this->aclCheck($task);
 

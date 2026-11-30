@@ -98,7 +98,7 @@ class Mfamethods extends Controller
 		$model->setState('method', $method);
 
 		// Pass the return URL to the view
-		$returnURL  = $this->input->getBase64('returnurl', '');
+		$returnURL  = $this->getSafeEncodedReturnUrl();
 		$viewLayout = $this->input->getString('layout', 'form');
 		$view       = $this->getView();
 		$view->setLayout($viewLayout);
@@ -142,7 +142,7 @@ class Mfamethods extends Controller
 		$model->setState('id', $id);
 
 		// Pass the return URL to the view
-		$returnURL  = $this->input->getBase64('returnurl', '');
+		$returnURL  = $this->getSafeEncodedReturnUrl();
 		$viewLayout = $this->input->getString('layout', 'form');
 		$view       = $this->getView();
 		$view->setLayout($viewLayout);
@@ -327,7 +327,7 @@ class Mfamethods extends Controller
 
 		// Redirect
 		$redirectUrl = sprintf("index.php?view=mfamethod&task=edit&user_id=%s&id=%s", $user_id, $backupCodesRecord->id);
-		$returnURL   = $this->input->getBase64('returnurl', '');
+		$returnURL   = $this->getSafeEncodedReturnUrl();
 
 		if (!empty($returnURL))
 		{
@@ -400,6 +400,19 @@ class Mfamethods extends Controller
 	 * @return  Mfa  The loaded record
 	 *
 	 */
+	/**
+	 * The base64 encoded `returnurl` input, or an empty string if it is not safe to redirect to.
+	 *
+	 * @return  string
+	 * @since   2.5.0
+	 */
+	private function getSafeEncodedReturnUrl(): string
+	{
+		$encoded = (string) $this->input->getBase64('returnurl', '');
+
+		return ReturnUrl::fromBase64($encoded, '') === '' ? '' : $encoded;
+	}
+
 	private function _assertValidRecordId(int $id, ?User $user = null): Mfa
 	{
 		$user ??= $this->container->userManager->getUser();
