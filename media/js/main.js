@@ -67,6 +67,40 @@
         );
     };
 
+    /**
+     * Dispose the Bootstrap Tooltip of an element, if it has one.
+     *
+     * A tooltip which is showing, or fading out, has a queued callback (it checks the trigger state when the
+     * transition ends). Disposing the instance before that callback runs makes it throw "Cannot convert undefined or
+     * null to object" in _isWithActiveTrigger. So a visible tooltip is hidden first, and disposed once it says it is
+     * hidden. This also removes its tip node from the document.
+     *
+     * NOTE: a copy of disposeTooltip() in site-read.js. They are separate scripts, loaded on different pages, with no
+     * module system between them. Keep the two in sync.
+     *
+     * @param {Element} el
+     */
+    const disposeTooltip = (el) =>
+    {
+        const tooltip = bootstrap.Tooltip.getInstance(el);
+
+        if (!tooltip)
+        {
+            return;
+        }
+
+        // aria-describedby is set when the tip is created, and removed when it has finished hiding.
+        if (!el.hasAttribute("aria-describedby"))
+        {
+            tooltip.dispose();
+
+            return;
+        }
+
+        el.addEventListener("hidden.bs.tooltip", () => tooltip.dispose(), {once: true});
+        tooltip.hide();
+    };
+
     let tableBodyRefreshInFlight = false;
 
     const tableBodyRefresh = () =>
@@ -110,16 +144,7 @@
                              }
 
                              // Dispose existing tooltips before replacing content
-                             elTbody.querySelectorAll("[data-bs-toggle=\"tooltip\"]")
-                                 .forEach((el) =>
-                                 {
-                                     const tooltip = bootstrap.Tooltip.getInstance(el);
-
-                                     if (tooltip)
-                                     {
-                                         tooltip.dispose();
-                                     }
-                                 });
+                             elTbody.querySelectorAll("[data-bs-toggle=\"tooltip\"]").forEach(disposeTooltip);
 
                              // Replace with server-rendered content (same-origin, CSRF-protected)
                              elTbody.innerHTML = newHtml;
