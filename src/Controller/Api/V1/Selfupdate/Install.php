@@ -22,6 +22,9 @@ use Akeeba\Panopticon\Library\Enumerations\ApiScope;
  * root, invalidates OPcache for the new PHP files, and clears precompiled Blade
  * templates. Requires {@see Download} to have run first.
  *
+ * The staged package is installed only if its SHA-256 checksum matches the one published for the latest release.
+ * A leftover, incomplete or tampered file, or a release with no known checksum, is refused.
+ *
  * Super-user only.
  *
  * @since  1.4.0
@@ -44,6 +47,18 @@ class Install extends AbstractApiHandler
 				409,
 				'No update package has been downloaded. Call /v1/selfupdate/download first.',
 				'selfupdate.not_downloaded'
+			);
+
+			return;
+		}
+
+		if (!$model->packageMatchesLatest($stagedPath))
+		{
+			$this->sendJsonError(
+				409,
+				'The staged update package does not match the checksum of the latest release. '
+				. 'Call /v1/selfupdate/download first.',
+				'selfupdate.package_mismatch'
 			);
 
 			return;

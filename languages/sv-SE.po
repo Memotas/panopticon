@@ -7774,9 +7774,54 @@ msgid "Could not execute the post-update actions."
 msgstr "Kunde inte utföra efter-uppdateringsåtgärderna."
 
 #, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_ERR_TASKS_STAY_PAUSED"
+msgid "Scheduled tasks stay paused until an update completes successfully. They also resume when you open the dashboard, or when you use the Resume tasks anyway button on the self-update page."
+msgstr "Schemalagda uppgifter förblir pausade tills en uppdatering har slutförts. De återupptas också när du öppnar instrumentpanelen, eller när du använder knappen ”Återuppta uppgifter ändå” på sidan för självuppdatering."
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_ERR_POST_ONLY"
+msgid "This action can only be taken using the Resume tasks anyway button."
+msgstr "Den här åtgärden kan bara utföras med knappen ”Återuppta uppgifter ändå”."
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_HEAD"
+msgid "Scheduled tasks are paused"
+msgstr "Schemalagda uppgifter är pausade"
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_BODY"
+msgid "Scheduled tasks are paused because a Panopticon update did not complete. Run the update again to resume them. You can also resume them without updating; opening the dashboard does the same."
+msgstr "Schemalagda uppgifter är pausade eftersom en uppdatering av Panopticon inte slutfördes. Kör uppdateringen igen för att återuppta dem. Du kan också återuppta dem utan att uppdatera; att öppna instrumentpanelen gör samma sak."
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_BTN_RESUME_TASKS"
+msgid "Resume tasks anyway"
+msgstr "Återuppta uppgifter ändå"
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_RESUMED"
+msgid "Scheduled tasks were resumed although the update did not complete."
+msgstr "De schemalagda uppgifterna har återupptagits trots att uppdateringen inte slutfördes."
+
+#, phpformat
 msgctxt "PANOPTICON_SELFUPDATE_LBL_SUCCESS"
 msgid "Successfully updated Panopticon"
 msgstr "Panopticon har uppdaterats framgångsrikt"
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_POSTINSTALL_CONFIRM_HEAD"
+msgid "One more step to finish the update"
+msgstr "Ett steg kvar för att slutföra uppdateringen"
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_LBL_POSTINSTALL_CONFIRM_BODY"
+msgid "The new files have been installed, but the final update step has not run yet because your security token could not be verified. Click the button to finish the update."
+msgstr "De nya filerna har installerats, men det sista uppdateringssteget har inte körts ännu eftersom din säkerhetstoken inte kunde verifieras. Klicka på knappen för att slutföra uppdateringen."
+
+#, phpformat
+msgctxt "PANOPTICON_SELFUPDATE_BTN_POSTINSTALL_CONFIRM"
+msgid "Finish the update"
+msgstr "Slutför uppdateringen"
 
 #, phpformat
 msgctxt "PANOPTICON_SELFUPDATE_LBL_NOT_LOADED_HEAD"

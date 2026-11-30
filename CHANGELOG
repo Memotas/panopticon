@@ -10,6 +10,9 @@ Akeeba Panopticon 2.5.0
 ~ Push notifications: subscriptions use the standard aes128gcm encryption, not the legacy aesgcm [gh-1095]
 ~ Cache: a callback which is a closure now requires an explicit cache key
 ~ Error page: full details are shown only to Super Users or when debugging is enabled [gh-1108]
+~ Self-update: a previously downloaded package is reused only if its SHA-256 checksum matches the release
+~ Self-update: a rejected security token at the final step now asks you to finish the update instead of failing
+~ Self-update: after a failed update, scheduled tasks stay paused until it completes or a Super User resumes them
 # [HIGH] Dashboard: action buttons still led to a raw HTML fragment after the table auto-refreshed [gh-1088]
 # [HIGH] JSON API: tasks created or modified with `params` or `storage` were saved with NULL parameters [gh-1089]
 # [HIGH] User registration: the ALTCHA CAPTCHA never loaded or completed, so every registration was rejected
@@ -17,11 +20,15 @@ Akeeba Panopticon 2.5.0
 # [HIGH] Extension installation tasks re-check that the initiating user may install on each site before running [gh-1089]
 # [HIGH] Any logged-in user could view the overview page of sites they had no access to
 # [MEDIUM] `selfupdate:cleanup` left all tasks paused instead of resuming them
+# [MEDIUM] Self-update: a failed download, extraction or post-install step was shown as info and the update went on
 # [MEDIUM] Listing or deleting items failed with SQL error 1064 when the table name prefix contained a hyphen
 # [MEDIUM] Return URLs such as https:///example.com could send users to another site after login or other actions
 # [MEDIUM] Cancel, save and other edit actions could send users to an external site through a crafted link
 # [MEDIUM] MFA method form: a crafted link could run script when the user clicked Cancel or Back
 # [MEDIUM] Error pages showed debug details (stack trace, request and session data) unless debugging was enabled
+# [LOW] Self-update: the success message was never shown after an update
+# [LOW] Self-update: a leftover or incomplete update package could be installed instead of downloading the update
+# [LOW] JSON API: /v1/selfupdate/install could install a leftover or incomplete update package
 # [LOW] Extensions: sorting by Site did nothing
 # [LOW] Push notifications: the VAPID contact was always noreply@example.com, not the Mail From address [gh-1094]
 # [LOW] Push notifications: one subscription with an unknown encoding held up every other pending notification [gh-1095]

@@ -208,7 +208,8 @@ trait ACLTrait
 			'*' => ['super'],
 		],
 		'selfupdate'    => [
-			'*' => ['super'],
+			'resumetasks' => ['super'],
+			'*'           => ['super'],
 		],
 		'sysconfig'     => [
 			'default'   => ['super'],

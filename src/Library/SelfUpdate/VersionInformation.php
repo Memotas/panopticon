@@ -26,6 +26,20 @@ class VersionInformation
 
 	public bool $preRelease = false;
 
+	/**
+	 * Expected SHA-256 checksum of the update package, lower-case hex. NULL when the feed does not provide one.
+	 *
+	 * @since  2.5.0
+	 */
+	public ?string $sha256 = null;
+
+	/**
+	 * Expected size of the update package in bytes. NULL when the feed does not provide one.
+	 *
+	 * @since  2.5.0
+	 */
+	public ?int $size = null;
+
 	public static function fromUpdateJson(array $data): self
 	{
 		$item = new self();
@@ -35,6 +49,8 @@ class VersionInformation
 		$item->releaseNotes = $data['releaseNotes'] ?? null;
 		$item->downloadUrl  = $data['download'] ?? null;
 		$item->preRelease   = false;
+		$item->sha256       = self::sanitiseSha256($data['sha256'] ?? null);
+		$item->size         = self::sanitiseSize($data['size'] ?? null);
 
 		if (!empty($data['date']))
 		{
@@ -82,11 +98,41 @@ class VersionInformation
 
 			if (!empty($item->downloadUrl))
 			{
+				// GitHub reports the digest as "sha256:<hex>"
+				$digest = $asset->digest ?? null;
+
+				if (is_string($digest) && str_starts_with(strtolower($digest), 'sha256:'))
+				{
+					$item->sha256 = self::sanitiseSha256(substr($digest, 7));
+				}
+
+				$item->size = self::sanitiseSize($asset->size ?? null);
+
 				break;
 			}
 		}
 
 		return $item;
+	}
+
+	private static function sanitiseSha256(mixed $value): ?string
+	{
+		if (!is_string($value) || !preg_match('/^[0-9a-f]{64}$/i', $value))
+		{
+			return null;
+		}
+
+		return strtolower($value);
+	}
+
+	private static function sanitiseSize(mixed $value): ?int
+	{
+		if (is_string($value) && ctype_digit($value))
+		{
+			$value = (int) $value;
+		}
+
+		return is_int($value) && $value > 0 ? $value : null;
 	}
 
 	public function getReleaseNotes(): ?string

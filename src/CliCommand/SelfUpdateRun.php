@@ -102,11 +102,19 @@ class SelfUpdateRun extends AbstractCommand
 		}
 		catch (\Throwable $e)
 		{
-			$this->setTasksPausedFlag(false);
+			// Same rule as the web interface: the update did not complete, so the tasks stay paused.
+			$this->ioStyle->error(
+				[
+					'The update failed: ' . $e->getMessage(),
+					'Scheduled tasks remain paused until an update completes successfully.',
+					'To resume them anyway, run: php cli/panopticon.php task:unpause',
+				]
+			);
 
-			throw $e;
+			return Command::FAILURE;
 		}
 
+		// On success the tasks stay paused: selfupdate:cleanup runs the new code's post-update and resumes them.
 		$this->ioStyle->success(sprintf('Panopticon upgraded to version %s', $newVersion));
 
 		return Command::SUCCESS;

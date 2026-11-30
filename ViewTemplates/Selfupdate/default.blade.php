@@ -10,6 +10,10 @@ defined('AKEEBA') || die;
 /** @var \Akeeba\Panopticon\View\Selfupdate\Html $this */
 ?>
 
+@if ($this->tasksPaused)
+    @include('Selfupdate/default_paused')
+@endif
+
 @if ($this->updateInformation->stuck)
     @include('Selfupdate/default_stuck')
 @elseif (!$this->updateInformation->loadedUpdate)
