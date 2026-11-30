@@ -49,14 +49,14 @@ then
 	export PANOPTICON_LATEST_TAG
 fi
 
-docker rmi ghcr.io/akeeba/panopticon:latest
-docker rmi ghcr.io/akeeba/panopticon:$PANOPTICON_LATEST_TAG
+docker rmi ghcr.io/getpanopticon/panopticon:latest
+docker rmi ghcr.io/getpanopticon/panopticon:$PANOPTICON_LATEST_TAG
 docker buildx use mybuilder
 pushd ..
-docker buildx build -t ghcr.io/akeeba/panopticon:latest --no-cache --platform=linux/amd64,linux/arm64 --push .
-docker pull ghcr.io/akeeba/panopticon:latest
-docker tag ghcr.io/akeeba/panopticon:latest ghcr.io/akeeba/panopticon:$PANOPTICON_LATEST_TAG
-docker push ghcr.io/akeeba/panopticon:$PANOPTICON_LATEST_TAG
+docker buildx build -t ghcr.io/getpanopticon/panopticon:latest --no-cache --platform=linux/amd64,linux/arm64 --push .
+docker pull ghcr.io/getpanopticon/panopticon:latest
+docker tag ghcr.io/getpanopticon/panopticon:latest ghcr.io/getpanopticon/panopticon:$PANOPTICON_LATEST_TAG
+docker push ghcr.io/getpanopticon/panopticon:$PANOPTICON_LATEST_TAG
 popd
 docker buildx stop
 docker context use default

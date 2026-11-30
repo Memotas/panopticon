@@ -22,7 +22,7 @@ services:
       args:
         PHP_VERSION: 8.5
     # If you want to use the pre-made images, uncomment this line and remove the `build` section.
-    #image: ghcr.io/akeeba/panopticon:latest
+    #image: ghcr.io/getpanopticon/panopticon:latest
     depends_on:
       wait-for-db:
         condition: service_completed_successfully

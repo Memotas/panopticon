@@ -5,6 +5,9 @@
 > 
 > The instructions below are only meant to be used when building the image locally (e.g. for development reasons), or if the workflow breaks for any reason and a manual release of the Docker image is necessary. 
 
+> [!NOTE]
+> The image is `ghcr.io/getpanopticon/panopticon`. Up to version 2.5.0 it was also published as `ghcr.io/akeeba/panopticon`, from before the repository moved to the `getpanopticon` organisation. That name gets no new versions: the workflow's `GITHUB_TOKEN` cannot write to another organisation's package.
+
 ## Prerequisites
 
 ### 1. Docker with Buildx
@@ -86,8 +89,8 @@ This is only meant to be used for local development and testing.
 ```bash
 # From the repo root
 docker build \
-  --tag ghcr.io/akeeba/panopticon:latest \
-  --tag ghcr.io/akeeba/panopticon:$(git describe --tags --abbrev=0) \
+  --tag ghcr.io/getpanopticon/panopticon:latest \
+  --tag ghcr.io/getpanopticon/panopticon:$(git describe --tags --abbrev=0) \
   .
 ```
 
@@ -100,8 +103,8 @@ This is meant to be used for a manual GHCR release.
 ```bash
 docker buildx build \
   --platform linux/amd64,linux/arm64 \
-  --tag ghcr.io/akeeba/panopticon:latest \
-  --tag ghcr.io/akeeba/panopticon:$(git describe --tags --abbrev=0) \
+  --tag ghcr.io/getpanopticon/panopticon:latest \
+  --tag ghcr.io/getpanopticon/panopticon:$(git describe --tags --abbrev=0) \
   --provenance false \
   .
   # Add --push here only when ready to release (see Deploying section)
@@ -116,7 +119,7 @@ Only use this for development purposes, e.g. testing Panopticon with a newer PHP
 The `Dockerfile` exposes a `PHP_VERSION` build argument. You can override it at build time:
 
 ```bash
-docker build --build-arg PHP_VERSION=8.5 --tag ghcr.io/akeeba/panopticon:8.5 .
+docker build --build-arg PHP_VERSION=8.5 --tag ghcr.io/getpanopticon/panopticon:8.5 .
 ```
 
 ---
@@ -210,7 +213,7 @@ Edit `docker-compose.yml`: comment out the `build:` block and uncomment the `ima
 
 ```yaml
 php:
-  image: ghcr.io/akeeba/panopticon:latest
+  image: ghcr.io/getpanopticon/panopticon:latest
   # build: ...
 ```
 
@@ -249,12 +252,12 @@ This entire section is only relevant when doing a manual GHCR build.
 VERSION=$(git describe --tags --abbrev=0)   # e.g. 1.2.3
 
 docker build \
-  --tag ghcr.io/akeeba/panopticon:${VERSION} \
-  --tag ghcr.io/akeeba/panopticon:latest \
+  --tag ghcr.io/getpanopticon/panopticon:${VERSION} \
+  --tag ghcr.io/getpanopticon/panopticon:latest \
   .
 
-docker push ghcr.io/akeeba/panopticon:${VERSION}
-docker push ghcr.io/akeeba/panopticon:latest
+docker push ghcr.io/getpanopticon/panopticon:${VERSION}
+docker push ghcr.io/getpanopticon/panopticon:latest
 ```
 
 ### Push a multi-arch image (release path)
@@ -266,8 +269,8 @@ VERSION=$(git describe --tags --abbrev=0)
 
 docker buildx build \
   --platform linux/amd64,linux/arm64 \
-  --tag ghcr.io/akeeba/panopticon:${VERSION} \
-  --tag ghcr.io/akeeba/panopticon:latest \
+  --tag ghcr.io/getpanopticon/panopticon:${VERSION} \
+  --tag ghcr.io/getpanopticon/panopticon:latest \
   --provenance false \
   --push \
   .
@@ -279,16 +282,16 @@ docker buildx build \
 
 ```bash
 # Inspect the manifest
-docker buildx imagetools inspect ghcr.io/akeeba/panopticon:latest
+docker buildx imagetools inspect ghcr.io/getpanopticon/panopticon:latest
 
 # Pull and run a quick sanity check
-docker run --rm ghcr.io/akeeba/panopticon:latest php --version
+docker run --rm ghcr.io/getpanopticon/panopticon:latest php --version
 ```
 
 ### Make the package public (first time only)
 
 > [!NOTE]
-> This step is already complete for our published image. This section only serves historical purposes.
+> Already done for `ghcr.io/getpanopticon/panopticon`. Only needed again if the image ever moves to a new name.
 
 GHCR packages are private by default. To make it publicly pullable:
 

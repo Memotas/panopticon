@@ -21,6 +21,9 @@ Currently, it supports Joomla and WordPress sites. Each CMS requires a connector
 
 The recommended installation method for most users is the [public release ZIP file](https://github.com/getpanopticon/panopticon/releases) or the [official container image (Docker, Podman, etc)](https://github.com/getpanopticon/panopticon/wiki/Using-Docker).
 
+> [!IMPORTANT]
+> **The container image has moved to `ghcr.io/getpanopticon/panopticon`.** The old name, `ghcr.io/akeeba/panopticon`, stops at version 2.5.0 and will not get any newer versions, including security updates. If you use the published image, change your Docker Compose file to `image: ghcr.io/getpanopticon/panopticon:latest`. See [Using Docker](https://github.com/getpanopticon/panopticon/wiki/Using-Docker#the-image-has-moved).
+
 ## Build instructions
 
 Check out this repository and Akeeba Build Tools — Public Packager using the following directory names:
