@@ -18,6 +18,7 @@ use Dotenv\Dotenv;
 use ReflectionException;
 use ReflectionObject;
 use Symfony\Component\ErrorHandler\ErrorHandler;
+use Symfony\Component\ErrorHandler\ErrorRenderer\CliErrorRenderer;
 use Symfony\Component\ErrorHandler\ErrorRenderer\HtmlErrorRenderer;
 use Throwable;
 
@@ -155,54 +156,312 @@ final class BootstrapUtilities
 		$errorHandler->throwAt(0, true);
 
 		/**
-		 * Set up maximum error handling in the following conditions:
+		 * Decide, when an exception actually happens, between the full debug page and the friendly page.
 		 *
-		 * - No configuration file is present (initial setup)
-		 * - The AKEEBADEBUG constant is set and is true
-		 * - The debug configuration option is enabled
-		 * - The error_reporting configuration option is set to `maximum`
+		 * We cannot decide now: whether the logged in user is a Super User is only known once the application has
+		 * booted. The handler below is therefore a thin wrapper around Symfony's renderers.
 		 */
-		if (
-			self::shouldUseDebugErrorHandler(
-				self::hasConfiguration(),
-				defined('AKEEBADEBUG') && constant('AKEEBADEBUG'),
-				(bool) self::getInitialConfiguration()->get('debug', false),
-				(string) self::getInitialConfiguration()->get('error_reporting', 'default')
-			)
-		)
+		$errorHandler->setExceptionHandler(
+			static function (Throwable $exception): void
+			{
+				self::renderUncaughtException($exception, self::shouldRenderDebugPageNow());
+			}
+		);
+	}
+
+	/**
+	 * Log, then render, an uncaught exception, using only Symfony's public renderer API.
+	 *
+	 * Symfony only logs an uncaught exception to PHP's error log when its own renderException() is the exception
+	 * handler. We install a custom handler, so we log it ourselves, in the same format.
+	 *
+	 * @param   Throwable  $exception  The uncaught exception.
+	 * @param   bool       $debug      Render the full debug page (true) or the friendly page (false)?
+	 *
+	 * @return  void
+	 * @since   2.5.0
+	 */
+	public static function renderUncaughtException(Throwable $exception, bool $debug): void
+	{
+		self::logUncaughtException($exception);
+
+		$renderer = in_array(PHP_SAPI, ['cli', 'phpdbg', 'embed'], true)
+			? new CliErrorRenderer()
+			: new HtmlErrorRenderer($debug);
+
+		$flattened = $renderer->render($exception);
+
+		if (!headers_sent())
 		{
-			$errorHandler->setExceptionHandler(
-				[
-					new ErrorHandler(null, true),
-					'renderException',
-				]
+			http_response_code($flattened->getStatusCode());
+
+			foreach ($flattened->getHeaders() as $name => $value)
+			{
+				header($name . ': ' . $value, false);
+			}
+		}
+
+		echo $flattened->getAsString();
+	}
+
+	/**
+	 * Write an uncaught exception to PHP's error log the way PHP and Symfony's ErrorHandler do.
+	 *
+	 * Mirrors the logging branch of Symfony's ErrorHandler::handleException(). Never throws.
+	 *
+	 * @param   Throwable  $exception  The uncaught exception.
+	 *
+	 * @return  void
+	 * @since   2.5.0
+	 */
+	private static function logUncaughtException(Throwable $exception): void
+	{
+		if (!(error_reporting() & E_ERROR) || !filter_var(ini_get('log_errors'), FILTER_VALIDATE_BOOL))
+		{
+			return;
+		}
+
+		$errorLog = ini_get('error_log');
+
+		// In CLI, PHP logs to STDERR when error_log is empty, and the exception is displayed anyway.
+		if (!$errorLog && in_array(PHP_SAPI, ['cli', 'phpdbg', 'embed'], true))
+		{
+			return;
+		}
+
+		try
+		{
+			$text = preg_replace('/@anonymous\x00[^\s:(]*/', '@anonymous', (string) $exception) ?? '';
+			$message = sprintf(
+				"PHP Fatal error:  Uncaught %s\n  thrown in %s on line %d", $text, $exception->getFile(),
+				$exception->getLine()
 			);
+
+			if ($errorLog === 'syslog' && function_exists('openlog') && function_exists('syslog'))
+			{
+				$facility = (string) ini_get('syslog.facility');
+				$facility = $facility === 'security'
+					? 'LOG_AUTH'
+					: (str_starts_with($facility, 'LOG_') ? $facility : 'LOG_' . strtoupper($facility));
+				openlog((string) ini_get('syslog.ident'), 0, defined($facility) ? constant($facility) : LOG_USER);
+				syslog(LOG_ERR, $message);
+			}
+			else
+			{
+				error_log($message, $errorLog ? 0 : 4);
+			}
+		}
+		catch (Throwable)
+		{
+			// Logging must never get in the way of showing the error page.
+		}
+	}
+
+	/**
+	 * Evaluate, at the time an exception is being rendered, whether the full debug page may be shown.
+	 *
+	 * The configuration-based flags are cheap and are evaluated first. The Super User check, which touches the
+	 * container, the session and potentially the database, only runs when none of them is enough.
+	 *
+	 * Never throws: if anything goes wrong evaluating the flags, the friendly page is shown.
+	 *
+	 * @return  bool
+	 * @since   2.5.0
+	 */
+	private static function shouldRenderDebugPageNow(): bool
+	{
+		try
+		{
+			$hasConfiguration = self::hasConfiguration();
+			$akeebaDebug      = defined('AKEEBADEBUG') && constant('AKEEBADEBUG');
+			$config           = self::getInitialConfiguration();
+			$debugOption      = (bool) $config->get('debug', false);
+			$errorReporting   = (string) $config->get('error_reporting', 'default');
+
+			$flagsOnly = self::shouldUseDebugErrorHandler(
+				$hasConfiguration, (bool) $akeebaDebug, $debugOption, $errorReporting, false
+			);
+
+			if ($flagsOnly)
+			{
+				return true;
+			}
+
+			return self::shouldUseDebugErrorHandler(
+				$hasConfiguration, (bool) $akeebaDebug, $debugOption, $errorReporting,
+				self::isSuperUser(
+					self::getCurrentUserWithoutSideEffects(...), self::isCurrentUserMfaSatisfied(...)
+				)
+			);
+		}
+		catch (Throwable)
+		{
+			return false;
+		}
+	}
+
+	/**
+	 * Get the currently logged in user, but only if the session is already running.
+	 *
+	 * Reading the session segment would start a session (sending headers) if none is active. We are rendering an
+	 * error page, possibly before the application has booted, so we must not do that: no active session simply means
+	 * "nobody we know is logged in".
+	 *
+	 * @return  object|null
+	 * @since   2.5.0
+	 */
+	private static function getCurrentUserWithoutSideEffects(): ?object
+	{
+		$container = Factory::getContainer();
+
+		if (!$container->session->isStarted())
+		{
+			return null;
+		}
+
+		return $container->userManager->getUser();
+	}
+
+	/**
+	 * Has the current user completed multi-factor authentication, or is MFA not applicable to them?
+	 *
+	 * Reads the session flag the app sets after the captive page (or when the user has no MFA), without writing to
+	 * the session. When the flag is not set, the user is only considered authenticated if they have no usable MFA
+	 * record. Any Throwable means "not satisfied".
+	 *
+	 * @param   bool      $mfaCheckedFlag  The `panopticon.mfa_checked` session flag.
+	 * @param   callable  $hasUsableMfa    Returns true if the user has at least one usable MFA record.
+	 *
+	 * @return  bool
+	 * @since   2.5.0
+	 */
+	public static function isMfaSatisfied(bool $mfaCheckedFlag, callable $hasUsableMfa): bool
+	{
+		if ($mfaCheckedFlag)
+		{
+			return true;
+		}
+
+		try
+		{
+			return !$hasUsableMfa();
+		}
+		catch (Throwable)
+		{
+			return false;
+		}
+	}
+
+	/**
+	 * Side-effect free MFA check for the current user. Mirrors MFATrait::needsMFA() (which is private and has no
+	 * redirect-free, write-free public equivalent) using the same helper functions.
+	 *
+	 * @return  bool
+	 * @since   2.5.0
+	 */
+	private static function isCurrentUserMfaSatisfied(): bool
+	{
+		$container = Factory::getContainer();
+		$flag      = (bool) $container->segment->get('panopticon.mfa_checked', false);
+
+		return self::isMfaSatisfied(
+			$flag,
+			function () use ($container): bool
+			{
+				$userId  = (int) $container->userManager->getUser()->getId();
+				$records = \Akeeba\Panopticon\Library\MultiFactorAuth\Helper::getUserMfaRecords($container, $userId);
+
+				if (count($records) < 1)
+				{
+					return false;
+				}
+
+				$methodNames = array_map(
+					fn($m) => $m->name,
+					\Akeeba\Panopticon\Library\MultiFactorAuth\Helper::getMfaMethods()
+				);
+
+				foreach ($records as $record)
+				{
+					if (in_array($record->method, $methodNames))
+					{
+						return true;
+					}
+				}
+
+				return false;
+			}
+		);
+	}
+
+	/**
+	 * Is the user returned by the provider a (real, not guest) Super User?
+	 *
+	 * Fails safe: a null user, a guest, or *any* Throwable (no container, no database, a half-booted application)
+	 * means "not a Super User".
+	 *
+	 * A user who has entered their password but has not completed multi-factor authentication yet is not fully
+	 * authenticated, therefore they are not a Super User for the purposes of this check.
+	 *
+	 * @param   callable  $userProvider   Returns the current user object, or null.
+	 * @param   callable  $mfaSatisfied   Returns true when the user is fully authenticated (MFA done or not needed).
+	 *
+	 * @return  bool
+	 * @since   2.5.0
+	 */
+	public static function isSuperUser(callable $userProvider, callable $mfaSatisfied): bool
+	{
+		try
+		{
+			$user = $userProvider();
+
+			if (!is_object($user) || (int) $user->getId() <= 0)
+			{
+				return false;
+			}
+
+			if ($mfaSatisfied() !== true)
+			{
+				return false;
+			}
+
+			return (bool) $user->getPrivilege('panopticon.super', false);
+		}
+		catch (Throwable)
+		{
+			return false;
 		}
 	}
 
 	/**
 	 * Should the exception handler render the full debug page (stack trace, request and session data)?
 	 *
-	 * Yes only when no configuration file is present (initial setup), the AKEEBADEBUG constant is set, the `debug`
-	 * configuration option is enabled, or the `error_reporting` configuration option is `maximum`. In every other
-	 * case the user gets the friendly, non-debug error page.
+	 * Yes when the AKEEBADEBUG constant is set, the `debug` configuration option is enabled, the `error_reporting`
+	 * configuration option is `maximum`, or the current user is a Super User. In every other case the user gets the
+	 * friendly, non-debug error page.
+	 *
+	 * Deliberate exception: with no configuration file (initial setup) we show the full page. There are no users,
+	 * sessions or secrets yet, and the person running the setup wizard needs the details to fix their server.
 	 *
 	 * @param   bool    $hasConfiguration  Is there a configuration file?
 	 * @param   bool    $akeebaDebug       Is the AKEEBADEBUG constant defined and true?
 	 * @param   bool    $debugOption       The value of the `debug` configuration option.
 	 * @param   string  $errorReporting    The value of the `error_reporting` configuration option.
+	 * @param   bool    $isSuperUser       Is the currently logged in user a Super User?
 	 *
 	 * @return  bool
 	 * @since   2.5.0
 	 */
 	public static function shouldUseDebugErrorHandler(
-		bool $hasConfiguration, bool $akeebaDebug, bool $debugOption, string $errorReporting
+		bool $hasConfiguration, bool $akeebaDebug, bool $debugOption, string $errorReporting,
+		bool $isSuperUser = false
 	): bool
 	{
 		return !$hasConfiguration
 		       || $akeebaDebug
 		       || $debugOption
-		       || $errorReporting === 'maximum';
+		       || $errorReporting === 'maximum'
+		       || $isSuperUser;
 	}
 
 	/**

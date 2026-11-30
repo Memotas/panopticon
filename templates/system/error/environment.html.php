@@ -120,31 +120,32 @@ function errorHandlerPrettyPrintArray (array $arr): void {
 	</tr>
 </table>
 
+<?php
+/**
+ * The request, session and PHP data below comes from ErrorReport::collectEnvironment(), the same redacted data which
+ * goes into the JSON tab. Cookie values, session and CSRF tokens, passwords etc. are shown as "[redacted]".
+ *
+ * @var array $environment
+ */
+$environment = $environment ?? [];
+$request     = $environment['request'] ?? [];
+?>
+<p><em>Cookie values, tokens, passwords and other secrets are redacted.</em></p>
 <h3>Request information</h3>
 <h4>$_GET</h4>
-<?php errorHandlerPrettyPrintArray($_GET) ?>
+<?php errorHandlerPrettyPrintArray($request['get'] ?? []) ?>
 <h4>$_POST</h4>
-<?php errorHandlerPrettyPrintArray($_POST) ?>
+<?php errorHandlerPrettyPrintArray($request['post'] ?? []) ?>
 <h4>$_COOKIE</h4>
-<?php errorHandlerPrettyPrintArray($_COOKIE) ?>
+<?php errorHandlerPrettyPrintArray($request['cookie'] ?? []) ?>
 <h4>$_REQUEST</h4>
-<?php errorHandlerPrettyPrintArray($_REQUEST) ?>
+<?php errorHandlerPrettyPrintArray($request['request'] ?? []) ?>
 
 <h3>Session state</h3>
 <?php
-try
+if (!empty($environment['session']))
 {
-	$segment = \Akeeba\Panopticon\Factory::getContainer()?->segment;
-}
-catch (Throwable $e)
-{
-	$segment = null;
-}
-if ($segment !== null)
-{
-	$refObj  = new ReflectionObject($segment);
-	$refProp = $refObj->getProperty('data');
-	errorHandlerPrettyPrintArray($refProp->getValue($segment));
+	errorHandlerPrettyPrintArray($environment['session']);
 }
 else
 {
@@ -152,107 +153,17 @@ else
 }
 ?>
 
-<?php
-try
-{
-	$phpSettings = [
-		'memory_limit'        => ini_get('memory_limit'),
-		'upload_max_filesize' => ini_get('upload_max_filesize'),
-		'post_max_size'       => ini_get('post_max_size'),
-		'display_errors'      => ini_get('display_errors') == '1',
-		'short_open_tag'      => ini_get('short_open_tag') == '1',
-		'file_uploads'        => ini_get('file_uploads') == '1',
-		'output_buffering'    => (int) ini_get('output_buffering') !== 0,
-		'open_basedir'        => ini_get('open_basedir'),
-		'session.save_path'   => ini_get('session.save_path'),
-		'session.auto_start'  => ini_get('session.auto_start'),
-		'disable_functions'   => ini_get('disable_functions'),
-		'xml'                 => \extension_loaded('xml'),
-		'zlib'                => \extension_loaded('zlib'),
-		'zip'                 => \function_exists('zip_open') && \function_exists('zip_read'),
-		'mbstring'            => \extension_loaded('mbstring'),
-		'fileinfo'            => \extension_loaded('fileinfo'),
-		'gd'                  => \extension_loaded('gd'),
-		'iconv'               => \function_exists('iconv'),
-		'intl'                => \function_exists('transliterator_transliterate'),
-		'max_input_vars'      => ini_get('max_input_vars'),
-	];
-}
-catch (Throwable $e)
-{
-	$phpSettings = [];
-}
-
-try
-{
-	$phpInfo = call_user_func(function () {
-		ob_start();
-		date_default_timezone_set('UTC');
-		phpinfo(INFO_GENERAL | INFO_CONFIGURATION | INFO_MODULES);
-		$phpInfo = ob_get_contents();
-		ob_end_clean();
-		preg_match_all('#<body[^>]*>(.*)</body>#siU', $phpInfo, $html);
-		$html         = preg_replace('#<table[^>]*>#', '<table class="table">', $html[1][0]);
-		$html         = preg_replace('#(\w),(\w)#', '\1, \2', $html);
-		$html         = preg_replace('#<hr />#', '', $html);
-		$html         = str_replace('<div class="text-center">', '', $html);
-		$html         = preg_replace('#<tr class="h">(.*)</tr>#', '<thead><tr class="h">$1</tr></thead><tbody>', $html);
-		$html         = str_replace('</table>', '</tbody></table>', $html);
-		$html         = str_replace('</div>', '', $html);
-
-		$html  = strip_tags($html, '<h2><th><td>');
-		$html  = preg_replace('/<th[^>]*>([^<]+)<\/th>/', '<info>\1</info>', $html);
-		$html  = preg_replace('/<td[^>]*>([^<]+)<\/td>/', '<info>\1</info>', $html);
-		$t     = preg_split('/(<h2[^>]*>[^<]+<\/h2>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
-		$r     = [];
-		$count = \count($t);
-		$p1    = '<info>([^<]+)<\/info>';
-		$p2    = '/' . $p1 . '\s*' . $p1 . '\s*' . $p1 . '/';
-		$p3    = '/' . $p1 . '\s*' . $p1 . '/';
-
-		for ($i = 1; $i < $count; $i++) {
-			if (preg_match('/<h2[^>]*>([^<]+)<\/h2>/', $t[$i], $matches)) {
-				$name = trim($matches[1]);
-				$vals = explode("\n", $t[$i + 1]);
-
-				foreach ($vals as $val) {
-					// 3cols
-					if (preg_match($p2, $val, $matches)) {
-						$r[$name][trim($matches[1])] = [trim($matches[2]), trim($matches[3]),];
-					} elseif (preg_match($p3, $val, $matches)) {
-						// 2cols
-						$r[$name][trim($matches[1])] = trim($matches[2]);
-					}
-				}
-			}
-		}
-
-		return $r;
-	});
-}
-catch (Throwable $e)
-{
-	$phpInfo = [];
-}
-?>
-
 <h3>PHP Settings</h3>
-<?php errorHandlerPrettyPrintArray($phpSettings) ?>
+<?php errorHandlerPrettyPrintArray($environment['php'] ?? []) ?>
 
 
 <h3>Loaded PHP Extensions</h3>
 <table class="table table-striped">
-	<?php foreach ($phpInfo ?? [] as $section => $data):
-		if ($section == 'Core')
-		{
-			continue;
-		} ?>
+	<?php foreach ($environment['extensions'] ?? [] as $section => $data): ?>
 		<tr>
 			<th scope="row" width="25%"><?= htmlentities($section) ?></th>
 			<td>
-				<?php if (in_array($section, ['curl', 'openssl', 'ssh2', 'ftp', 'session', 'tokenizer'])): ?>
-					<?php errorHandlerPrettyPrintArray($data) ?>
-				<?php endif; ?>
+				<?php errorHandlerPrettyPrintArray($data) ?>
 			</td>
 		</tr>
 	<?php endforeach; ?>

@@ -5,9 +5,11 @@ Akeeba Panopticon 2.5.0
 + Extensions: new button to reset all filters and sorting to the default
 + Dashboard: core file integrity status indicator (never checked / OK / modified files / check failed) [gh-1079]
 + Site Reports: filter by one or more action types, including update installations [gh-734]
++ Error page: a JSON report to download and attach to GitHub issues, with secrets removed [gh-1108]
 ~ Chunked core update downloads are verified against size and hashes (connector 1.2.0+); retried in one part on failure
 ~ Push notifications: subscriptions use the standard aes128gcm encryption, not the legacy aesgcm [gh-1095]
 ~ Cache: a callback which is a closure now requires an explicit cache key
+~ Error page: full details are shown only to Super Users or when debugging is enabled [gh-1108]
 # [HIGH] Dashboard: action buttons still led to a raw HTML fragment after the table auto-refreshed [gh-1088]
 # [HIGH] JSON API: tasks created or modified with `params` or `storage` were saved with NULL parameters [gh-1089]
 # [HIGH] User registration: the ALTCHA CAPTCHA never loaded or completed, so every registration was rejected
