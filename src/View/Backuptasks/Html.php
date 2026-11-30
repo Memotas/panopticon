@@ -86,11 +86,11 @@ JS;
 
 	public function getProfileOptions(): array
 	{
-		static $profiles = null;
+		static $profilesBySite = [];
 
 		try
 		{
-			$profiles ??= $this->site->akeebaBackupGetProfiles(true);
+			$profiles = $profilesBySite[$this->site->id] ??= $this->site->akeebaBackupGetProfiles(true);
 		}
 		catch (AkeebaBackupNoInfoException)
 		{
