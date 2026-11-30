@@ -1,51 +1,96 @@
 > [!IMPORTANT]
-> The container (Docker) image for this version includes a critical security update from the PHP project.
+> This version fixes several security issues. Please update as soon as possible.
 
 ## Highlights
 
-**New: Akeeba Backup JSON API v3.** Panopticon now talks to Akeeba Backup's JSON API v3 on Joomla! sites, authenticating with the Joomla! API Token it already uses for the Panopticon connector instead of the deprecated Akeeba Backup Secret Word. There is nothing to configure: the upgrade is transparent. If v3 is unavailable, Panopticon falls back to the older API versions and the Secret Word, as before. WordPress sites are unaffected. Token authentication requires Akeeba Backup 10.4.0 or later on the monitored site.
+**Security fixes.** Most of them matter on installations with more than one user, or where someone could get a logged-in user to click a crafted link.
 
-**Task queue reliability.** Mass extension installs across many sites could stall after about 30 sites, and tasks could occasionally be picked up twice by concurrent `task:run --loop` processes. Both are fixed. The long-running `task:run --loop` process also no longer leaks a log file handle for every site it processes.
+* Any logged-in user could open the overview page of any site, including sites they have no access to, by changing the site ID in the URL. The unauthorised user COULD NOT take any actions; they could only see the site's information and notes.
+* Through the JSON API, a user could create or modify a task which targeted sites they don't administer, or which ran as another user. Extension installation tasks also check again, before running, that the user who set them up may still install on each site. [gh-1089]
+* A crafted link could send users to another site after logging in, saving, cancelling and other actions. A crafted link to the MFA method form could run script when the user clicked Cancel or Back.
+* Error pages showed debugging information (stack trace, request and session data) even with debugging disabled. Full details are now shown only to Super Users, or when debugging is enabled.
+* A TOTP authenticator could be saved with a wrong code, locking its user out at their next login.
+* A user who knew another user's push notification endpoint could unsubscribe them.
 
-**Translations.** Many messages in non-English languages showed "BAD TRANSLATION", lacked their values (e.g. Joomla! versions in Dutch), or had broken links and stray backslashes. 128 newer messages, such as those for the Connection Doctor and the Extensions view, were shown in English. If you use Panopticon in another language, you will notice the difference.
+**Site page without full page reloads.** Actions on a site's page, such as refreshing its information or taking a backup, no longer reload the whole page. The affected sections update in place and the result is shown as a notification. [gh-1106]
 
-**Other fixes.** Joomla site pages no longer fail with "Error calling repeatable" after you view a WordPress site. The `user:add`, `user:create` and `user:set` CLI commands now report errors properly, and translated email templates are used for plain-text emails and the update summary email.
+**Extensions view.** You can now sort by site, extension or version, filter by installed version or by extensions which are outdated or not at their highest version, and reset every filter and sort order with a single button.
 
-## Container images' security
+**Core file integrity on the dashboard.** A new indicator shows whether a site's core files were never checked, are unmodified, have modified files, or could not be checked. [gh-1079]
 
-The PHP project [announced yesterday two critical vulnerabilities](https://www.php.net/archive/2026.php#2026-10-21-5) affecting all PHP versions from 5.0 onwards. The vulnerability occurs within PHP itself, before any code written in PHP can execute. Therefore, the mere fact that Panopticon's container images include an immutable version of PHP made them vulnerable even if Panopticon itself did not have a vulnerability. This is always the catch with containerisation: _container images don't ship just an application, they ship the entire server environment_. 
+**Site Reports.** Filter by one or more action types, for example to see only update installations. [gh-734]
 
-Panopticon's container image for version 2.4.0 comes with PHP 8.5.12 which is not vulnerable as of this writing. Therefore, we kindly ask all of our users to update.
+**Easier bug reports.** The error page offers a JSON report to download and attach to a GitHub issue. Passwords, keys and other secrets are removed from it. [gh-1108]
+
+**Self-update reliability.** A failed download, extraction or post-installation step stops the update with an error, instead of being shown as information while the update carries on. A previously downloaded package is reused only if its SHA-256 checksum matches the release. After a failed update, scheduled tasks stay paused until the update completes or a Super User resumes them. [gh-1105]
+
+**Joomla! core updates.** Updates downloaded in parts are verified against their size and hashes; if the check fails, the update is downloaded again in one part. This needs version 1.2.0 or later of the Panopticon connector on the site.
+
+**Push notifications** now use the standard aes128gcm encryption for new subscriptions. Existing subscriptions keep working. [gh-1095]
+
+**For developers.** If your custom code in `user_code` uses Panopticon's cache with a closure as the callback, you must now pass an explicit cache key.
 
 ## CHANGELOG
 
-* 🚨 Security hardening: CSRF token checks, TOTP secret generation, JSONP in JSON views, IIS web.config rules (AWF 1.3.1)
-* ✨ Akeeba Backup JSON API v3 support, using the site's existing Joomla! API Token instead of the Secret Word
-* ✏️ Docker images now use PHP 8.5.12, which includes a critical security update from the PHP project
-* 🐞 [HIGH] Task queue: mass extension install stalled after about 30 sites, and tasks could run twice [gh-1060]
-* 🐞 [HIGH] Sites: Joomla site pages could fail with "Error calling repeatable" after viewing a WordPress site
-* 🐞 [HIGH] Setup: could never finish when config.php was not writable and had to be uploaded by hand
-* 🐞 [HIGH] Setup: new installations went to the login page after creating the administrator account
-* 🐞 [MEDIUM] Tasks: per-site log files were never closed, leaking file handles in task:run --loop [gh-1060]
-* 🐞 [MEDIUM] Translations: broken links and stray backslashes, e.g. MFA "Print these codes" led to a 404 page [gh-1081]
-* 🐞 [MEDIUM] Translations: many messages left out their values or read "BAD TRANSLATION", e.g. Joomla! versions in Dutch
-* 🐞 [LOW] API token authentication triggered a PHP 8.5 deprecation notice
-* 🐞 [LOW] Mass extension install: a failed extensions refresh could mark a successful install as failed [gh-1060]
-* 🐞 [LOW] System Configuration: the Have I Been Pwned and Gravatar links did not open in a new tab
-* 🐞 [LOW] Translations: 128 newer messages, e.g. the Connection Doctor and Extensions view, were shown in English
-* 🐞 [LOW] Translations: some help texts were shortened, or lost their links and formatting, compared to English
-* 🐞 [LOW] French: the Multi-factor Authentication page had a garbled title, and "authentification" was misspelt
-* 🐞 [LOW] API Tokens: the token quota read "BAD TRANSLATION" instead of how many tokens you have created
-* 🐞 [LOW] Joomla! update log: the message about enabling Joomla Update's extraction script showed a stray backslash
-* 🐞 [LOW] The English language file could not be read by standard INI parsers and translation tools
-* 🐞 [LOW] Language tools: every INI to PO conversion added one more level of escaping to double quotes [gh-1081]
-* 🐞 [LOW] Sites: WordPress themes were labelled "Template" instead of "Theme" in the plugins and themes list
-* 🐞 [LOW] CLI: user:create and user:set reported "Could not save user" even though the user was saved
-* 🐞 [LOW] Updated view templates could keep running stale code on servers with OPcache timestamp checks disabled
-* 🐞 [LOW] Emails: translated templates, e.g. German, were ignored for plain-text emails and the update summary email
-* 🐞 [LOW] CLI: user:add showed a PHP stack trace instead of an error message when the user could not be saved
-* 🐞 [LOW] Some view templates could be requested directly, revealing the server path when PHP errors are shown
-* 🐞 [LOW] CLI: user commands showed a raw exception instead of an error message for passwords found in data breaches
+* 🚨 Security fixes: return URLs, site access checks, JSON API task params, MFA, error page details
+* ✨ Extensions: sort by site, extension or version, and filter by installed version or outdated / not-highest version
+* ✨ Extensions: new button to reset all filters and sorting to the default
+* ✨ Dashboard: core file integrity status indicator (never checked / OK / modified files / check failed) [gh-1079]
+* ✨ Site Reports: filter by one or more action types, including update installations [gh-734]
+* ✨ Error page: a JSON report to download and attach to GitHub issues, with secrets removed [gh-1108]
+* ✏️ Chunked core update downloads are verified against size and hashes (connector 1.2.0+); retried in one part on failure
+* ✏️ Push notifications: subscriptions use the standard aes128gcm encryption, not the legacy aesgcm [gh-1095]
+* ✏️ Cache: a callback which is a closure now requires an explicit cache key
+* ✏️ Error page: full details are shown only to Super Users or when debugging is enabled [gh-1108]
+* ✏️ Self-update: a previously downloaded package is reused only if its SHA-256 checksum matches the release
+* ✏️ Self-update: a rejected security token at the final step now asks you to finish the update instead of failing
+* ✏️ Self-update: after a failed update, scheduled tasks stay paused until it completes or a Super User resumes them
+* ✏️ Site page: actions and reloads no longer reload the whole page; the result is shown as a notification [gh-1106]
+* 🐞 [HIGH] Dashboard: action buttons still led to a raw HTML fragment after the table auto-refreshed [gh-1088]
+* 🐞 [HIGH] JSON API: tasks created or modified with `params` or `storage` were saved with NULL parameters [gh-1089]
+* 🐞 [HIGH] User registration: the ALTCHA CAPTCHA never loaded or completed, so every registration was rejected
+* 🐞 [HIGH] JSON API: task params could target sites the user does not administer, or run as another user [gh-1089]
+* 🐞 [HIGH] Extension install tasks could run on sites the initiating user may no longer install on [gh-1089]
+* 🐞 [HIGH] Any logged-in user could view the overview page of sites they had no access to
+* 🐞 [MEDIUM] `selfupdate:cleanup` left all tasks paused instead of resuming them
+* 🐞 [MEDIUM] Self-update: a failed download, extraction or post-install step was shown as info and the update went on
+* 🐞 [MEDIUM] Listing or deleting items failed with SQL error 1064 when the table name prefix contained a hyphen
+* 🐞 [MEDIUM] Return URLs such as https:///example.com could send users to another site after login or other actions
+* 🐞 [MEDIUM] Cancel, save and other edit actions could send users to an external site through a crafted link
+* 🐞 [MEDIUM] MFA method form: a crafted link could run script when the user clicked Cancel or Back
+* 🐞 [MEDIUM] Error pages showed debug details (stack trace, request and session data) unless debugging was enabled
+* 🐞 [LOW] Self-update: the success message was never shown after an update
+* 🐞 [LOW] Self-update: a leftover or incomplete update package could be installed instead of downloading the update
+* 🐞 [LOW] JSON API: /v1/selfupdate/install could install a leftover or incomplete update package
+* 🐞 [LOW] Extensions: sorting by Site did nothing
+* 🐞 [LOW] Push notifications: the VAPID contact was always noreply@example.com, not the Mail From address [gh-1094]
+* 🐞 [LOW] Push notifications: one subscription with an unknown encoding held up every other pending notification [gh-1095]
+* 🐞 [LOW] Push notifications: a user who knew another user's push endpoint could unsubscribe them [gh-1096]
+* 🐞 [LOW] Joomla core updates: the data exchanged with the site was encrypted with code PHP 8.1 and 8.5 deprecate
+* 🐞 [LOW] PHP 8.6: deprecation notice about returning from a finally block in the task runner
+* 🐞 [LOW] PHP 8.6: deprecation notices about spl_object_hash() in the HTTP client and cache code
+* 🐞 [LOW] Sites: an external return URL was followed when editing a site was not allowed
+* 🐞 [LOW] Language switch: an external return URL was followed
+* 🐞 [LOW] Sites: an external return URL was followed after saving a download key or a failed save
+* 🐞 [LOW] Tasks: an external return URL was followed when removing or unpublishing a system task
+* 🐞 [LOW] Users: an external return URL was followed after changing MFA or passkey settings or a failed save
+* 🐞 [LOW] System Configuration: an external return URL was followed after saving
+* 🐞 [LOW] MFA methods: an external return URL was followed after disabling, saving or deleting a method
+* 🐞 [LOW] MFA: saving a new authentication method with an empty title caused an error
+* 🐞 [LOW] MFA: after deleting an authentication method you could land on the wrong page
+* 🐞 [LOW] MFA: a TOTP authenticator could be saved with a wrong code, which could lock the user out
+* 🐞 [LOW] Akeeba Backup: relinking errors were shown as an informational message
+* 🐞 [LOW] Akeeba Backup: PHP warning when the site could not be reached
+* 🐞 [LOW] Akeeba Backup: relinking showed success when the site's Akeeba Backup could not be reached
+* 🐞 [LOW] Akeeba Backup: testing the connection of an unsupported site type caused a PHP error
+* 🐞 [LOW] Akeeba Backup: PHP warnings when a site's extension list had incomplete entries
+* 🐞 [LOW] Dashboard: a tooltip fading out when the sites table refreshed caused a JavaScript TypeError
+* 🐞 [LOW] API Tokens: help tooltips on the token form did not appear
+* 🐞 [LOW] Overrides and Backup Schedules pages failed if the site was unreachable or answered with an HTTP error
+* 🐞 [LOW] Overrides: an unreachable site or a site error was reported as a missing template override
+* 🐞 [LOW] Backup Schedules could list another site's Akeeba Backup profiles
+* 🐞 [LOW] Sites: PHP warnings when saving the Download Key of some extensions
+* 🐞 [LOW] Sites: a site with an unrecognised CMS type made its pages fail with a PHP error
 
 Legend:
 * 🚨 Security update
