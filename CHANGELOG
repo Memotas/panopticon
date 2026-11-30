@@ -58,6 +58,7 @@ Akeeba Panopticon 2.5.0
 # [LOW] Overrides: an unreachable site or a site error was reported as a missing template override
 # [LOW] Backup Schedules could list another site's Akeeba Backup profiles
 # [LOW] Sites: PHP warnings when saving the Download Key of some extensions
+# [LOW] Sites: a site with an unrecognised CMS type made its pages fail with a PHP error
 
 Akeeba Panopticon 2.4.0
 ================================================================================
