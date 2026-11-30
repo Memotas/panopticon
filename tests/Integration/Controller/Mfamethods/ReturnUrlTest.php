@@ -103,7 +103,14 @@ class ReturnUrlTest extends AbstractControllerIntegrationTestCase
 			'disable' => $this->redirectFor('disable', $returnUrl),
 			'delete'  => $this->redirectFor('delete', $returnUrl, ['id' => (int) $this->createMfaRecord()->id]),
 			'save'    => $this->redirectFor(
-				'save', $returnUrl, ['id' => 0, 'method' => 'totp', 'title' => 'Mine', 'secret' => self::TOTP_SECRET, 'code' => '123456']
+				'save', $returnUrl, [
+					'id'     => 0,
+					'method' => 'totp',
+					'title'  => 'Mine',
+					'secret' => self::TOTP_SECRET,
+					// Saving a TOTP method verifies the code, so it has to be a valid one for the secret.
+					'code'   => \OTPHP\TOTP::createFromSecret(self::TOTP_SECRET)->now(),
+				]
 			),
 		};
 	}
