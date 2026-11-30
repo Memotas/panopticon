@@ -3314,6 +3314,16 @@ msgid "Could not connect to the remote site."
 msgstr "No se pudo conectar al sitio remoto."
 
 #, phpformat
+msgctxt "PANOPTICON_SITES_ERR_HTTP_ERROR"
+msgid "The site responded with an error (HTTP %d)."
+msgstr "El sitio respondió con un error (HTTP %d)."
+
+#, phpformat
+msgctxt "PANOPTICON_SITES_LBL_REFRESH_AND_RETRY"
+msgid "Go back to the site\'s page, make sure the site is reachable, refresh the site information, then try again."
+msgstr "Vuelva a la página del sitio, asegúrese de que el sitio es accesible, actualice la información del sitio y vuelva a intentarlo."
+
+#, phpformat
 msgctxt "PANOPTICON_SITES_TABLE_COMMENT"
 msgid "Table of sites known to Panopticon"
 msgstr "Tabla de sitios conocidos por Panopticon"

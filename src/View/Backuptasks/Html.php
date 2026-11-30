@@ -7,6 +7,7 @@
 
 namespace Akeeba\Panopticon\View\Backuptasks;
 
+use Akeeba\Panopticon\Model\Exception\AkeebaBackupNoInfoException;
 use Akeeba\Panopticon\Model\Site;
 use Akeeba\Panopticon\View\Trait\CrudTasksTrait;
 use Awf\Mvc\DataView\Html as BaseHtmlView;
@@ -23,6 +24,14 @@ class Html extends BaseHtmlView
 	}
 
 	public Site $site;
+
+	/**
+	 * Set when we cannot retrieve the site's Akeeba Backup information (not linked, or the site is unreachable).
+	 *
+	 * @var   bool
+	 * @since 2.5.0
+	 */
+	public bool $akeebaBackupInfoMissing = false;
 
 	public function onBeforeBrowse()
 	{
@@ -79,7 +88,17 @@ JS;
 	{
 		static $profiles = null;
 
-		$profiles ??= $this->site->akeebaBackupGetProfiles(true);
+		try
+		{
+			$profiles ??= $this->site->akeebaBackupGetProfiles(true);
+		}
+		catch (AkeebaBackupNoInfoException)
+		{
+			// Render the page with an error alert instead of an HTTP 500.
+			$this->akeebaBackupInfoMissing = true;
+
+			return [];
+		}
 
 		$ret = [];
 

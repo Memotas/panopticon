@@ -3406,6 +3406,16 @@ msgctxt "PANOPTICON_SITES_ERR_CONNECTION_ERROR"
 msgid "Could not connect to the remote site."
 msgstr "Δεν ήταν δυνατή η σύνδεση με τον απομακρυσμένο ιστοχώρο."
 
+#, phpformat
+msgctxt "PANOPTICON_SITES_ERR_HTTP_ERROR"
+msgid "The site responded with an error (HTTP %d)."
+msgstr "Ο ιστοχώρος απάντησε με σφάλμα (HTTP %d)."
+
+#, phpformat
+msgctxt "PANOPTICON_SITES_LBL_REFRESH_AND_RETRY"
+msgid "Go back to the site\'s page, make sure the site is reachable, refresh the site information, then try again."
+msgstr "Επιστρέψτε στη σελίδα του ιστοχώρου, βεβαιωθείτε ότι ο ιστοχώρος είναι προσβάσιμος, ανανεώστε τις πληροφορίες του ιστοχώρου και δοκιμάστε ξανά."
+
 msgctxt "PANOPTICON_SITES_TABLE_COMMENT"
 msgid "Table of sites known to Panopticon"
 msgstr "Πίνακας ιστοχώρων που είναι γνωστοί στο Panopticon"

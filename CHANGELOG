@@ -54,6 +54,8 @@ Akeeba Panopticon 2.5.0
 # [LOW] Akeeba Backup: PHP warnings when a site's extension list had incomplete entries
 # [LOW] Dashboard: a tooltip fading out when the sites table refreshed caused a JavaScript TypeError
 # [LOW] API Tokens: help tooltips on the token form did not appear
+# [LOW] Overrides and Backup Schedules pages failed if the site was unreachable or answered with an HTTP error
+# [LOW] Overrides: an unreachable site or a site error was reported as a missing template override
 
 Akeeba Panopticon 2.4.0
 ================================================================================

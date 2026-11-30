@@ -3329,6 +3329,16 @@ msgid "Could not connect to the remote site."
 msgstr "Die Verbindung zur entfernten Website konnte nicht hergestellt werden."
 
 #, phpformat
+msgctxt "PANOPTICON_SITES_ERR_HTTP_ERROR"
+msgid "The site responded with an error (HTTP %d)."
+msgstr "Die Website hat mit einem Fehler geantwortet (HTTP %d)."
+
+#, phpformat
+msgctxt "PANOPTICON_SITES_LBL_REFRESH_AND_RETRY"
+msgid "Go back to the site\'s page, make sure the site is reachable, refresh the site information, then try again."
+msgstr "Gehen Sie zurück zur Seite der Website, stellen Sie sicher, dass die Website erreichbar ist, aktualisieren Sie die Website-Informationen und versuchen Sie es erneut."
+
+#, phpformat
 msgctxt "PANOPTICON_SITES_TABLE_COMMENT"
 msgid "Table of sites known to Panopticon"
 msgstr "Tabelle der in Panopticon bekannten Websites"

@@ -26,7 +26,9 @@ $favIcon = $this->site->getFavicon(asDataUrl: true, onlyIfCached: true);
     <span class="flex-grow-1">{{{ $this->site->name }}}</span>
 </h3>
 
-@if($this->item instanceof Throwable || empty($this->item))
+@if($this->siteUnreachable)
+    @include('Overrides/site_error')
+@elseif(empty($this->item))
     @include('Overrides/item_error')
 @else
     @include('Overrides/item_ui')

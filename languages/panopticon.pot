@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: 2.5.0\n"
-"POT-Creation-Date: 2026-11-30 09:58:08\n"
+"POT-Creation-Date: 2026-11-30 09:58:43\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -3325,6 +3325,16 @@ msgstr ""
 #, phpformat
 msgctxt "PANOPTICON_SITES_ERR_CONNECTION_ERROR"
 msgid "Could not connect to the remote site."
+msgstr ""
+
+#, phpformat
+msgctxt "PANOPTICON_SITES_ERR_HTTP_ERROR"
+msgid "The site responded with an error (HTTP %d)."
+msgstr ""
+
+#, phpformat
+msgctxt "PANOPTICON_SITES_LBL_REFRESH_AND_RETRY"
+msgid "Go back to the site\'s page, make sure the site is reachable, refresh the site information, then try again."
 msgstr ""
 
 #, phpformat

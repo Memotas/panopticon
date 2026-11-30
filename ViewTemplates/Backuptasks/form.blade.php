@@ -35,6 +35,20 @@ catch (InvalidArgumentException $e)
 }
 ?>
 
+@if($this->akeebaBackupInfoMissing)
+    <div class="alert alert-danger" id="pnp-backuptasks-noinfo">
+        <h4 class="alert-heading">
+            @lang('PANOPTICON_SITES_LBL_AKEEBABACKUP_NOTLINKED_HEAD')
+        </h4>
+        <p>
+            @lang('PANOPTICON_SITES_LBL_AKEEBABACKUP_NOTLINKED_BODY')
+        </p>
+        <p class="mb-0">
+            @lang('PANOPTICON_SITES_LBL_REFRESH_AND_RETRY')
+        </p>
+    </div>
+@endif
+
 <form action="@route('index.php?view=backuptasks')"
       method="post" name="adminForm" id="adminForm">
 
