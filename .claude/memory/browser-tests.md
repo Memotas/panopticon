@@ -44,11 +44,11 @@ harness: `tests/browser/README.md`. Status: **provisional** wherever marked belo
 None at present. The three recorded earlier (search text lost on re-render, tooltips initialised twice, the site page
 open to any logged-in user) are fixed, and their specs now guard against regressions.
 
-Observed, not asserted: `view=overrides` answers HTTP 500 (`ConnectException`) and `view=backuptasks` answers HTTP 500
-(`AkeebaBackupNoInfoException`) for a site which is unreachable / has no Akeeba Backup info. Both are skipped in the
-smoke spec with that reason; whether they should degrade gracefully is the maintainer's call.
+The smoke spec opens `view=overrides` and `view=backuptasks` for the unreachable fixture site and requires their error
+alerts (`#pnp-overrides-unreachable`, `#pnp-backuptasks-noinfo`) instead of an HTTP 500.
 
 ## Not yet covered
 
 Akeeba Backup and Admin Tools sections (needs seeded `akeebabackup.info` / a live remote), `view=backuptasks` and
-`view=overrides`, the real `refresh` links of those sections (the spec injects one into the DOM instead).
+`view=overrides` with a reachable site, the real `refresh` links of those sections (the spec injects one into the DOM
+instead).

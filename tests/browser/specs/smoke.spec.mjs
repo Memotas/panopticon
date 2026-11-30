@@ -15,7 +15,8 @@ const views = readdirSync(viewDir, {withFileTypes: true})
 	.map((e) => e.name.toLowerCase());
 
 /**
- * view => {skip: reason} to skip it, or {path: "..."} / {path: (fixtures) => "..."} to open another URL.
+ * view => {skip: reason} to skip it, or {path: "..."} / {path: (fixtures) => "..."} to open another URL. Add
+ * {visible: "selector"} to require an element on the page as well.
  */
 const overrides = {
 	captive:  {skip: "The MFA captive page redirects away from a fully logged-in session."},
@@ -24,10 +25,11 @@ const overrides = {
 	selfupdate: {skip: "Contacts the update server over the Internet."},
 	// These views are scoped to a site by design: without a site_id the controller answers AccessDenied (HTTP 500).
 	actionsummarytasks:  {path: (f) => `/index.php?view=actionsummarytasks&site_id=${f.joomla}`},
-	backuptasks:         {skip: "Needs a site with Akeeba Backup information (AkeebaBackupNoInfoException otherwise); the fixtures have none."},
+	// The fixture sites are unreachable and have no Akeeba Backup information: these two must show an alert, not fail.
+	backuptasks:         {path: (f) => `/index.php?view=backuptasks&site_id=${f.joomla}`, visible: "#pnp-backuptasks-noinfo"},
 	checksumtasks:       {path: (f) => `/index.php?view=checksumtasks&site_id=${f.joomla}`},
 	corechecksums:       {path: (f) => `/index.php?view=corechecksums&site_id=${f.joomla}`},
-	overrides:           {skip: "Fetches the overrides from the live remote site (ConnectException with the unreachable fixture site)."},
+	overrides:           {path: (f) => `/index.php?view=overrides&site_id=${f.joomla}`, visible: "#pnp-overrides-unreachable"},
 	scannertasks:        {path: (f) => `/index.php?view=scannertasks&site_id=${f.joomla}`},
 	updatesummarytasks:  {path: (f) => `/index.php?view=updatesummarytasks&site_id=${f.joomla}`},
 	site:     {path: (f) => `/index.php?view=site&task=read&id=${f.joomla}`},
@@ -63,6 +65,12 @@ test.describe("smoke: every view opens", () => {
 			const headings = (await page.locator("h1, h2").allTextContents()).map((t) => t.trim()).filter(Boolean).slice(0, 3);
 
 			expect(response.status(), `HTTP status of ${path}: ${headings.join(" | ")}`).toBeLessThan(400);
+
+			if (override?.visible)
+			{
+				await expect(page.locator(override.visible)).toBeVisible();
+			}
+
 			await watch.check();
 		});
 	}
