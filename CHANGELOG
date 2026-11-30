@@ -35,6 +35,7 @@ Akeeba Panopticon 2.5.0
 # [LOW] MFA methods: an external return URL was followed after disabling, saving or deleting a method
 # [LOW] MFA: saving a new authentication method with an empty title caused an error
 # [LOW] MFA: after deleting an authentication method you could land on the wrong page
+# [LOW] MFA: a TOTP authenticator could be saved with a wrong code, which could lock the user out
 
 Akeeba Panopticon 2.4.0
 ================================================================================
