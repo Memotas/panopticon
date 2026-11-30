@@ -1,4 +1,7 @@
 <?php die(); ?>
+Akeeba Panopticon 2.5.1
+================================================================================
+
 Akeeba Panopticon 2.5.0
 ================================================================================
 ! Security fixes: return URLs, site access checks, JSON API task params, MFA, error page details
