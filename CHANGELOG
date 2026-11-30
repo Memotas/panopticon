@@ -57,6 +57,7 @@ Akeeba Panopticon 2.5.0
 # [LOW] Overrides and Backup Schedules pages failed if the site was unreachable or answered with an HTTP error
 # [LOW] Overrides: an unreachable site or a site error was reported as a missing template override
 # [LOW] Backup Schedules could list another site's Akeeba Backup profiles
+# [LOW] Sites: PHP warnings when saving the Download Key of some extensions
 
 Akeeba Panopticon 2.4.0
 ================================================================================
