@@ -20,6 +20,9 @@ services:
     build:
       context: ../..
       dockerfile: ${PANOPTICON_TEST_DOCKERFILE:-tests/WebServer/docker/Dockerfile.fpm}
+      # The root .dockerignore excludes /tests, so the vhost and entrypoint files come from this extra build context.
+      additional_contexts:
+        webserver: ./docker
       args:
         PHP_VERSION: ${PANOPTICON_TEST_PHP_VERSION:-8.4}
     container_name: panopticon_webtest_php

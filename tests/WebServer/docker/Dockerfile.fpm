@@ -4,6 +4,9 @@
 # where the gh-1010 Authorization-header stripping actually happens. Build context is the repo
 # root; select the PHP version with the PHP_VERSION build arg (Apache 2.4 comes from the Debian
 # base of the php:*-fpm image).
+# The vhost and entrypoint files come from the additional build context named "webserver" (see
+# docker-compose.webserver.yml): the root .dockerignore excludes /tests, rightly, so they can't be taken from the main
+# build context, which is the repository root.
 ARG PHP_VERSION="8.4"
 FROM php:${PHP_VERSION:+${PHP_VERSION}-}fpm
 
@@ -23,13 +26,13 @@ COPY assets/php.ini /usr/local/etc/php/conf.d/php.ini
 RUN a2enmod proxy proxy_fcgi rewrite setenvif \
     && a2dissite 000-default
 
-COPY tests/WebServer/docker/panopticon-fpm.conf /etc/apache2/sites-available/panopticon.conf
+COPY --from=webserver panopticon-fpm.conf /etc/apache2/sites-available/panopticon.conf
 RUN a2ensite panopticon
 
 # The application files.
 COPY . /var/www/html
 
-COPY tests/WebServer/docker/docker-entrypoint-fpm.sh /usr/local/bin/docker-entrypoint-fpm.sh
+COPY --from=webserver docker-entrypoint-fpm.sh /usr/local/bin/docker-entrypoint-fpm.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint-fpm.sh
 
 ENTRYPOINT ["bash", "/usr/local/bin/docker-entrypoint-fpm.sh"]
