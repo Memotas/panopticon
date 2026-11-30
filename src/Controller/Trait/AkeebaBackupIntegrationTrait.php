@@ -7,9 +7,9 @@
 
 namespace Akeeba\Panopticon\Controller\Trait;
 
+use Akeeba\Panopticon\Library\Security\ReturnUrl;
 use Akeeba\Panopticon\Model\Reports;
 use Akeeba\Panopticon\Model\Site;
-use Awf\Uri\Uri;
 use Exception;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Contracts\Cache\CacheInterface;
@@ -387,17 +387,7 @@ trait AkeebaBackupIntegrationTrait
 
 	private function setRedirectWithMessage(string $defaultReturnURL, ?string $message = null, ?string $type = null)
 	{
-		$returnUri = $this->input->get->getBase64('return', '');
-
-		if (!empty($returnUri))
-		{
-			$returnUri = @base64_decode((string) $returnUri);
-
-			if (!Uri::isInternal($returnUri))
-			{
-				$returnUri = null;
-			}
-		}
+		$returnUri = ReturnUrl::fromBase64((string) $this->input->get->getBase64('return', ''), '');
 
 		$this->setRedirect($returnUri ?: $defaultReturnURL, $message, $type);
 	}

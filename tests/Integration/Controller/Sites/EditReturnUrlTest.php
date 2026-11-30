@@ -115,6 +115,22 @@ class EditReturnUrlTest extends AbstractControllerIntegrationTestCase
 		$this->assertStringNotContainsString('evil.example', $target);
 	}
 
+	public function testTripleSlashReturnUrlIsNotFollowed(): void
+	{
+		// AWF's Uri::isInternal() accepts this, browsers treat it as https://evil.example/phish
+		$target = $this->redirectTargetFor('https:///evil.example/phish');
+
+		$this->assertStringNotContainsString('evil.example', $target);
+		$this->assertStringContainsStringIgnoringCase('view=sites', $target);
+	}
+
+	public function testTabInSchemeReturnUrlIsNotFollowed(): void
+	{
+		$target = $this->redirectTargetFor("http\t://evil.example/phish");
+
+		$this->assertStringNotContainsString('evil.example', $target);
+	}
+
 	public function testInternalReturnUrlIsStillFollowed(): void
 	{
 		$target = $this->redirectTargetFor('index.php?view=tasks');
