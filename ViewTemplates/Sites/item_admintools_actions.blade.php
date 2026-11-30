@@ -18,6 +18,7 @@ $token               = $this->container->session->getCsrfToken()->getValue();
             'index.php?view=site&task=admintoolsUnblockMyIp&id=%d&%s=1',
             $this->item->getId(), $token
         ))"
+           data-pnp-ajax="action"
            class="btn btn-success" role="button">
             <span class="fa fa-user-nurse" aria-hidden="true"></span>
             @lang('PANOPTICON_SITE_LBL_ADMINTOOLS_UNBLOCK')
@@ -32,6 +33,7 @@ $token               = $this->container->session->getCsrfToken()->getValue();
                 'index.php?view=site&task=admintoolsPluginDisable&id=%d&%s=1',
                 $this->item->getId(), $token
             ))"
+               data-pnp-ajax="action"
                class="btn btn-warning" role="button"
                data-bs-toggle="tooltip" data-bs-placement="bottom"
                data-bs-title="@lang('PANOPTICON_SITE_LBL_ADMINTOOLS_PLUGIN_DISABLE_TIP')"
@@ -44,6 +46,7 @@ $token               = $this->container->session->getCsrfToken()->getValue();
                 'index.php?view=site&task=admintoolsPluginEnable&id=%d&%s=1',
                 $this->item->getId(), $token
             ))"
+               data-pnp-ajax="action"
                class="btn btn-success" role="button"
                data-bs-toggle="tooltip" data-bs-placement="bottom"
                data-bs-title="@lang('PANOPTICON_SITE_LBL_ADMINTOOLS_PLUGIN_ENABLE_TIP')"
@@ -61,6 +64,7 @@ $token               = $this->container->session->getCsrfToken()->getValue();
                 'index.php?view=site&task=admintoolsHtaccessDisable&id=%d&%s=1',
                 $this->item->getId(), $token
             ))"
+           data-pnp-ajax="action"
            class="btn btn-outline-secondary" role="button"
            data-bs-toggle="tooltip" data-bs-placement="bottom"
            data-bs-title="@lang('PANOPTICON_SITE_LBL_ADMINTOOLS_HTACCESS_DISABLE_TIP')"
@@ -74,6 +78,7 @@ $token               = $this->container->session->getCsrfToken()->getValue();
                 'index.php?view=site&task=admintoolsHtaccessEnable&id=%d&%s=1',
                 $this->item->getId(), $token
             ))"
+           data-pnp-ajax="action"
            class="btn btn-outline-dark" role="button"
            data-bs-toggle="tooltip" data-bs-placement="bottom"
            data-bs-title="@lang('PANOPTICON_SITE_LBL_ADMINTOOLS_HTACCESS_ENABLE_TIP')"

@@ -13,6 +13,7 @@ Akeeba Panopticon 2.5.0
 ~ Self-update: a previously downloaded package is reused only if its SHA-256 checksum matches the release
 ~ Self-update: a rejected security token at the final step now asks you to finish the update instead of failing
 ~ Self-update: after a failed update, scheduled tasks stay paused until it completes or a Super User resumes them
+~ Site page: actions and reloads no longer reload the whole page; the result is shown as a notification [gh-1106]
 # [HIGH] Dashboard: action buttons still led to a raw HTML fragment after the table auto-refreshed [gh-1088]
 # [HIGH] JSON API: tasks created or modified with `params` or `storage` were saved with NULL parameters [gh-1089]
 # [HIGH] User registration: the ALTCHA CAPTCHA never loaded or completed, so every registration was rejected
@@ -46,6 +47,11 @@ Akeeba Panopticon 2.5.0
 # [LOW] MFA: saving a new authentication method with an empty title caused an error
 # [LOW] MFA: after deleting an authentication method you could land on the wrong page
 # [LOW] MFA: a TOTP authenticator could be saved with a wrong code, which could lock the user out
+# [LOW] Akeeba Backup: relinking errors were shown as an informational message
+# [LOW] Akeeba Backup: PHP warning when the site could not be reached
+# [LOW] Akeeba Backup: relinking showed success when the site's Akeeba Backup could not be reached
+# [LOW] Akeeba Backup: testing the connection of an unsupported site type caused a PHP error
+# [LOW] Akeeba Backup: PHP warnings when a site's extension list had incomplete entries
 
 Akeeba Panopticon 2.4.0
 ================================================================================

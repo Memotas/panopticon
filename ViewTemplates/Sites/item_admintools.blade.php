@@ -38,6 +38,7 @@ $token               = $this->container->session->getCsrfToken()->getValue();
                                 $this->item->getId(),
                                 $token
                             ))"
+               data-pnp-ajax="action"
                class="btn btn-primary" role="button">
                 <span class="fa fa-refresh" aria-hidden="true"></span>
                 @lang('PANOPTICON_SITE_LBL_ADMINTOOLS_BTN_RELOAD')
@@ -60,6 +61,7 @@ $token               = $this->container->session->getCsrfToken()->getValue();
                                 $this->item->getId(),
                                 $token
                             ))"
+               data-pnp-ajax="action"
                class="btn btn-primary" role="button">
                 <span class="fa fa-refresh" aria-hidden="true"></span>
                 @lang('PANOPTICON_SITE_LBL_ADMINTOOLS_BTN_RELOAD')

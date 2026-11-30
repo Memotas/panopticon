@@ -6629,6 +6629,16 @@ msgid "Edit site to edit notes"
 msgstr "Website bearbeiten, um Notizen zu bearbeiten"
 
 #, phpformat
+msgctxt "PANOPTICON_SITE_LBL_AJAX_FAILED"
+msgid "The action could not be completed. Please reload the page and try again."
+msgstr "Die Aktion konnte nicht abgeschlossen werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut."
+
+#, phpformat
+msgctxt "PANOPTICON_SITE_LBL_AJAX_DONE"
+msgid "Done."
+msgstr "Erledigt."
+
+#, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_TITLE"
 msgid "System Configuration"
 msgstr "Systemkonfiguration"

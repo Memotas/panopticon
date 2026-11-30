@@ -788,7 +788,11 @@ class Html extends DataViewHtml
 			]
 		);
 
-		$this->addTooltipJavaScript();
+		// Tooltips are initialised by site-read.js (initTooltipsIn). A second initialiser would create a second
+		// bootstrap.Tooltip on the same element.
+		$document->lang('PANOPTICON_SITE_LBL_AJAX_FAILED');
+		$document->lang('PANOPTICON_SITE_LBL_AJAX_DONE');
+		$document->lang('PANOPTICON_APP_LBL_MESSAGE_CLOSE');
 
 		$document->addScriptOptions(
 			'akeebabackup', [

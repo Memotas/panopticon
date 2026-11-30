@@ -118,7 +118,7 @@ $isSecurity               = $versionFamilyInfo?->security ?? null;
             @lang('PANOPTICON_SITE_LBL_JUPDATE_ALT_FIX')
             <div class="mt-3 mb-1 px-3">
                 <a class="btn btn-success w-100" role="button"
-                   href="@route(sprintf('index.php?view=site&task=fixJoomlaCoreUpdateSite&id=%d&%s=1', $this->item->id, $token))">
+                   data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=fixJoomlaCoreUpdateSite&id=%d&%s=1', $this->item->id, $token))">
                     <span class="fa fa-wrench" aria-hidden="true"></span>
                     @lang('PANOPTICON_SITE_LBL_JUPDATE_COREUPDATESITEFIX_BTN')
                 </a>
@@ -301,7 +301,7 @@ $isSecurity               = $versionFamilyInfo?->security ?? null;
         @endif
 
         {{-- Button to reset the error (by removing the failed task) --}}
-        <a href="@route(sprintf('index.php?view=site&task=clearUpdateScheduleError&id=%d&%s=1', $this->item->id, $token))"
+        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=clearUpdateScheduleError&id=%d&%s=1', $this->item->id, $token))"
            class="btn btn-primary" role="button">
             <span class="fa fa-eraser" aria-hidden="true"></span>
             @lang('PANOPTICON_SITE_LBL_JUPDATE_SCHEDULE_CLEAR_ERROR')
@@ -319,13 +319,13 @@ $isSecurity               = $versionFamilyInfo?->security ?? null;
     @endif
 
     @if ($showScheduleButton)
-        <a href="@route(sprintf('index.php?view=site&task=scheduleJoomlaUpdate&id=%d&%s=1', $this->item->id, $token))"
+        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=scheduleJoomlaUpdate&id=%d&%s=1', $this->item->id, $token))"
            class="btn btn-outline-warning" role="button">
             <span class="fa fa-clock" aria-hidden="true"></span>
             @sprintf('PANOPTICON_SITE_LBL_JUPDATE_SCHEDULE_UPDATE', $this->escape($latestVersion))
         </a>
     @elseif($showCancelScheduleButton)
-        <a href="@route(sprintf('index.php?view=site&task=unscheduleJoomlaUpdate&id=%d&%s=1', $this->item->id, $token))"
+        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=unscheduleJoomlaUpdate&id=%d&%s=1', $this->item->id, $token))"
            class="btn btn-outline-danger" role="button">
             <span class="fa fa-cancel" aria-hidden="true"></span>
             @lang('PANOPTICON_SITE_LBL_JUPDATE_UNSCHEDULE_UPDATE')
@@ -364,7 +364,7 @@ $isSecurity               = $versionFamilyInfo?->security ?? null;
             <div class="mt-2 pt-3">
                 @if (!$this->joomlaUpdateRunState->isValidRefreshState())
                     <p>
-                        <a href="@route(sprintf('index.php?view=site&task=scheduleJoomlaUpdate&id=%d&force=1&%s=1', $this->item->id, $token))"
+                        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=scheduleJoomlaUpdate&id=%d&force=1&%s=1', $this->item->id, $token))"
                            class="btn btn-outline-secondary" role="button">
                             <span class="fa fa-clock" aria-hidden="true"></span>
                             @sprintf('PANOPTICON_SITE_LBL_JUPDATE_BTN_REFRESH_CORE_PROMPT', $this->escape($latestVersion))
@@ -419,7 +419,7 @@ $isSecurity               = $versionFamilyInfo?->security ?? null;
                     @endif
 
                     {{-- Button to reset the error (by removing the failed task) --}}
-                    <a href="@route(sprintf('index.php?view=site&task=clearUpdateScheduleError&id=%d&%s=1', $this->item->id, $token))"
+                    <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=clearUpdateScheduleError&id=%d&%s=1', $this->item->id, $token))"
                        class="btn btn-primary mt-3" role="button">
                         <span class="fa fa-eraser" aria-hidden="true"></span>
                         @lang('PANOPTICON_SITE_LBL_JUPDATE_SCHEDULE_CLEAR_ERROR')
@@ -441,7 +441,7 @@ $isSecurity               = $versionFamilyInfo?->security ?? null;
         <span class="fab fa-joomla d-none d-md-inline" aria-hidden="true"></span>
         <span class="flex-grow-1">@lang('PANOPTICON_SITE_LBL_JUPDATE_HEAD')</span>
         <a class="btn btn-outline-secondary btn-sm" role="button"
-           href="@route(sprintf('index.php?view=site&task=refreshSiteInformation&id=%d&%s=1', $this->item->id, $token))"
+           data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=refreshSiteInformation&id=%d&%s=1', $this->item->id, $token))"
            data-bs-toggle="tooltip" data-bs-placement="bottom"
            data-bs-title="@lang('PANOPTICON_SITE_BTN_JUPDATE_RELOAD')"
         >

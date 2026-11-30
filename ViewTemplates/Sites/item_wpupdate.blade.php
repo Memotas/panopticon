@@ -203,7 +203,7 @@ $eolDate                  = $versionFamilyInfo?->dates?->eol ?? null;
         @endif
 
         {{-- Button to reset the error (by removing the failed task) --}}
-        <a href="@route(sprintf('index.php?view=site&task=clearUpdateScheduleError&id=%d&%s=1', $this->item->id, $token))"
+        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=clearUpdateScheduleError&id=%d&%s=1', $this->item->id, $token))"
            class="btn btn-primary" role="button">
             <span class="fa fa-eraser" aria-hidden="true"></span>
             @lang('PANOPTICON_SITE_LBL_JUPDATE_SCHEDULE_CLEAR_ERROR')
@@ -215,13 +215,13 @@ $eolDate                  = $versionFamilyInfo?->dates?->eol ?? null;
     @endif
 
     @if ($showScheduleButton)
-        <a href="@route(sprintf('index.php?view=site&task=scheduleWordPressUpdate&id=%d&%s=1', $this->item->id, $token))"
+        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=scheduleWordPressUpdate&id=%d&%s=1', $this->item->id, $token))"
            class="btn btn-outline-warning" role="button">
             <span class="fa fa-clock" aria-hidden="true"></span>
             @sprintf('PANOPTICON_SITE_LBL_WPUPDATE_SCHEDULE_UPDATE', $this->escape($latestVersion))
         </a>
     @elseif($showCancelScheduleButton)
-        <a href="@route(sprintf('index.php?view=site&task=unscheduleWordPressUpdate&id=%d&%s=1', $this->item->id, $token))"
+        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=unscheduleWordPressUpdate&id=%d&%s=1', $this->item->id, $token))"
            class="btn btn-outline-danger" role="button">
             <span class="fa fa-cancel" aria-hidden="true"></span>
             @lang('PANOPTICON_SITE_LBL_JUPDATE_UNSCHEDULE_UPDATE')
@@ -234,7 +234,7 @@ $eolDate                  = $versionFamilyInfo?->dates?->eol ?? null;
         <span class="fab fa-wordpress d-none d-md-inline" aria-hidden="true"></span>
         <span class="flex-grow-1">@lang('PANOPTICON_SITE_LBL_WPUPDATE_HEAD')</span>
         <a class="btn btn-outline-secondary btn-sm" role="button"
-           href="@route(sprintf('index.php?view=site&task=refreshSiteInformation&id=%d&%s=1', $this->item->id, $token))"
+           data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=refreshSiteInformation&id=%d&%s=1', $this->item->id, $token))"
            data-bs-toggle="tooltip" data-bs-placement="bottom"
            data-bs-title="@lang('PANOPTICON_SITE_BTN_WPUPDATE_RELOAD')"
         >

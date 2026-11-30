@@ -15,3 +15,26 @@ When PHPUnit is not found at `vendor/bin/phpunit` or `vendor/phpunit/phpunit/php
 **Why:** The production build uses `composer install --no-dev`, so PHPUnit will often be absent in the working copy. Never assume PHPUnit is present — check first, and install if missing.
 
 **How to apply:** Before running tests, check for PHPUnit with `ls vendor/bin/phpunit 2>/dev/null`. If absent, run `composer install` first.
+
+## Compiled Blade templates are cached by file mtime
+
+The compiled template is reused while the `.blade.php` file's modification time is unchanged.
+
+**Why:** reverting and restoring a template within the same second, e.g. a `git stash push` / `pop` for a red/green
+run, leaves the stale compiled version in use, and the test result is misleading.
+
+**How to apply:** after temporarily changing or restoring a `.blade.php` file for a test run, `touch` it before
+running the tests again.
+
+## Some code paths commit, escaping the per-test rollback
+
+Integration tests run inside a transaction that is rolled back, but code which goes through `saveSite()` (e.g.
+Akeeba Backup relink) issues `SET autocommit=0` / `LOCK TABLES` / `COMMIT`. A test that errors before its cleanup can
+also leave rows behind.
+
+**Why:** leaked `#__sites` / user rows in the test database broke unrelated tests (`GetListTest`,
+`TableBodyReturnUrlTest`, `McpServerTest`) until they were deleted by hand.
+
+**How to apply:** when a test exercises a path that commits, record the ids it creates and delete them in
+`tearDown()` (see `tests/Integration/Controller/Sites/AkeebaBackupRelinkTest.php`). If unrelated list or count tests
+start failing after a run that aborted, look for leftover rows first.
