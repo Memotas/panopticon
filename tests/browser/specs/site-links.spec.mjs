@@ -83,13 +83,9 @@ test.describe("site page links", () => {
 		await context.close();
 	});
 
-	// BUG (found by this spec, older than #1106): the `read` task is open to every logged-in user (ACL map
-	// 'read' => ['*'] in src/Controller/Sites.php) and nothing checks the user's privilege on the site, so a user with
-	// no privilege on a site gets its full page. The fix is on the separate branch `security/site-read-acl` (commit
-	// 859ec3cc), which this branch does not include: flip this test.fail() once both branches are merged.
+	// Regression guard: the `read` task used to open any site's page to every logged-in user, whatever their privilege
+	// on that site.
 	test("a viewer is refused the site page of a site outside their groups", async ({browser}) => {
-		test.fail(true, "view=site&task=read does not check the user's privilege on the site");
-
 		const context = await browser.newContext({storageState: undefined, baseURL: process.env.BROWSERTEST_BASE_URL});
 		const page    = await context.newPage();
 		const {wordpress} = fixtures();

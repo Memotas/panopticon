@@ -41,15 +41,8 @@ harness: `tests/browser/README.md`. Status: **provisional** wherever marked belo
 
 ## Known product bugs the specs record (all `test.fail()` until fixed)
 
-1. **Search text is lost on re-render.** `site-state.spec.mjs`, "the extensions search text survives a re-render".
-   Filter buttons persist in localStorage, the `#extensions-filter-search` value does not; the rows stay filtered.
-2. **Tooltips initialised twice after a re-render.** `site-state.spec.mjs`, "using the filters after a re-render logs no
-   console error". Console: `Bootstrap doesn't allow more than one instance per element. Bound instance: bs.tooltip.`
-   A related `TypeError: Cannot convert undefined or null to object` (Bootstrap `_isWithActiveTrigger`, a hide callback
-   of a disposed tooltip) appears intermittently after a re-render with a filter active.
-3. **The site page of any site opens for any logged-in user (older than #1106).** `site-links.spec.mjs`, "a viewer is
-   refused the site page of a site outside their groups". `view=site&task=read&id=<n>`; the ACL map says
-   `'read' => ['*']` and nothing checks the user's privilege on the site.
+None at present. The three recorded earlier (search text lost on re-render, tooltips initialised twice, the site page
+open to any logged-in user) are fixed, and their specs now guard against regressions.
 
 Observed, not asserted: `view=overrides` answers HTTP 500 (`ConnectException`) and `view=backuptasks` answers HTTP 500
 (`AkeebaBackupNoInfoException`) for a site which is unreachable / has no Akeeba Backup info. Both are skipped in the
