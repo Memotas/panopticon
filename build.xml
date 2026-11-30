@@ -543,6 +543,12 @@
         </exec>
     </target>
 
+    <target name="test-browser" description="Run the Playwright browser tests on a throwaway Docker stack (slow; not part of test)">
+        <exec executable="composer" dir="${dirs.root}" passthru="true" checkreturn="true">
+            <arg value="test:browser"/>
+        </exec>
+    </target>
+
     <target name="language" description="Create the INI language files from the PO files">
         <exec executable="php" passthru="true">
             <arg file="${dirs.root}/assets/po_to_ini.php"/>

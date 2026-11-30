@@ -4,6 +4,8 @@ PHPUnit suite in `tests/` — `composer test`, `composer test:unit`, `composer t
 
 New-installation release gate (setup wizard in a browser, all languages, PHP/DB edges): `composer test:install`, see `tests/Installation/README.md`.
 
+Browser tests of the site page and every main view (Playwright, Docker): `composer test:browser`, see `browser-tests.md`.
+
 Writing or debugging tests: see `tests/AGENTS.md` for the test database setup and the transaction constraints.
 
 ## PHPUnit missing from vendor/

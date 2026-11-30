@@ -1,0 +1,74 @@
+################################################################################
+## Akeeba Panopticon -- browser test stack
+##
+## The web-server test image of tests/WebServer (Apache 2.4 + PHP-FPM, built from the WORKING COPY) plus an
+## ephemeral MySQL/MariaDB and the PHP notice collector. Driven by tests/browser/run.sh; everything is disposable.
+##
+## Environment variables (run.sh sets them):
+##   BROWSERTEST_PHP         PHP version (e.g. 8.3)
+##   BROWSERTEST_DB_IMAGE    Database image (e.g. mysql:8.0, mariadb:11.8)
+##   BROWSERTEST_DB_PLATFORM linux/amd64 for mysql:5.7 only; empty otherwise
+##   HTTP_PORT               Host port mapped to Apache :80
+################################################################################
+
+name: panopticon_browsertest
+
+services:
+  php:
+    build:
+      context: ../../..
+      dockerfile: tests/browser/docker/Dockerfile.php
+      additional_contexts:
+        webserver: ../../WebServer/docker
+      args:
+        PHP_VERSION: ${BROWSERTEST_PHP:-8.4}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-4292}:80"
+    environment:
+      PANOPTICON_USING_ENV: "1"
+      PANOPTICON_SECRET: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      PANOPTICON_FINISHED_SETUP: "1"
+      PANOPTICON_LOGIN_FAILURE_ENABLE: "0"
+      PANOPTICON_DB_HOST: "db"
+      PANOPTICON_DB_PREFIX: "pnptc_"
+      MYSQL_DATABASE: "panopticon"
+      MYSQL_USER: "panopticon"
+      MYSQL_PASSWORD: "panopticon"
+      TZ: "UTC"
+      ADMIN_USERNAME: "admin"
+      ADMIN_PASSWORD: "Adm1n-P@ssw0rd!"
+      ADMIN_NAME: "Administrator"
+      ADMIN_EMAIL: "admin@example.com"
+      PANOPTICON_CRON_JOBS: "0"
+    volumes:
+      - ./e2e.ini:/usr/local/etc/php/conf.d/zz-e2e.ini:ro
+      - ./e2e-prepend.php:/e2e/e2e-prepend.php:ro
+      - ./notices-report.php:/e2e/notices-report.php:ro
+    tmpfs:
+      # The notice log. World-writable: PHP-FPM workers (www-data) and the CLI (root) both append to it.
+      - /e2e-log:mode=1777
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://localhost/"]
+      interval: 3s
+      timeout: 5s
+      retries: 100
+
+  db:
+    image: ${BROWSERTEST_DB_IMAGE:-mysql:8.0}
+    platform: ${BROWSERTEST_DB_PLATFORM:-}
+    environment:
+      MYSQL_ROOT_PASSWORD: browsertest
+      MYSQL_DATABASE: panopticon
+      MYSQL_USER: panopticon
+      MYSQL_PASSWORD: panopticon
+    # Ephemeral data directory: nothing persists between runs.
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -pbrowsertest --silent || mariadb-admin ping -h 127.0.0.1 -uroot -pbrowsertest --silent"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
