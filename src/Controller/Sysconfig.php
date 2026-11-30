@@ -11,6 +11,7 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Application\BootstrapUtilities;
 use Akeeba\Panopticon\Controller\Trait\ACLTrait;
+use Akeeba\Panopticon\Library\Security\ReturnUrl;
 use Awf\Mvc\Controller;
 use Awf\Uri\Uri;
 use Awf\Utils\ArrayHelper;
@@ -172,7 +173,10 @@ class Sysconfig extends Controller
 
 		$this->getModel()->saveExtensionPreferences($data);
 
-		$url = $urlRedirect ? base64_decode((string) $urlRedirect) : $this->container->router->route('index.php');
+		$url = ReturnUrl::fromBase64(
+			$urlRedirect ? (string) $urlRedirect : null,
+			$this->container->router->route('index.php')
+		);
 
 		$this->setRedirect($url, $this->getLanguage()->text('PANOPTICON_SYSCONFIG_MSG_SAVED'));
 	}

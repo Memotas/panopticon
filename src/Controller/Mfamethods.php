@@ -11,6 +11,7 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Trait\ACLTrait;
 use Akeeba\Panopticon\Library\MultiFactorAuth\Helper as MfaHelper;
+use Akeeba\Panopticon\Library\Security\ReturnUrl;
 use Akeeba\Panopticon\Library\User\User;
 use Akeeba\Panopticon\Model\Backupcodes;
 use Akeeba\Panopticon\Model\Mfa;
@@ -57,12 +58,10 @@ class Mfamethods extends Controller
 
 		$model->deleteAll($user);
 
-		$returnURL = $this->input->getBase64('returnurl', '');
-
-		if (!empty($returnURL))
-		{
-			$url = base64_decode($returnURL);
-		}
+		$url = ReturnUrl::fromBase64(
+			$this->input->getBase64('returnurl', ''),
+			$this->container->router->route('index.php?view=users&task=edit&id=' . $user_id)
+		);
 
 		$this->setRedirect($url);
 
@@ -179,11 +178,7 @@ class Mfamethods extends Controller
 		// Redirect
 		$url       = $this->container->router->route('index.php?view=users&task=edit&id=' . $user_id);
 		$returnURL = $this->input->getBase64('returnurl', '');
-
-		if (!empty($returnURL))
-		{
-			$url = base64_decode($returnURL);
-		}
+		$url       = ReturnUrl::fromBase64($returnURL, $url);
 
 		// The record must either be new (ID zero) or exist
 		$id     = $this->input->getInt('id', 0);
@@ -389,11 +384,7 @@ class Mfamethods extends Controller
 			'index.php?view=users&task=edit&id==' . $user_id, false
 		);
 		$returnURL = $this->input->getBase64('returnurl', '');
-
-		if (!empty($returnURL))
-		{
-			$url = base64_decode($returnURL);
-		}
+		$url       = ReturnUrl::fromBase64($returnURL, $url);
 
 		$this->setRedirect($url, $message, $type);
 

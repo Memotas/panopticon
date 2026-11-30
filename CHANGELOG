@@ -24,6 +24,12 @@ Akeeba Panopticon 2.5.0
 # [LOW] PHP 8.6: deprecation notice about returning from a finally block in the task runner
 # [LOW] PHP 8.6: deprecation notices about spl_object_hash() in the HTTP client and cache code
 # [LOW] Sites: an external return URL was followed when editing a site was not allowed
+# [LOW] Language switch: an external return URL was followed
+# [LOW] Sites: an external return URL was followed after saving a download key or a failed save
+# [LOW] Tasks: an external return URL was followed when removing or unpublishing a system task
+# [LOW] Users: an external return URL was followed after changing MFA or passkey settings or a failed save
+# [LOW] System Configuration: an external return URL was followed after saving
+# [LOW] MFA methods: an external return URL was followed after disabling, saving or deleting a method
 
 Akeeba Panopticon 2.4.0
 ================================================================================
