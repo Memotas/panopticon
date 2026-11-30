@@ -216,7 +216,7 @@ class Mfamethods extends Controller
 		catch (RuntimeException $e)
 		{
 			// Go back to the edit page
-			$nonSefUrl = 'index.php?&view=mfamethod&task=';
+			$nonSefUrl = 'index.php?view=mfamethod&task=';
 
 			if ($id)
 			{
@@ -247,7 +247,7 @@ class Mfamethods extends Controller
 		if (empty($title))
 		{
 			$method = $model->getMethod($record->method);
-			$title  = $method['display'];
+			$title  = $method->display;
 		}
 
 		// Update the record's "default" flag
@@ -381,7 +381,7 @@ class Mfamethods extends Controller
 
 		// Redirect
 		$url       = $this->container->router->route(
-			'index.php?view=users&task=edit&id==' . $user_id, false
+			'index.php?view=users&task=edit&id=' . $user_id, false
 		);
 		$returnURL = $this->input->getBase64('returnurl', '');
 		$url       = ReturnUrl::fromBase64($returnURL, $url);
