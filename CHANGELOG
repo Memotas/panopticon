@@ -1,6 +1,7 @@
 <?php die(); ?>
 Akeeba Panopticon 2.5.1
 ================================================================================
+# [HIGH] Monthly Site Action Summary emails were always empty; their date range was in year 0026 [gh-1117]
 
 Akeeba Panopticon 2.5.0
 ================================================================================

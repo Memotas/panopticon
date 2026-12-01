@@ -242,11 +242,32 @@ class ActionSummaryEmail extends AbstractCallback
 			$tz = new DateTimeZone('UTC');
 		}
 
-		$now = new DateTime('now', $tz);
+		[$start, $end] = self::computeDateTimeRange($this->period, new DateTime('now', $tz));
 
-		switch ($this->period)
+		$gmt = new DateTimeZone('GMT');
+
+		return [
+			$start->setTimezone($gmt),
+			$end->setTimezone($gmt),
+			$tz,
+		];
+	}
+
+	/**
+	 * Computes the reporting period which precedes the given moment, in the moment's own time zone.
+	 *
+	 * @param   ActionReportPeriod  $period  The reporting period.
+	 * @param   DateTime            $now     The moment the report is generated. Not modified.
+	 *
+	 * @return  array{DateTime, DateTime}  The start and end of the period, in the time zone of $now.
+	 * @since   2.5.1
+	 */
+	public static function computeDateTimeRange(ActionReportPeriod $period, DateTime $now): array
+	{
+		switch ($period)
 		{
 			case ActionReportPeriod::DAILY:
+			default:
 				$start = (clone $now)->sub(new \DateInterval('P1D'))->setTime(0, 0, 0, 0);
 				$end   = (clone $start)->setTime(23, 59, 59, 999);
 				break;
@@ -267,8 +288,9 @@ class ActionSummaryEmail extends AbstractCallback
 				break;
 
 			case ActionReportPeriod::MONTHLY:
+				// Four-digit year. A two-digit 'y' put the range in year 0026 [gh-1117].
 				$start = (clone $now)
-					->setDate($now->format('y'), $now->format('n'), 1)
+					->setDate((int) $now->format('Y'), (int) $now->format('n'), 1)
 					->sub(new \DateInterval('P1M'))
 					->setTime(0, 0, 0, 0);
 
@@ -279,13 +301,7 @@ class ActionSummaryEmail extends AbstractCallback
 				break;
 		}
 
-		$gmt = new DateTimeZone('GMT');
-
-		return [
-			$start->setTimezone($gmt),
-			$end->setTimezone($gmt),
-			$tz,
-		];
+		return [$start, $end];
 	}
 
 	/**
