@@ -19,6 +19,7 @@ use Akeeba\Panopticon\Task\Trait\EmailSendingTrait;
 use Akeeba\Panopticon\Task\Trait\SaveSiteTrait;
 use Akeeba\Panopticon\Task\Trait\SiteNotificationEmailTrait;
 use Akeeba\Panopticon\View\Trait\TimeAgoTrait;
+use Awf\Database\Query;
 use Awf\Registry\Registry;
 use Awf\Utils\ArrayHelper;
 use Exception;
@@ -112,6 +113,33 @@ class UptimeMonitor extends AbstractCallback
 		$db->setQuery('SET autocommit = 0')->execute();
 		$db->lockTable('#__sites');
 
+		$query = $this->buildSiteIDsForFetchInfoQuery($onlyTheseIDs);
+
+		$siteIDs = $db->setQuery($query, $limitStart, $limit)->loadColumn() ?: [];
+		$siteIDs = array_filter(ArrayHelper::toInteger($siteIDs, []));
+
+		// For the reasoning of this code see https://dev.mysql.com/doc/refman/5.7/en/lock-tables.html
+		$db->setQuery('COMMIT')->execute();
+		$db->unlockTables();
+		$db->setQuery('SET autocommit = 1')->execute();
+
+		return $siteIDs;
+	}
+
+	/**
+	 * Builds the query selecting the IDs of the sites whose uptime should be checked.
+	 *
+	 * Kept separate from getSiteIDsForFetchInfo() so that it can be tested without locking the sites table, which
+	 * would commit the transaction.
+	 *
+	 * @param   array  $onlyTheseIDs  Limit the selection to these site IDs; empty for all sites.
+	 *
+	 * @return  Query
+	 */
+	private function buildSiteIDsForFetchInfoQuery(array $onlyTheseIDs = []): Query
+	{
+		$db = $this->container->db;
+
 		$query = $db->getQuery(true)
 			->select($db->quoteName('id'))
 			->from($db->quoteName('#__sites'))
@@ -133,15 +161,7 @@ class UptimeMonitor extends AbstractCallback
 			);
 		}
 
-		$siteIDs = $db->setQuery($query, $limitStart, $limit)->loadColumn() ?: [];
-		$siteIDs = array_filter(ArrayHelper::toInteger($siteIDs, []));
-
-		// For the reasoning of this code see https://dev.mysql.com/doc/refman/5.7/en/lock-tables.html
-		$db->setQuery('COMMIT')->execute();
-		$db->unlockTables();
-		$db->setQuery('SET autocommit = 1')->execute();
-
-		return $siteIDs;
+		return $query;
 	}
 
 	private function checkUptimeOfSiteIDs(array $siteIDs): void

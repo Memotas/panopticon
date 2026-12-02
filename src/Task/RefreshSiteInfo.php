@@ -17,6 +17,7 @@ use Akeeba\Panopticon\Model\Site;
 use Akeeba\Panopticon\Task\Trait\ApiRequestTrait;
 use Akeeba\Panopticon\Task\Trait\JsonSanitizerTrait;
 use Akeeba\Panopticon\Task\Trait\SaveSiteTrait;
+use Awf\Database\Query;
 use Awf\Registry\Registry;
 use Awf\Utils\ArrayHelper;
 use GuzzleHttp\Promise\PromiseInterface;
@@ -90,30 +91,7 @@ class RefreshSiteInfo extends AbstractCallback
 		$db->setQuery('SET autocommit = 0')->execute();
 		$db->lockTable('#__sites');
 
-		$query = $db->getQuery(true)
-			->select($db->quoteName('id'))
-			->from($db->quoteName('#__sites'))
-			->where($db->quoteName('enabled') . ' = 1');
-
-		if (!$force)
-		{
-			$frequency = (int) $this->container->appConfig->get('siteinfo_freq', 60);
-			$frequency = min(1440, max(15, $frequency));
-
-			$query->andWhere([
-				'JSON_EXTRACT(' . $db->quoteName('config') . ', ' . $db->quote('$.core.lastAttempt') . ') IS NULL',
-				'JSON_EXTRACT(' . $db->quoteName('config') . ', ' . $db->quote('$.core.lastAttempt') . ') < UNIX_TIMESTAMP(DATE_SUB(NOW(), INTERVAL ' . $frequency . ' MINUTE))',
-			], 'OR');
-		}
-
-		$onlyTheseIDs = ArrayHelper::toInteger($onlyTheseIDs, []);
-
-		if (!empty($onlyTheseIDs))
-		{
-			$query->andWhere(
-				$db->quoteName('id') . ' IN (' . implode(',', $onlyTheseIDs) . ')'
-			);
-		}
+		$query = $this->buildSiteIDsForFetchInfoQuery($force, $onlyTheseIDs);
 
 		$siteIDs = $db->setQuery($query, $limitStart, $limit)->loadColumn() ?: [];
 		$siteIDs = array_filter(ArrayHelper::toInteger($siteIDs, []));
@@ -162,6 +140,49 @@ class RefreshSiteInfo extends AbstractCallback
 		$db->setQuery('SET autocommit = 1')->execute();
 
 		return $siteIDs;
+	}
+
+	/**
+	 * Builds the query selecting the IDs of the sites whose information should be refreshed.
+	 *
+	 * Kept separate from getSiteIDsForFetchInfo() so that it can be tested without locking the sites table, which
+	 * would commit the transaction.
+	 *
+	 * @param   bool   $force         Select sites regardless of when they were last attempted.
+	 * @param   array  $onlyTheseIDs  Limit the selection to these site IDs; empty for all sites.
+	 *
+	 * @return  Query
+	 */
+	private function buildSiteIDsForFetchInfoQuery(bool $force = false, array $onlyTheseIDs = []): Query
+	{
+		$db = $this->container->db;
+
+		$query = $db->getQuery(true)
+			->select($db->quoteName('id'))
+			->from($db->quoteName('#__sites'))
+			->where($db->quoteName('enabled') . ' = 1');
+
+		if (!$force)
+		{
+			$frequency = (int) $this->container->appConfig->get('siteinfo_freq', 60);
+			$frequency = min(1440, max(15, $frequency));
+
+			$query->andWhere([
+				'JSON_EXTRACT(' . $db->quoteName('config') . ', ' . $db->quote('$.core.lastAttempt') . ') IS NULL',
+				'JSON_EXTRACT(' . $db->quoteName('config') . ', ' . $db->quote('$.core.lastAttempt') . ') < UNIX_TIMESTAMP(DATE_SUB(NOW(), INTERVAL ' . $frequency . ' MINUTE))',
+			], 'OR');
+		}
+
+		$onlyTheseIDs = ArrayHelper::toInteger($onlyTheseIDs, []);
+
+		if (!empty($onlyTheseIDs))
+		{
+			$query->andWhere(
+				$db->quoteName('id') . ' IN (' . implode(',', $onlyTheseIDs) . ')'
+			);
+		}
+
+		return $query;
 	}
 
 	private function fetchInfoForSiteIDs(array $siteIDs): void
