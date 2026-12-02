@@ -117,7 +117,11 @@ class SiteIdFilterSqlTest extends AbstractControllerIntegrationTestCase
 	}
 
 	/**
-	 * Builds the lastAttempt update query for the first of two sites, runs it, and checks which sites it changed.
+	 * Builds the lastAttempt update query for some sites, runs it, and checks which sites it changed and how.
+	 *
+	 * JSON_SET() does not create a missing parent object, so the query must create the section itself when it is
+	 * missing, JSON null, or the whole config is NULL (a new site which was never refreshed). Every other key, also
+	 * inside an existing section, must be kept.
 	 *
 	 * The task's wrapper runs this query while the sites table is locked; here it runs inside the per-test transaction
 	 * without the lock.
@@ -127,26 +131,51 @@ class SiteIdFilterSqlTest extends AbstractControllerIntegrationTestCase
 	 */
 	private function assertLastAttemptUpdateTouchesOnlyTheRequestedSite(object $task, string $section): void
 	{
-		// JSON_SET() does not create a missing parent object, so the section must exist, as it does on real sites.
-		$first  = (int) $this->createSite(['config' => json_encode(['marker' => 1, $section => ['x' => 1]])])->getId();
-		$second = (int) $this->createSite(['config' => json_encode(['marker' => 2, $section => ['x' => 2]])])->getId();
-		$db     = $this->container->db;
+		$noSection   = (int) $this->createSite(['config' => json_encode(['marker' => 1])])->getId();
+		$withSection = (int) $this->createSite(
+			['config' => json_encode(['marker' => 2, $section => ['x' => 2, 'lastAttempt' => 5]])]
+		)->getId();
+		$nullSection = (int) $this->createSite(['config' => json_encode(['marker' => 3, $section => null])])->getId();
+		$nullConfig  = (int) $this->createSite(['config' => null])->getId();
+		$untouched   = (int) $this->createSite(['config' => json_encode(['marker' => 4, $section => ['x' => 4]])])
+			->getId();
+		$db          = $this->container->db;
 
-		$secondConfigBefore = $this->loadSiteConfig($second);
+		$this->assertSame('', $this->loadSiteConfig($nullConfig), 'The site without configuration must store NULL');
 
-		$query = (new \ReflectionMethod($task, 'buildLastAttemptUpdateQuery'))->invoke($task, [$first]);
+		$untouchedConfigBefore = $this->loadSiteConfig($untouched);
+
+		$query = (new \ReflectionMethod($task, 'buildLastAttemptUpdateQuery'))
+			->invoke($task, [$noSection, $withSection, $nullSection, $nullConfig]);
 
 		$this->assertInstanceOf(Query::class, $query);
 		$this->assertStringContainsString($db->quoteName('id') . ' IN (', (string) $query);
 
 		$db->setQuery($query)->execute();
 
-		$firstConfig = json_decode($this->loadSiteConfig($first), true);
+		$configs = array_map(
+			fn(int $id) => json_decode($this->loadSiteConfig($id), true),
+			[
+				'no section'   => $noSection,
+				'with section' => $withSection,
+				'null section' => $nullSection,
+				'null config'  => $nullConfig,
+			]
+		);
 
-		$this->assertIsInt($firstConfig[$section]['lastAttempt'] ?? null);
-		$this->assertSame(1, $firstConfig['marker']);
-		$this->assertSame($secondConfigBefore, $this->loadSiteConfig($second));
-		$this->assertArrayNotHasKey('lastAttempt', json_decode($this->loadSiteConfig($second), true)[$section]);
+		$withoutLastAttempt = array_keys(
+			array_filter($configs, fn(?array $config) => !is_int($config[$section]['lastAttempt'] ?? null))
+		);
+
+		$this->assertSame([], $withoutLastAttempt, 'These sites did not get an integer lastAttempt');
+
+		$this->assertGreaterThan(5, $configs['with section'][$section]['lastAttempt']);
+		$this->assertSame(1, $configs['no section']['marker']);
+		$this->assertSame(2, $configs['with section']['marker']);
+		$this->assertSame(2, $configs['with section'][$section]['x']);
+		$this->assertSame(3, $configs['null section']['marker']);
+		$this->assertSame($untouchedConfigBefore, $this->loadSiteConfig($untouched));
+		$this->assertArrayNotHasKey('lastAttempt', json_decode($this->loadSiteConfig($untouched), true)[$section]);
 	}
 
 	private function loadSiteConfig(int $id): string

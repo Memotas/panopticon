@@ -153,10 +153,20 @@ class RefreshInstalledExtensions extends AbstractCallback
 		$db      = $this->container->db;
 		$siteIDs = ArrayHelper::toInteger($siteIDs, []);
 
+		/**
+		 * JSON_SET() does not create a missing parent object; setting $.extensions.lastAttempt on a config without an
+		 * extensions object (a new site which was never refreshed) would silently do nothing. Create the object first
+		 * when it is missing or is not an object. A NULL config is treated as an empty object.
+		 */
+		$config  = 'COALESCE(' . $db->quoteName('config') . ', ' . $db->quote('{}') . ')';
+		$path    = $db->quote('$.extensions');
+		$section = 'IF(JSON_TYPE(JSON_EXTRACT(' . $config . ', ' . $path . ')) = ' . $db->quote('OBJECT') . ', '
+			. $config . ', JSON_SET(' . $config . ', ' . $path . ', JSON_OBJECT()))';
+
 		return $db->getQuery(true)
 			->update($db->quoteName('#__sites'))
 			->set(
-				$db->quoteName('config') . ' = JSON_SET(' . $db->quoteName('config') . ', ' .
+				$db->quoteName('config') . ' = JSON_SET(' . $section . ', ' .
 				$db->quote('$.extensions.lastAttempt') . ', UNIX_TIMESTAMP(NOW()))'
 			)
 			->where($db->quoteName('id') . ' IN (' . implode(',', $siteIDs) . ')');
