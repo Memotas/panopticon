@@ -65,6 +65,9 @@ class SSLTLSExpiration extends AbstractCallback
 
 		$siteIDs = ArrayHelper::toInteger($siteIDs, []);
 
+		// Sites which are still not marked as emailed after this batch (failed send or failed marker save).
+		$skipped = 0;
+
 		foreach ($siteIDs as $site_id)
 		{
 			// Get the site object
@@ -88,6 +91,30 @@ class SSLTLSExpiration extends AbstractCallback
 					$site->getConfig()->get('ssl.validTo') ?? '(unknown)'
 				)
 			);
+
+			/**
+			 * The "already emailed" marker (auto_email.ssl.serial) must only be saved AFTER the email was sent
+			 * successfully. Saving it first means a failed send loses the warning for good: the site is never selected
+			 * again for this certificate. The catch makes sure that a send which throws (today, or after a future
+			 * change) neither aborts the rest of the batch nor marks the site as emailed.
+			 */
+			try
+			{
+				$this->sendExpirationNotification($site);
+			}
+			catch (\Throwable $e)
+			{
+				$this->logger->error(
+					sprintf(
+						'Error sending the SSL/TLS expiration warning email for site #%d (%s); will retry on the next run: %s',
+						$site->id, $site->name, $e->getMessage()
+					)
+				);
+
+				$skipped++;
+
+				continue;
+			}
 
 			$config       = $site->getConfig();
 			$site->config = $config->set(
@@ -118,17 +145,19 @@ class SSLTLSExpiration extends AbstractCallback
 					{
 						$this->logger->error(
 							sprintf(
-								'Error saving the information for site #%d (%s) before sending SSL/TLS expiration warning email: %s',
+								'Error saving the information for site #%d (%s) after sending SSL/TLS expiration warning email: %s',
 								$site->id, $site->name, $e->getMessage()
 							)
 						);
+
+						$skipped++;
 
 						break;
 					}
 
 					$this->logger->warning(
 						sprintf(
-							'Failed saving the information for site #%d (%s) before sending SSL/TLS expiration warning email (will retry): %s',
+							'Failed saving the information for site #%d (%s) after sending SSL/TLS expiration warning email (will retry): %s',
 							$site->id, $site->name, $e->getMessage()
 						)
 					);
@@ -136,15 +165,16 @@ class SSLTLSExpiration extends AbstractCallback
 					sleep($retry);
 				}
 			} while ($retry < 3);
-
-			// Certificate has expired, send notification to the user
-			$this->sendExpirationNotification($site);
 		}
 
-		if ($force)
-		{
-			$storage->set('limitStart', $limitStart + count($siteIDs));
-		}
+		/**
+		 * Without force, the marker is what stops a site from being selected again, so limitStart normally stays put.
+		 * Sites left unmarked (failed send or marker save) would be selected again on the next resume and, if they keep
+		 * failing, fill the batch forever. Skip past them: getSiteIDs() orders by ID, so they come before every site not
+		 * yet processed. The task storage is reset once the task returns Status::OK, so they are retried on the next
+		 * scheduled run.
+		 */
+		$storage->set('limitStart', $limitStart + ($force ? count($siteIDs) : $skipped));
 
 		return Status::WILL_RESUME->value;
 	}
@@ -225,6 +255,9 @@ class SSLTLSExpiration extends AbstractCallback
 			);
 		}
 
+		// A stable order is required: __invoke() pages through the results with limitStart.
+		$query->order($db->quoteName('id') . ' ASC');
+
 		$siteIDs = $db->setQuery($query, $limitStart, $limit)->loadColumn() ?: [];
 
 		return array_filter(ArrayHelper::toInteger($siteIDs, []));
@@ -238,7 +271,7 @@ class SSLTLSExpiration extends AbstractCallback
 	 * @return  void
 	 * @since   1.1.0
 	 */
-	private function sendExpirationNotification(Site $site): void
+	protected function sendExpirationNotification(Site $site): void
 	{
 		// Ensure there are not stray transactions
 		try
