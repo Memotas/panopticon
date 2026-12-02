@@ -3,6 +3,7 @@ Akeeba Panopticon 2.5.1
 ================================================================================
 # [HIGH] Monthly Site Action Summary emails were always empty; their date range was in year 0026 [gh-1117]
 # [MEDIUM] Core Updates: on MariaDB, sites already on the latest version were listed (6.2.2 -> 6.2.2) [gh-1119]
+# [MEDIUM] Joomla! auto-updates: on MariaDB, up-to-date sites could be emailed about or queued for an update [gh-1119]
 # [LOW] Sites list: on MariaDB, the "no core updates" filter left out some up-to-date sites [gh-1119]
 
 Akeeba Panopticon 2.5.0

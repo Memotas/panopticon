@@ -312,8 +312,8 @@ class JoomlaUpdateDirector extends AbstractCallback
 			$query->where(
 				[
 					// `config` -> '$.core.current.version' != `config` -> '$.core.latest.version'
-					$query->jsonExtract($db->quoteName('config'), '$.core.current.version') . ' != ' .
-					$query->jsonExtract($db->quoteName('config'), '$.core.latest.version'),
+					'JSON_UNQUOTE(' . $query->jsonExtract($db->quoteName('config'), '$.core.current.version') . ') != ' .
+					'JSON_UNQUOTE(' . $query->jsonExtract($db->quoteName('config'), '$.core.latest.version') . ')',
 					// `config` -> '$.config.core_update.install' != 'none'
 					$query->jsonExtract($db->quoteName('config'), '$.config.core_update.install') . ' != ' . $db->quote(
 						'none'
@@ -327,8 +327,8 @@ class JoomlaUpdateDirector extends AbstractCallback
 			$query->extendWhere(
 				'AND', [
 				$query->jsonExtract($db->quoteName('config'), '$.core.lastAutoUpdateVersion') . ' IS NULL',
-				$query->jsonExtract($db->quoteName('config'), '$.core.lastAutoUpdateVersion') . ' != ' .
-				$query->jsonExtract($db->quoteName('config'), '$.core.latest.version'),
+				'JSON_UNQUOTE(' . $query->jsonExtract($db->quoteName('config'), '$.core.lastAutoUpdateVersion') . ') != ' .
+				'JSON_UNQUOTE(' . $query->jsonExtract($db->quoteName('config'), '$.core.latest.version') . ')',
 			], 'OR'
 			);
 		}
