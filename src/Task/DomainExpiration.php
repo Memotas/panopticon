@@ -259,20 +259,21 @@ class DomainExpiration extends AbstractCallback
 		$perLanguageVariables = [];
 		$basicHtmlHelper      = $this->container->html->basic;
 		$siteConfig           = $site->getConfig();
-		$validTo              = $siteConfig->get('whois.created');
-		$validFrom            = $siteConfig->get('whois.expiration');
+		// UNIX timestamps (or empty when unknown); the date helper needs the '@' prefix to read them as such.
+		$created              = $siteConfig->get('whois.created');
+		$expires              = $siteConfig->get('whois.expiration');
 
 		foreach ($this->getAllKnownLanguages() as $lang)
 		{
 			$langObject = $this->getContainer()->languageFactory($lang);
 
 			$perLanguageVariables[$lang] = [
-				'CREATED'          => $validTo ? $basicHtmlHelper->date(
-					new \DateTime($validTo),
+				'CREATED'          => $created ? $basicHtmlHelper->date(
+					'@' . $created,
 					$langObject->text('DATE_FORMAT_LC7')
 				) : '',
-				'EXPIRATION'     => $validFrom ? $basicHtmlHelper->date(
-					new \DateTime($validFrom),
+				'EXPIRATION'     => $expires ? $basicHtmlHelper->date(
+					'@' . $expires,
 					$langObject->text('DATE_FORMAT_LC7')
 				) : ''
 			];
@@ -286,12 +287,12 @@ class DomainExpiration extends AbstractCallback
 				'DOMAIN'           => $siteConfig->get('whois.domain')
 					?: Uri::getInstance($site->getBaseUrl())
 						->getHost(),
-				'CREATED'          => $validTo ? $basicHtmlHelper->date(
-					new \DateTime($validTo),
+				'CREATED'          => $created ? $basicHtmlHelper->date(
+					'@' . $created,
 					$this->getLanguage()->text('DATE_FORMAT_LC7')
 				) : '',
-				'EXPIRATION'       => $validFrom ? $basicHtmlHelper->date(
-					new \DateTime($validFrom),
+				'EXPIRATION'       => $expires ? $basicHtmlHelper->date(
+					'@' . $expires,
 					$this->getLanguage()->text('DATE_FORMAT_LC7')
 				) : '',
 				'NAMESERVERS_HTML' => (function (Registry $siteConfig) {
