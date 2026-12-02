@@ -196,9 +196,8 @@ class DomainExpiration extends AbstractCallback
 			$query->extendWhere(
 				'AND', [
 				$query->jsonExtract('config', '$.auto_email.whois.expiration') . ' IS NULL',
-				$query->jsonExtract('config', '$.auto_email.whois.expiration') . ' != ' . $query->jsonExtract(
-					'config', '$.whois.expiration'
-				),
+				'JSON_UNQUOTE(' . $query->jsonExtract('config', '$.auto_email.whois.expiration') . ') != JSON_UNQUOTE('
+				. $query->jsonExtract('config', '$.whois.expiration') . ')',
 			], 'OR'
 			);
 		}
