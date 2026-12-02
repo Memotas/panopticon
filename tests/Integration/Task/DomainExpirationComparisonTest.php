@@ -43,7 +43,8 @@ class DomainExpirationComparisonTest extends AbstractControllerIntegrationTestCa
 
 	public function testSitesAlreadyEmailedAboutTheirExpirationAreNotSelected(): void
 	{
-		$expiration = gmmktime(0, 0, 0, 1, 1, 2027);
+		// Relative to now, so that it stays inside the default 180-day warning window.
+		$expiration = time() + 30 * 86400;
 
 		$neverEmailed   = $this->createSiteWithExpirations($expiration, null);
 		$alreadyEmailed = $this->createSiteWithExpirations($expiration, $expiration);
@@ -69,11 +70,7 @@ class DomainExpirationComparisonTest extends AbstractControllerIntegrationTestCa
 	private function createSiteWithExpirations(int $expiration, ?int $emailedExpiration): int
 	{
 		$config = [
-			// The query currently filters on ssl.expiration, so set it to pass that filter: expires tomorrow.
-			'ssl'   => [
-				'expiration' => gmdate('Y-m-d H:i:s', time() + 86400),
-			],
-			// WHOIS stores the expiration date as a UNIX timestamp.
+			// WHOIS stores the expiration date as a UNIX timestamp. It must be inside the default 180-day warning window.
 			'whois' => [
 				'expiration' => $expiration,
 			],

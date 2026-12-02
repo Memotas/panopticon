@@ -151,13 +151,13 @@ class DomainExpiration extends AbstractCallback
 	}
 
 	/**
-	 * Retrieves an array of IDs of sites with expiring certificates.
+	 * Retrieves an array of IDs of sites with expiring domain names.
 	 *
 	 * @param   int       $limitStart  The starting position of the result set. Should be 0.
 	 * @param   int       $limit       The maximum number of results to retrieve.
-	 * @param   bool      $force       Return sites even if we've already sent an email for the current certificate.
+	 * @param   bool      $force       Return sites even if we've already sent an email for the current expiration date.
 	 * @param   mixed     $filterIDs   Limit results within these site IDs.
-	 * @param   int|null  $warnDays    An optional number of days to check against the SSL expiration date. If null, a default value of 7 will be used.
+	 * @param   int|null  $warnDays    An optional number of days to check against the domain expiration date. If null, the per-site warning period is used (default: 180).
 	 *
 	 * @return  array  An array containing the retrieved site IDs.
 	 * @since   1.1.0
@@ -166,27 +166,47 @@ class DomainExpiration extends AbstractCallback
 	{
 		$db = $this->getContainer()->db;
 
+		/**
+		 * This is the kind of query we're building:
+		 *
+		 * SELECT `id`
+		 * FROM #__sites
+		 * WHERE
+		 * `enabled` = 1
+		 * AND JSON_EXTRACT(config, '$.whois.expiration') IS NOT NULL
+		 * AND CAST(JSON_UNQUOTE(JSON_EXTRACT(config, '$.whois.expiration')) AS UNSIGNED) > 0
+		 * AND DATE_SUB(
+		 *   FROM_UNIXTIME(CAST(JSON_UNQUOTE(JSON_EXTRACT(config, '$.whois.expiration')) AS UNSIGNED)),
+		 *   INTERVAL CAST(IFNULL(JSON_UNQUOTE(JSON_EXTRACT(config, '$.config.domain.warning')), 180) AS FLOAT) DAY
+		 * ) <= NOW()
+		 *
+		 * The WHOIS expiration date is stored as a UNIX timestamp. An empty string or 0 means it is unknown; these sites
+		 * are skipped. The JSON_UNQUOTE() calls are required: the site form saves the warning period as a JSON string,
+		 * and casting a quoted JSON string does not reliably give the number it contains.
+		 */
 		$query = $db->getQuery(true)
 			->select($db->quoteName('id'))
 			->from($db->quoteName('#__sites'))
 			->where($db->quoteName('enabled') . ' = 1');
 
+		$expiration = 'CAST(JSON_UNQUOTE(' . $query->jsonExtract('config', '$.whois.expiration') . ') AS UNSIGNED)';
+
 		$query->where(
 			$query->jsonExtract('config', '$.whois.expiration') . ' IS NOT NULL'
 		);
+		$query->where($expiration . ' > 0');
 
 		if (is_int($warnDays))
 		{
 			$query->where(
-				'DATE_SUB(CAST(' . $query->jsonExtract('config', '$.ssl.expiration') . ' AS DATETIME), INTERVAL '
-				. $warnDays . ' DAY) <= NOW()'
+				'DATE_SUB(FROM_UNIXTIME(' . $expiration . '), INTERVAL ' . $warnDays . ' DAY) <= NOW()'
 			);
 		}
 		else
 		{
 			$query->where(
-				'DATE_SUB(CAST(' . $query->jsonExtract('config', '$.ssl.expiration') . ' AS DATETIME), INTERVAL '
-				. 'CAST(IFNULL(' . $query->jsonExtract('config', '$.config.domain.warning') . ', 180) AS FLOAT) DAY)'
+				'DATE_SUB(FROM_UNIXTIME(' . $expiration . '), INTERVAL '
+				. 'CAST(IFNULL(JSON_UNQUOTE(' . $query->jsonExtract('config', '$.config.domain.warning') . '), 180) AS FLOAT) DAY)'
 				. ' <= NOW()'
 			);
 		}
