@@ -81,8 +81,9 @@ class Coreupdates extends Site
 					$db->quoteName('enabled') . ' = 1',
 					$query->jsonExtract($db->quoteName('config'), '$.core.current.version') . ' IS NOT NULL',
 					$query->jsonExtract($db->quoteName('config'), '$.core.latest.version') . ' IS NOT NULL',
-					$query->jsonExtract($db->quoteName('config'), '$.core.current.version')
-					. ' != ' . $query->jsonExtract($db->quoteName('config'), '$.core.latest.version'),
+					'JSON_UNQUOTE(' . $query->jsonExtract($db->quoteName('config'), '$.core.current.version') . ')'
+					. ' != '
+					. 'JSON_UNQUOTE(' . $query->jsonExtract($db->quoteName('config'), '$.core.latest.version') . ')',
 				]
 			);
 
