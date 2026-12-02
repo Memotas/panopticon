@@ -169,9 +169,16 @@ class SSLTLSExpiration extends AbstractCallback
 		 * SELECT `id`
 		 * FROM #__sites
 		 * WHERE
-		 * JSON_EXTRACT(config, '$.ssl.validTo') IS NOT NULL
-		 * AND
-		 * DATE_SUB(JSON_EXTRACT(config, '$.ssl.validTo'), INTERVAL CAST(IFNULL(JSON_EXTRACT(config, '$.config.ssl.warning'), 7) AS UNSIGNED) DAY) <= NOW()
+		 * `enabled` = 1
+		 * AND JSON_EXTRACT(config, '$.ssl.validTo') IS NOT NULL
+		 * AND DATE_SUB(
+		 *   CAST(JSON_UNQUOTE(JSON_EXTRACT(config, '$.ssl.validTo')) AS DATETIME),
+		 *   INTERVAL CAST(IFNULL(JSON_UNQUOTE(JSON_EXTRACT(config, '$.config.ssl.warning')), 7) AS FLOAT) DAY
+		 * ) <= NOW()
+		 *
+		 * The JSON_UNQUOTE() calls are required. On MariaDB, casting a raw JSON_EXTRACT() string result keeps the JSON
+		 * quotes, so the DATETIME cast is NULL. On both MariaDB and MySQL, the FLOAT cast of a quoted JSON string (which
+		 * is how the site form saves the warning period) is not the number it contains.
 		 */
 		$query = $db->getQuery(true)
 			->select($db->quoteName('id'))
@@ -185,15 +192,15 @@ class SSLTLSExpiration extends AbstractCallback
 		if (is_int($warnDays))
 		{
 			$query->where(
-				'DATE_SUB(CAST(' . $query->jsonExtract('config', '$.ssl.validTo') . ' AS DATETIME), INTERVAL '
+				'DATE_SUB(CAST(JSON_UNQUOTE(' . $query->jsonExtract('config', '$.ssl.validTo') . ') AS DATETIME), INTERVAL '
 				. $warnDays . ' DAY) <= NOW()'
 			);
 		}
 		else
 		{
 			$query->where(
-				'DATE_SUB(CAST(' . $query->jsonExtract('config', '$.ssl.validTo') . ' AS DATETIME), INTERVAL '
-				. 'CAST(IFNULL(' . $query->jsonExtract('config', '$.config.ssl.warning') . ', 7) AS FLOAT) DAY)'
+				'DATE_SUB(CAST(JSON_UNQUOTE(' . $query->jsonExtract('config', '$.ssl.validTo') . ') AS DATETIME), INTERVAL '
+				. 'CAST(IFNULL(JSON_UNQUOTE(' . $query->jsonExtract('config', '$.config.ssl.warning') . '), 7) AS FLOAT) DAY)'
 				. ' <= NOW()'
 			);
 		}
