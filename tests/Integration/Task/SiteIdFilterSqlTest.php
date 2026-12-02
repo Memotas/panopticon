@@ -104,6 +104,62 @@ class SiteIdFilterSqlTest extends AbstractControllerIntegrationTestCase
 		);
 	}
 
+	public function testRefreshSiteInfoLastAttemptUpdateTouchesOnlyTheRequestedSites(): void
+	{
+		$this->assertLastAttemptUpdateTouchesOnlyTheRequestedSite(new RefreshSiteInfo($this->container), 'core');
+	}
+
+	public function testRefreshInstalledExtensionsLastAttemptUpdateTouchesOnlyTheRequestedSites(): void
+	{
+		$this->assertLastAttemptUpdateTouchesOnlyTheRequestedSite(
+			new RefreshInstalledExtensions($this->container), 'extensions'
+		);
+	}
+
+	/**
+	 * Builds the lastAttempt update query for the first of two sites, runs it, and checks which sites it changed.
+	 *
+	 * The task's wrapper runs this query while the sites table is locked; here it runs inside the per-test transaction
+	 * without the lock.
+	 *
+	 * @param   object  $task     The task whose buildLastAttemptUpdateQuery() is tested.
+	 * @param   string  $section  The config section holding lastAttempt: core or extensions.
+	 */
+	private function assertLastAttemptUpdateTouchesOnlyTheRequestedSite(object $task, string $section): void
+	{
+		// JSON_SET() does not create a missing parent object, so the section must exist, as it does on real sites.
+		$first  = (int) $this->createSite(['config' => json_encode(['marker' => 1, $section => ['x' => 1]])])->getId();
+		$second = (int) $this->createSite(['config' => json_encode(['marker' => 2, $section => ['x' => 2]])])->getId();
+		$db     = $this->container->db;
+
+		$secondConfigBefore = $this->loadSiteConfig($second);
+
+		$query = (new \ReflectionMethod($task, 'buildLastAttemptUpdateQuery'))->invoke($task, [$first]);
+
+		$this->assertInstanceOf(Query::class, $query);
+		$this->assertStringContainsString($db->quoteName('id') . ' IN (', (string) $query);
+
+		$db->setQuery($query)->execute();
+
+		$firstConfig = json_decode($this->loadSiteConfig($first), true);
+
+		$this->assertIsInt($firstConfig[$section]['lastAttempt'] ?? null);
+		$this->assertSame(1, $firstConfig['marker']);
+		$this->assertSame($secondConfigBefore, $this->loadSiteConfig($second));
+		$this->assertArrayNotHasKey('lastAttempt', json_decode($this->loadSiteConfig($second), true)[$section]);
+	}
+
+	private function loadSiteConfig(int $id): string
+	{
+		$db    = $this->container->db;
+		$query = $db->getQuery(true)
+			->select($db->quoteName('config'))
+			->from($db->quoteName('#__sites'))
+			->where($db->quoteName('id') . ' = ' . $id);
+
+		return (string) $db->setQuery($query)->loadResult();
+	}
+
 	/**
 	 * Runs the query built for one and for both of two eligible sites, and checks which sites it returns.
 	 *

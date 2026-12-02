@@ -124,13 +124,7 @@ class RefreshSiteInfo extends AbstractCallback
 		 */
 		if (!empty($siteIDs))
 		{
-			$updateQuery = $db->getQuery(true)
-					->update($db->quoteName('#__sites'))
-					->set(
-						$db->quoteName('config') . ' = JSON_SET(' . $db->quoteName('config') . ', ' .
-						$db->quote('$.core.lastAttempt') . ', UNIX_TIMESTAMP(NOW()))'
-					)
-					->where($db->quoteName('id')) . 'IN(' . implode(',', $siteIDs) . ')';
+			$updateQuery = $this->buildLastAttemptUpdateQuery($siteIDs);
 			$db->setQuery($updateQuery)->execute();
 		}
 
@@ -140,6 +134,30 @@ class RefreshSiteInfo extends AbstractCallback
 		$db->setQuery('SET autocommit = 1')->execute();
 
 		return $siteIDs;
+	}
+
+	/**
+	 * Builds the query setting config.core.lastAttempt to the current time for the given sites.
+	 *
+	 * Kept separate from getSiteIDsForFetchInfo() so that it can be tested without locking the sites table, which
+	 * would commit the transaction.
+	 *
+	 * @param   array  $siteIDs  The IDs of the sites to update. Must not be empty.
+	 *
+	 * @return  Query
+	 */
+	private function buildLastAttemptUpdateQuery(array $siteIDs): Query
+	{
+		$db      = $this->container->db;
+		$siteIDs = ArrayHelper::toInteger($siteIDs, []);
+
+		return $db->getQuery(true)
+			->update($db->quoteName('#__sites'))
+			->set(
+				$db->quoteName('config') . ' = JSON_SET(' . $db->quoteName('config') . ', ' .
+				$db->quote('$.core.lastAttempt') . ', UNIX_TIMESTAMP(NOW()))'
+			)
+			->where($db->quoteName('id') . ' IN (' . implode(',', $siteIDs) . ')');
 	}
 
 	/**
