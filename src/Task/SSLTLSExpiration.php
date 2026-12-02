@@ -203,9 +203,8 @@ class SSLTLSExpiration extends AbstractCallback
 			$query->extendWhere(
 				'AND', [
 				$query->jsonExtract('config', '$.auto_email.ssl.serial') . ' IS NULL',
-				$query->jsonExtract('config', '$.auto_email.ssl.serial') . ' != ' . $query->jsonExtract(
-					'config', '$.ssl.serialHex'
-				),
+				'JSON_UNQUOTE(' . $query->jsonExtract('config', '$.auto_email.ssl.serial') . ') != JSON_UNQUOTE('
+				. $query->jsonExtract('config', '$.ssl.serialHex') . ')',
 			], 'OR'
 			);
 		}
