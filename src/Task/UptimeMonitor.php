@@ -129,7 +129,7 @@ class UptimeMonitor extends AbstractCallback
 		if (!empty($onlyTheseIDs))
 		{
 			$query->andWhere(
-				$db->quoteName('id') . 'IN (' . implode(',', $onlyTheseIDs) . ')'
+				$db->quoteName('id') . ' IN (' . implode(',', $onlyTheseIDs) . ')'
 			);
 		}
 

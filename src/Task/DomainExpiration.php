@@ -227,7 +227,7 @@ class DomainExpiration extends AbstractCallback
 		if (!empty($filterIDs))
 		{
 			$query->andWhere(
-				$db->quoteName('id') . 'IN (' . implode(',', $filterIDs) . ')'
+				$db->quoteName('id') . ' IN (' . implode(',', $filterIDs) . ')'
 			);
 		}
 
