@@ -178,8 +178,8 @@ class Site extends DataModel
 			$query->where(
 				[
 					$query->jsonExtract($db->quoteName('config'), '$.core.canUpgrade') . ' = TRUE',
-					$query->jsonExtract($db->quoteName('config'), '$.latest.version') . ' != ' .
-					$query->jsonExtract($db->quoteName('config'), '$.current.version'),
+					'JSON_UNQUOTE(' . $query->jsonExtract($db->quoteName('config'), '$.latest.version') . ') != ' .
+					'JSON_UNQUOTE(' . $query->jsonExtract($db->quoteName('config'), '$.current.version') . ')',
 				]
 			);
 		}
@@ -188,8 +188,8 @@ class Site extends DataModel
 			$query->andWhere(
 				[
 					$query->jsonExtract($db->quoteName('config'), '$.core.canUpgrade') . ' = FALSE',
-					$query->jsonExtract($db->quoteName('config'), '$.core.latest.version') . ' = ' .
-					$query->jsonExtract($db->quoteName('config'), '$.core.current.version'),
+					'JSON_UNQUOTE(' . $query->jsonExtract($db->quoteName('config'), '$.core.latest.version') . ') = ' .
+					'JSON_UNQUOTE(' . $query->jsonExtract($db->quoteName('config'), '$.core.current.version') . ')',
 				]
 			);
 		}
