@@ -258,7 +258,7 @@ class Extupdates extends Model
 	private function extractFilteredExtensions(object $item): array
 	{
 		// Get all extensions as an array
-		$extensions             = (array) json_decode($item->extensions, false);
+		$extensions             = (array) json_decode($item->extensions ?? '', false);
 		$siteId                 = $item->id;
 		$this->siteIds[$siteId] = $siteId;
 
