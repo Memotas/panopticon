@@ -10,7 +10,7 @@ Akeeba Panopticon 2.5.1
 # [HIGH] SSL/TLS expiry warnings were never sent on MariaDB; on MySQL a per-site warning period was ignored [gh-1119]
 # [HIGH] Domain name expiry warnings were never sent; the task looked up the wrong expiration date [gh-1119]
 # [HIGH] Domain name expiry warning emails failed with an error, yet the site was marked as already emailed [gh-1119]
-# [MEDIUM] Extensions and Extension Updates: the "will auto-update" icon used the first site's preferences for all
+# [MEDIUM] Extensions, Extension Updates: auto-update icons used the first site's preferences for all sites [gh-1120]
 # [MEDIUM] Core Updates: on MariaDB, sites already on the latest version were listed (6.2.2 -> 6.2.2) [gh-1119]
 # [MEDIUM] Joomla! auto-updates: on MariaDB, up-to-date sites could be emailed about or queued for an update [gh-1119]
 # [MEDIUM] WordPress auto-updates: on MariaDB, up-to-date sites could be emailed about or queued for an update [gh-1119]
@@ -19,6 +19,7 @@ Akeeba Panopticon 2.5.1
 # [MEDIUM] SSL/TLS expiry warnings: a failed email was never retried and delayed the remaining sites [gh-1119]
 # [LOW] Sites list: on MariaDB, the "no core updates" filter left out some up-to-date sites [gh-1119]
 # [LOW] The first refresh of a new site was not protected against the site being fetched twice at once [gh-1119]
+# [LOW] Extensions, Extension Updates: PHP deprecation notice for sites without extensions information [gh-1120]
 
 Akeeba Panopticon 2.5.0
 ================================================================================
