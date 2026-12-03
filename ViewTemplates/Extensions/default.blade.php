@@ -234,8 +234,24 @@ JS;
                     )
                 }}
             </div>
+            @if ($model->isSecurityFilterApplicable())
+                {{-- Security level --}}
+                <div>
+                    <label class="visually-hidden" for="security_level">@lang('PANOPTICON_EXTSECURITY_LBL_FILTER')</label>
+                    {{ $this->container->html->select->genericList(
+                        \Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityThreshold::filterOptions(),
+                        'security_level',
+                        [
+                            'class' => 'form-select akeebaGridViewAutoSubmitOnChange',
+                        ],
+                        selected: $model->getActiveSecurityThreshold()?->value ?? '',
+                        idTag: 'security_level',
+                        translate: true
+                    ) }}
+                </div>
+            @endif
             <div>
-                <a href="@route('index.php?view=extensions&task=main&search=&group=&site_id=&cmsFamily=&phpFamily=&extension_name=&extension_author=&extension_author_url=&installed_version=&version_status=&filter_order=&filter_order_Dir=&limitstart=0')"
+                <a href="@route('index.php?view=extensions&task=main&search=&group=&site_id=&cmsFamily=&phpFamily=&extension_name=&extension_author=&extension_author_url=&installed_version=&version_status=&security_level=&filter_order=&filter_order_Dir=&limitstart=0')"
                    class="btn btn-outline-secondary" role="button">
                     <span class="fa fa-undo" aria-hidden="true"></span>
                     @lang('PANOPTICON_EXTENSIONS_BTN_RESET')
@@ -433,6 +449,7 @@ JS;
                                 {{{ $item->version->new }}}
                             </span>
                             <span class="fa fa-lock text-danger" aria-hidden="true"></span>
+                            @include('Common/securitybadge', ['level' => $securityLevel])
                         </div>
                     @elseif ($hasUpdate)
                         <span class="text-muted">
@@ -444,6 +461,7 @@ JS;
                             <span class="fw-medium text-success-emphasis fw-bold">
                                 {{{ $item->version->new }}}
                             </span>
+                            @include('Common/securitybadge', ['level' => $securityLevel])
                         </div>
                     @else
                         {{{ $item->version->current }}}

@@ -14717,6 +14717,11 @@ msgid "Critical"
 msgstr "Κρίσιμο"
 
 #, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_FILTER"
+msgid "Security level"
+msgstr "Επίπεδο ασφάλειας"
+
+#, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY"
 msgid "Security Update Override"
 msgstr "Παράκαμψη ενημερώσεων ασφαλείας"

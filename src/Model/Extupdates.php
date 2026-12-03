@@ -12,6 +12,7 @@ defined('AKEEBA') || die;
 use Akeeba\Panopticon\Library\Enumerations\CMSType;
 use Akeeba\Panopticon\Model\Trait\ApplyUserGroupsToSiteQueryTrait;
 use Akeeba\Panopticon\Model\Trait\CmsFamilyFilterSeparatorTrait;
+use Akeeba\Panopticon\Model\Trait\SecurityLevelFilterTrait;
 use Awf\Mvc\Model;
 use Awf\Utils\ArrayHelper;
 
@@ -19,6 +20,7 @@ class Extupdates extends Model
 {
 	use ApplyUserGroupsToSiteQueryTrait;
 	use CmsFamilyFilterSeparatorTrait;
+	use SecurityLevelFilterTrait;
 
 	private int $totalExtensions = 0;
 
@@ -375,6 +377,17 @@ class Extupdates extends Model
 			$extensions = array_filter(
 				$extensions,
 				fn($extension) => str_contains((string) $extension->version?->new, (string) $fltNewVersion)
+			);
+		}
+
+		// Filter by security level (Joomla only; keeps only extensions with an available update meeting the threshold)
+		$securityThreshold = $this->getActiveSecurityThreshold();
+
+		if ($securityThreshold !== null)
+		{
+			$extensions = array_filter(
+				$extensions,
+				fn($extension) => $this->meetsSecurityThreshold($extension, $securityThreshold)
 			);
 		}
 
