@@ -40,3 +40,11 @@ also leave rows behind.
 **How to apply:** when a test exercises a path that commits, record the ids it creates and delete them in
 `tearDown()` (see `tests/Integration/Controller/Sites/AkeebaBackupRelinkTest.php`). If unrelated list or count tests
 start failing after a run that aborted, look for leftover rows first.
+
+## Integration tests: assert translated text, and build views and models directly
+
+Assert against text translated through `$this->container->language`, not English literals. When rendering a view, build the model and view directly (`makeTempModel()`, `setIgnoreRequest(true)`, set the state, `onBeforeMain()`) instead of going through `dispatch()`.
+
+**Why:** the full suite shares one container, and tests that switch the mail or UI language (e.g. to `de-DE`) can leave it switched, so English literals pass alone and fail in `composer test`. A `dispatch()` run after Controller tests can see request or session state, or model state, left behind by them, so a list renders empty or stale.
+
+**How to apply:** compute expected strings with `$language->text()` / `plural()`; see `tests/Integration/View/Extensions/SecurityFilterRenderTest.php` and `tests/Integration/View/Main/SecurityHighlightTest.php`. Run the new test alone and inside the full suite.

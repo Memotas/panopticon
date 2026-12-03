@@ -44,3 +44,10 @@ Never compare two raw `JSON_EXTRACT()` results with `=` / `!=`, and never `CAST(
 ## Translation
 `languages/en-GB.ini` is the English source of truth (`panopticon.pot` is generated from it). All other languages are `.po` sources compiled to `.ini` by `phing language` — never hand-edit a non-English `.ini`. English (GB) is the only officially maintained language.
 
+## Extension update security levels (Joomla only)
+
+Read an extension's security level only through `ExtensionSecurityLevel::fromExtension()` / `fromMixed()`, and test it with `=== null` / `!== null`, never truthiness. Level 0 is treated as null (not a security release). The "will this update install automatically" decision lives only in `ExtensionAutoUpdateResolver`; do not copy its minor/patch logic into templates or tasks.
+
+**Why:** Joomla 5.4.9+ / 6.2 store `(int) $update->security`, so an update with no `<security>` element reads 0 and 0 cannot be told apart from "unmarked". Old stored site config has no `version.security` property at all. Two Blade templates once kept a `static` cache of the first site's preferences and applied it to every site (gh-1120).
+
+**How to apply:** use the resolver from templates, tasks and models alike. Any per-site cache in a closure or `static` must be keyed by site ID.
