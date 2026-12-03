@@ -17,7 +17,7 @@ class ExtensionSecurityThresholdTest extends TestCase
 {
 	public static function isMetByProvider(): array
 	{
-		$minimums = ['none' => null, 'any' => 0, 'low' => 1, 'medium' => 2, 'high' => 3, 'critical' => 4];
+		$minimums = ['none' => null, 'low' => 1, 'medium' => 2, 'high' => 3, 'critical' => 4];
 		$rows     = [];
 
 		foreach ($minimums as $value => $min)
@@ -43,21 +43,26 @@ class ExtensionSecurityThresholdTest extends TestCase
 		$this->assertSame($expected, $case->isMetBy($level));
 	}
 
-	public function testNoneIsNeverMetAndAnyIsMetByZero(): void
+	public function testNoneIsNeverMetAndLevelZeroNeverMeetsAnything(): void
 	{
 		foreach ([null, 0, 1, 2, 3, 4] as $level)
 		{
 			$this->assertFalse(ExtensionSecurityThreshold::NONE->isMetBy($level));
 		}
 
-		$this->assertTrue(ExtensionSecurityThreshold::ANY->isMetBy(0));
-		$this->assertFalse(ExtensionSecurityThreshold::ANY->isMetBy(null));
+		foreach (ExtensionSecurityThreshold::cases() as $case)
+		{
+			$this->assertFalse($case->isMetBy(0));
+			$this->assertFalse($case->isMetBy(null));
+		}
+
+		$this->assertNull(ExtensionSecurityThreshold::tryFrom('any'));
 	}
 
 	public function testMinimumLevels(): void
 	{
 		$this->assertNull(ExtensionSecurityThreshold::NONE->minimumLevel());
-		$this->assertSame(0, ExtensionSecurityThreshold::ANY->minimumLevel());
+		$this->assertSame(1, ExtensionSecurityThreshold::LOW->minimumLevel());
 		$this->assertSame(4, ExtensionSecurityThreshold::CRITICAL->minimumLevel());
 	}
 
@@ -65,7 +70,7 @@ class ExtensionSecurityThresholdTest extends TestCase
 	{
 		$options = ExtensionSecurityThreshold::preferenceOptions();
 
-		$this->assertSame(['none', 'any', 'low', 'medium', 'high', 'critical'], array_keys($options));
+		$this->assertSame(['none', 'low', 'medium', 'high', 'critical'], array_keys($options));
 		$this->assertSame('PANOPTICON_EXTSECURITY_OPT_PREF_NONE', $options['none']);
 		$this->assertSame('PANOPTICON_EXTSECURITY_OPT_PREF_CRITICAL', $options['critical']);
 	}
@@ -74,7 +79,7 @@ class ExtensionSecurityThresholdTest extends TestCase
 	{
 		$options = ExtensionSecurityThreshold::filterOptions();
 
-		$this->assertSame(['', 'any', 'low', 'medium', 'high', 'critical'], array_map('strval', array_keys($options)));
+		$this->assertSame(['', 'low', 'medium', 'high', 'critical'], array_map('strval', array_keys($options)));
 		$this->assertSame('PANOPTICON_EXTSECURITY_OPT_FILTER_ALL', $options['']);
 		$this->assertArrayNotHasKey('none', $options);
 	}

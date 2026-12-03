@@ -12896,11 +12896,6 @@ msgid "Site action"
 msgstr "Site-actie"
 
 #, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_NONE"
-msgid "None"
-msgstr "Geen"
-
-#, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_LOW"
 msgid "Low"
 msgstr "Laag"
@@ -12931,11 +12926,6 @@ msgid "None (no action based on security)"
 msgstr "Geen (geen actie op basis van beveiliging)"
 
 #, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_ANY"
-msgid "Any security level"
-msgstr "Elk beveiligingsniveau"
-
-#, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_LOW"
 msgid "Low or higher"
 msgstr "Laag of hoger"
@@ -12959,11 +12949,6 @@ msgstr "Kritiek"
 msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ALL"
 msgid "Any (regardless of security level)"
 msgstr "Alle (ongeacht beveiligingsniveau)"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ANY"
-msgid "All Security Releases"
-msgstr "Alle beveiligingsreleases"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_LOW"

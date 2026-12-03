@@ -12,8 +12,8 @@ use Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel;
 /**
  * Renders the security level badge of an available extension update. Renders nothing when the level is NULL.
  *
- * Level 0 (None) IS rendered: it means the developer marked the update as a security release. Never use a truthiness
- * test on the level.
+ * Level 0 is not a security release (Joomla stores 0 for unmarked updates), so fromMixed() turns it into NULL and nothing
+ * is rendered. Never use a truthiness test on the level.
  *
  * @var  int|ExtensionSecurityLevel|null  $level  The security level.
  */

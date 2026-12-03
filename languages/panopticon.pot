@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: 2.5.0\n"
-"POT-Creation-Date: 2026-12-03 16:10:51\n"
+"POT-Creation-Date: 2026-12-03 16:45:05\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -13243,11 +13243,6 @@ msgid "Invalid JSON in request body."
 msgstr ""
 
 #, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_NONE"
-msgid "None"
-msgstr ""
-
-#, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_LOW"
 msgid "Low"
 msgstr ""
@@ -13278,11 +13273,6 @@ msgid "None (no action based on security)"
 msgstr ""
 
 #, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_ANY"
-msgid "Any security level"
-msgstr ""
-
-#, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_LOW"
 msgid "Low or higher"
 msgstr ""
@@ -13305,11 +13295,6 @@ msgstr ""
 #, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ALL"
 msgid "Any (regardless of security level)"
-msgstr ""
-
-#, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ANY"
-msgid "All Security Releases"
 msgstr ""
 
 #, phpformat

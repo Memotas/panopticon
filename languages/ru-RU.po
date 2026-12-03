@@ -13305,11 +13305,6 @@ msgid "Site action"
 msgstr "Действие сайта"
 
 #, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_NONE"
-msgid "None"
-msgstr "Нет"
-
-#, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_LOW"
 msgid "Low"
 msgstr "Низкий"
@@ -13340,11 +13335,6 @@ msgid "None (no action based on security)"
 msgstr "Нет (никаких действий на основе безопасности)"
 
 #, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_ANY"
-msgid "Any security level"
-msgstr "Любой уровень безопасности"
-
-#, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_LOW"
 msgid "Low or higher"
 msgstr "Низкий или выше"
@@ -13368,11 +13358,6 @@ msgstr "Критический"
 msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ALL"
 msgid "Any (regardless of security level)"
 msgstr "Любой (независимо от уровня безопасности)"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ANY"
-msgid "All Security Releases"
-msgstr "Все релизы безопасности"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_LOW"

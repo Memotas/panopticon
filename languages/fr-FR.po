@@ -13201,11 +13201,6 @@ msgid "Site action"
 msgstr "Action du site"
 
 #, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_NONE"
-msgid "None"
-msgstr "Aucun"
-
-#, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_LOW"
 msgid "Low"
 msgstr "Faible"
@@ -13236,11 +13231,6 @@ msgid "None (no action based on security)"
 msgstr "Aucun (aucune action selon la sécurité)"
 
 #, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_ANY"
-msgid "Any security level"
-msgstr "N'importe quel niveau de sécurité"
-
-#, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_LOW"
 msgid "Low or higher"
 msgstr "Faible ou supérieur"
@@ -13264,11 +13254,6 @@ msgstr "Critique"
 msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ALL"
 msgid "Any (regardless of security level)"
 msgstr "Tous (quel que soit le niveau de sécurité)"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ANY"
-msgid "All Security Releases"
-msgstr "Toutes les versions de sécurité"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_LOW"

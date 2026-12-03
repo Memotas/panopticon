@@ -20,8 +20,10 @@ class ExtensionSecurityLevelTest extends TestCase
 		return [
 			'null'          => [null, null],
 			'empty string'  => ['', null],
-			'string 0'      => ['0', ExtensionSecurityLevel::NONE],
-			'int 0'         => [0, ExtensionSecurityLevel::NONE],
+			'string 0'      => ['0', null],
+			'int 0'         => [0, null],
+			'float 0.0'     => [0.0, null],
+			' 0 padded'     => [' 0 ', null],
 			'string 3'      => ['3', ExtensionSecurityLevel::HIGH],
 			'int 4'         => [4, ExtensionSecurityLevel::CRITICAL],
 			'string 5'      => ['5', null],
@@ -42,7 +44,6 @@ class ExtensionSecurityLevelTest extends TestCase
 
 	public function testBadgeClass(): void
 	{
-		$this->assertSame('text-bg-warning', ExtensionSecurityLevel::NONE->badgeClass());
 		$this->assertSame('text-bg-warning', ExtensionSecurityLevel::LOW->badgeClass());
 		$this->assertSame('text-bg-warning', ExtensionSecurityLevel::MEDIUM->badgeClass());
 		$this->assertSame('text-bg-danger', ExtensionSecurityLevel::HIGH->badgeClass());
@@ -51,7 +52,6 @@ class ExtensionSecurityLevelTest extends TestCase
 
 	public function testRaisesAlert(): void
 	{
-		$this->assertFalse(ExtensionSecurityLevel::NONE->raisesAlert());
 		$this->assertTrue(ExtensionSecurityLevel::LOW->raisesAlert());
 		$this->assertTrue(ExtensionSecurityLevel::MEDIUM->raisesAlert());
 		$this->assertTrue(ExtensionSecurityLevel::HIGH->raisesAlert());
@@ -71,10 +71,9 @@ class ExtensionSecurityLevelTest extends TestCase
 		$this->assertNull(ExtensionSecurityLevel::fromExtension((object) []));
 		$this->assertNull(ExtensionSecurityLevel::fromExtension((object) ['version' => (object) ['current' => '1.0']]));
 		$this->assertNull(ExtensionSecurityLevel::fromExtension((object) ['version' => (object) ['security' => null]]));
-		$this->assertSame(
-			ExtensionSecurityLevel::NONE,
-			ExtensionSecurityLevel::fromExtension((object) ['version' => (object) ['security' => 0]])
-		);
+		// Joomla stores 0 for updates which are not marked as security releases
+		$this->assertNull(ExtensionSecurityLevel::fromExtension((object) ['version' => (object) ['security' => 0]]));
+		$this->assertNull(ExtensionSecurityLevel::fromExtension((object) ['version' => (object) ['security' => '0']]));
 		$this->assertSame(
 			ExtensionSecurityLevel::CRITICAL,
 			ExtensionSecurityLevel::fromExtension((object) ['version' => (object) ['security' => 4]])

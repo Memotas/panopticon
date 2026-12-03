@@ -13559,11 +13559,6 @@ msgid "Site action"
 msgstr "Site eylemi"
 
 #, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_NONE"
-msgid "None"
-msgstr "Yok"
-
-#, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_LOW"
 msgid "Low"
 msgstr "Düşük"
@@ -13594,11 +13589,6 @@ msgid "None (no action based on security)"
 msgstr "Yok (güvenliğe dayalı işlem yapma)"
 
 #, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_ANY"
-msgid "Any security level"
-msgstr "Herhangi bir güvenlik düzeyi"
-
-#, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_LOW"
 msgid "Low or higher"
 msgstr "Düşük veya üstü"
@@ -13622,11 +13612,6 @@ msgstr "Kritik"
 msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ALL"
 msgid "Any (regardless of security level)"
 msgstr "Herhangi biri (güvenlik düzeyinden bağımsız)"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ANY"
-msgid "All Security Releases"
-msgstr "Tüm Güvenlik Sürümleri"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_LOW"

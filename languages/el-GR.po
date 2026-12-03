@@ -14615,11 +14615,6 @@ msgid "Site action"
 msgstr "Ενέργεια ιστότοπου"
 
 #, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_NONE"
-msgid "None"
-msgstr "Καμία"
-
-#, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_LOW"
 msgid "Low"
 msgstr "Χαμηλό"
@@ -14650,11 +14645,6 @@ msgid "None (no action based on security)"
 msgstr "Καμία (καμία ενέργεια βάσει ασφαλείας)"
 
 #, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_ANY"
-msgid "Any security level"
-msgstr "Οποιοδήποτε επίπεδο ασφαλείας"
-
-#, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_LOW"
 msgid "Low or higher"
 msgstr "Χαμηλό ή υψηλότερο"
@@ -14678,11 +14668,6 @@ msgstr "Κρίσιμο"
 msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ALL"
 msgid "Any (regardless of security level)"
 msgstr "Οποιοδήποτε (ανεξαρτήτως επιπέδου ασφαλείας)"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ANY"
-msgid "All Security Releases"
-msgstr "Όλες οι εκδόσεις ασφαλείας"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_LOW"

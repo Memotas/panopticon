@@ -80,7 +80,7 @@ class SysconfigSecurityPreferencesTest extends AbstractIntegrationTestCase
 		$this->makeSite();
 		$key = $this->key($model);
 
-		$model->saveExtensionSecurityPreferences([$key => 'medium', 'plg_bad_one' => 'bogus', 'plg_bad_two' => 7]);
+		$model->saveExtensionSecurityPreferences([$key => 'medium', 'plg_bad_one' => 'bogus', 'plg_bad_two' => 7, 'plg_old_any' => 'any']);
 
 		$meta = $model->getExtensionPreferencesAndMeta(null, true);
 		$this->assertSame('medium', $meta[$key]->securityPreference);
@@ -95,6 +95,8 @@ class SysconfigSecurityPreferencesTest extends AbstractIntegrationTestCase
 		$this->assertSame('medium', $stored[$key]);
 		$this->assertArrayNotHasKey('plg_bad_one', $stored);
 		$this->assertArrayNotHasKey('plg_bad_two', $stored);
+		// 'any' used to be a threshold; it no longer is, since level 0 is not a security release
+		$this->assertArrayNotHasKey('plg_old_any', $stored);
 	}
 
 	public function testEmptyStringIsAcceptedAndMergesWithExistingValues(): void
@@ -103,7 +105,7 @@ class SysconfigSecurityPreferencesTest extends AbstractIntegrationTestCase
 		$siteId = $this->makeSite();
 		$key    = $this->key($model);
 
-		$model->saveExtensionSecurityPreferences([$key => 'low', 'com_other' => 'any'], $siteId);
+		$model->saveExtensionSecurityPreferences([$key => 'low', 'com_other' => 'medium'], $siteId);
 		$model->saveExtensionSecurityPreferences([$key => ''], $siteId);
 
 		$meta = $model->getExtensionPreferencesAndMeta($siteId);

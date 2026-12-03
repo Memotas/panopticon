@@ -17,7 +17,6 @@ defined('AKEEBA') || die;
 enum ExtensionSecurityThreshold: string
 {
 	case NONE     = 'none';
-	case ANY      = 'any';
 	case LOW      = 'low';
 	case MEDIUM   = 'medium';
 	case HIGH     = 'high';
@@ -33,7 +32,6 @@ enum ExtensionSecurityThreshold: string
 		return match ($this)
 		{
 			self::NONE => null,
-			self::ANY => 0,
 			self::LOW => 1,
 			self::MEDIUM => 2,
 			self::HIGH => 3,
@@ -63,7 +61,6 @@ enum ExtensionSecurityThreshold: string
 	{
 		return [
 			self::NONE->value     => 'PANOPTICON_EXTSECURITY_OPT_PREF_NONE',
-			self::ANY->value      => 'PANOPTICON_EXTSECURITY_OPT_PREF_ANY',
 			self::LOW->value      => 'PANOPTICON_EXTSECURITY_OPT_PREF_LOW',
 			self::MEDIUM->value   => 'PANOPTICON_EXTSECURITY_OPT_PREF_MEDIUM',
 			self::HIGH->value     => 'PANOPTICON_EXTSECURITY_OPT_PREF_HIGH',
@@ -81,7 +78,6 @@ enum ExtensionSecurityThreshold: string
 	{
 		return [
 			''                    => 'PANOPTICON_EXTSECURITY_OPT_FILTER_ALL',
-			self::ANY->value      => 'PANOPTICON_EXTSECURITY_OPT_FILTER_ANY',
 			self::LOW->value      => 'PANOPTICON_EXTSECURITY_OPT_FILTER_LOW',
 			self::MEDIUM->value   => 'PANOPTICON_EXTSECURITY_OPT_FILTER_MEDIUM',
 			self::HIGH->value     => 'PANOPTICON_EXTSECURITY_OPT_FILTER_HIGH',

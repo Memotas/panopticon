@@ -21,8 +21,8 @@ class RefreshInstalledExtensionsMappingTest extends TestCase
 	{
 		return [
 			'string 3'         => [['security' => '3'], 3],
-			'string 0'         => [['security' => '0'], 0],
-			'int 0'            => [['security' => 0], 0],
+			'string 0'         => [['security' => '0'], null],
+			'int 0'            => [['security' => 0], null],
 			'null'             => [['security' => null], null],
 			'missing property' => [[], null],
 			'out of range'     => [['security' => 9], null],
