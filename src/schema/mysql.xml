@@ -924,7 +924,7 @@ INSERT INTO `#__mailtemplates` (type, language, subject, html, plaintext) values
 <h3>Action required</h3>
 <p>The new version will <strong>NOT</strong> be installed automatically. You will have to install it yourself.</p>
 </div>
-<p class="akemail-announcement-note"><em>Note</em>: Akeeba Panopticon can install security releases of [EXTENSION_NAME] automatically, if you use the &ldquo;Security update override&rdquo; setting.</p>
+<p class="akemail-announcement-note"><em>Note</em>: Akeeba Panopticon can install security releases of [EXTENSION_NAME] automatically, if you use the &ldquo;Security Update Override&rdquo; setting.</p>
 <p class="akemail-announcement-visitlink">You can install the new [EXTENSION_NAME] version either from your site\'s administrator page, or through the main control panel of <a href="[URL]">your Akeeba Panopticon installation</a>.</p>
 </div>
 <!-- Bye, Bye -->
@@ -968,7 +968,7 @@ install it yourself.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Note: Akeeba Panopticon can install security releases of [EXTENSION_NAME]
-automatically, if you use the “Security update override” setting.
+automatically, if you use the “Security Update Override” setting.
 
 ==============================================================================
 
