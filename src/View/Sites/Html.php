@@ -112,6 +112,7 @@ class Html extends DataViewHtml
 		'filter-naughty'     => 'fa-bug',
 		'filter-scheduled'   => 'fa-hourglass-half',
 		'filter-unscheduled' => 'fa-bolt',
+		'filter-security'    => 'fa-shield-halved',
 	];
 
 	/**
@@ -478,6 +479,7 @@ class Html extends DataViewHtml
 			unset($this->extensionFilters['filter-dlid']);
 			unset($this->extensionFilters['filter-naughty']);
 			unset($this->extensionFilters['filter-updatesite']);
+			unset($this->extensionFilters['filter-security']);
 		}
 
 		try

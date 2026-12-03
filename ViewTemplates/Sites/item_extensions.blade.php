@@ -11,6 +11,7 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Library\Task\Status;
 use Akeeba\Panopticon\Library\Enumerations\CMSType;
+use Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel;
 use Awf\Registry\Registry;
 
 $token                = $this->container->session->getCsrfToken()->getValue();
@@ -29,7 +30,7 @@ $hasError            = !empty($lastError);
 @section('extUpdateBadgeHasUpdates')
     @if ($extensionsQuickInfo->update > 0)
         <sup>
-                    <span class="badge text-bg-warning"
+                    <span class="badge {{ $extensionsQuickInfo->security > 0 ? 'text-bg-danger' : 'text-bg-warning' }}"
                           data-bs-toggle="tooltip" data-bs-placement="bottom"
                           data-bs-title="@plural('PANOPTICON_SITE_LBL_EXTENSIONS_HEAD_UPDATES_N', $extensionsQuickInfo->update)"
                     >
@@ -409,6 +410,8 @@ $hasError            = !empty($lastError);
                     $cssClasses .= $missingDownloadID ? ' filter-dlid' : '';
                     $cssClasses .= $naughtyUpdates ? ' filter-naughty' : '';
                     $cssClasses .= ($hasUpdate && !$noUpdateSite) ? ' filter-update' : ' filter-noupdate';
+                    $securityLevel = $hasUpdate ? ExtensionSecurityLevel::fromExtension($item) : null;
+                    $cssClasses .= ($securityLevel !== null) ? ' filter-security' : '';
                     $cssClasses .= $hasUpdate && ($isScheduled || (!$error && $this->willExtensionAutoUpdate($item, $this->item))) ? ' filter-scheduled' :
                         ($hasUpdate ? ' filter-unscheduled' : '');
                     ?>
@@ -531,6 +534,7 @@ $hasError            = !empty($lastError);
                                 <span class="fw-medium small">
                                     {{{ $item->version->new }}}
                                 </span>
+                                @include('Common/securitybadge', ['level' => $securityLevel])
                                 <span class="fa fa-lock text-danger" aria-hidden="true"></span>
                             </span>
                         @elseif ($hasUpdate)
@@ -543,6 +547,7 @@ $hasError            = !empty($lastError);
                                 <span class="fw-medium text-info small">
                                     {{{ $item->version->new }}}
                                 </span>
+                                @include('Common/securitybadge', ['level' => $securityLevel])
                             </span>
 
                             {{-- Button to install the update (if not scheduled, or if schedule failed) --}}

@@ -2799,6 +2799,16 @@ msgid "There is one extension update available"
 msgstr "Une mise à jour d\'extension est disponible"
 
 #, phpformat
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N"
+msgid "including %d security updates"
+msgstr "dont %d mises à jour de sécurité"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N_1"
+msgid "including one security update"
+msgstr "dont une mise à jour de sécurité"
+
+#, phpformat
 msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADES_FOUND"
 msgid "Updates found:"
 msgstr "Mises à jour trouvées :"
@@ -5202,6 +5212,10 @@ msgstr "Mises à jour automatiques disponibles"
 msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_UNSCHEDULED"
 msgid "Manual Updates Available"
 msgstr "Mises à jour manuelles disponibles"
+
+msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_SECURITY"
+msgid "Security Updates Available"
+msgstr "Mises à jour de sécurité disponibles"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_BACKUP_HEAD"

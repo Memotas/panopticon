@@ -2802,6 +2802,14 @@ msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADE_N_1"
 msgid "There is one extension update available"
 msgstr "Bir eklenti güncellemesi mevcut"
 
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N"
+msgid "including %d security updates"
+msgstr "%d güvenlik güncellemesi dahil"
+
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N_1"
+msgid "including one security update"
+msgstr "bir güvenlik güncellemesi dahil"
+
 msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADES_FOUND"
 msgid "Updates found:"
 msgstr "Güncellemeler bulundu:"
@@ -5260,6 +5268,10 @@ msgstr "Otomatik Güncellemeler Mevcut"
 msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_UNSCHEDULED"
 msgid "Manual Updates Available"
 msgstr "Elle Güncellemeler Mevcut"
+
+msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_SECURITY"
+msgid "Security Updates Available"
+msgstr "Güvenlik Güncellemeleri Mevcut"
 
 msgctxt "PANOPTICON_SITE_LBL_BACKUP_HEAD"
 msgid "Backup"

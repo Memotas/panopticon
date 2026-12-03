@@ -2805,6 +2805,14 @@ msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADE_N_1"
 msgid "There is one extension update available"
 msgstr "Je k dispozici jedna aktualizace rozšíření"
 
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N"
+msgid "including %d security updates"
+msgstr "včetně %d bezpečnostních aktualizací"
+
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N_1"
+msgid "including one security update"
+msgstr "včetně jedné bezpečnostní aktualizace"
+
 msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADES_FOUND"
 msgid "Updates found:"
 msgstr "Nalezeny aktualizace:"
@@ -5262,6 +5270,10 @@ msgstr "Automatické aktualizace k dispozici"
 msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_UNSCHEDULED"
 msgid "Manual Updates Available"
 msgstr "Ruční aktualizace k dispozici"
+
+msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_SECURITY"
+msgid "Security Updates Available"
+msgstr "Dostupné bezpečnostní aktualizace"
 
 msgctxt "PANOPTICON_SITE_LBL_BACKUP_HEAD"
 msgid "Backup"

@@ -14,12 +14,14 @@ use Akeeba\Panopticon\Library\SiteInfo\CoreChecksumsState;
 use Akeeba\Panopticon\Library\SoftwareVersions\JoomlaVersion;
 use Akeeba\Panopticon\Model\Site;
 use Akeeba\Panopticon\View\Trait\AkeebaBackupTooOldTrait;
+use Akeeba\Panopticon\View\Trait\ExtensionUpdateCountsTrait;
 use Awf\Mvc\DataModel\Collection;
 use Awf\Mvc\DataView\Json as BaseView;
 
 class Json extends BaseView
 {
 	use AkeebaBackupTooOldTrait;
+	use ExtensionUpdateCountsTrait;
 
 	/**
 	 * The groups currently used in sites.
@@ -79,21 +81,8 @@ class Json extends BaseView
 				$eol             = false;
 				$cmsUpdateStatus = 0;
 				$extUpdateStatus = 0;
-				$numExtUpdates   = array_reduce(
-					$extensions,
-					function (int $carry, object $item): int {
-						$current = $item?->version?->current;
-						$new     = $item?->version?->new;
-
-						if (empty($new))
-						{
-							return $carry;
-						}
-
-						return $carry + ((empty($current) || version_compare($current, $new, 'ge')) ? 0 : 1);
-					},
-					0
-				);
+				$numExtUpdates   = $this->getNumberOfExtensionUpdates($extensions);
+				$numExtSecurity  = $this->getNumberOfExtensionSecurityUpdates($extensions);
 
 				if ($site->isExtensionsUpdateTaskStuck())
 				{
@@ -168,6 +157,7 @@ class Json extends BaseView
 					'latest'            => ($currentVersion === $latestVersion) ? null : $latestVersion,
 					'php'               => $siteConfig->get('core.php', '0.0.0') ?: '0.0.0',
 					'extensions'        => $numExtUpdates,
+					'extensionsSecurity' => $numExtSecurity,
 					'overrides'         => $siteConfig->get('core.overridesChanged') ?: 0,
 					'errors'            => [
 						'site'       => trim($siteConfig->get('core.lastErrorMessage') ?? '') ?: null,

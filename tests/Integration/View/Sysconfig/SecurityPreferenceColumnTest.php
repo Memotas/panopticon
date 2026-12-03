@@ -76,7 +76,10 @@ class SecurityPreferenceColumnTest extends AbstractIntegrationTestCase
 		if ($expected)
 		{
 			$this->assertStringContainsString('name="extupdates_security[com_j]"', $html);
-			$this->assertStringContainsString('Security Override', $html);
+			$this->assertStringContainsString(
+				$view->getLanguage()->text('PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_SECURITY_PREFERENCE'),
+				$html
+			);
 		}
 		else
 		{

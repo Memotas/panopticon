@@ -16,6 +16,7 @@ use Akeeba\Panopticon\Model\Selfupdate;
 use Akeeba\Panopticon\Model\Site;
 use Akeeba\Panopticon\Model\Usagestats;
 use Akeeba\Panopticon\View\Trait\AkeebaBackupTooOldTrait;
+use Akeeba\Panopticon\View\Trait\ExtensionUpdateCountsTrait;
 use Awf\Pagination\Pagination;
 use Awf\Registry\Registry;
 use Awf\Utils\Template;
@@ -25,6 +26,7 @@ defined('AKEEBA') || die;
 class Html extends \Awf\Mvc\DataView\Html
 {
 	use AkeebaBackupTooOldTrait;
+	use ExtensionUpdateCountsTrait;
 
 	/**
 	 * The proposed key for web-based pseudo-CRON.
@@ -337,6 +339,8 @@ class Html extends \Awf\Mvc\DataView\Html
 		{
 			$doc->lang('PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADE_N');
 			$doc->lang('PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADE_N_1');
+			$doc->lang('PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N');
+			$doc->lang('PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N_1');
 			$doc->lang('PANOPTICON_SITE_LBL_TEMPLATE_OVERRIDES_CHANGED_N');
 			$doc->lang('PANOPTICON_SITE_LBL_TEMPLATE_OVERRIDES_CHANGED_N_1');
 			$doc->lang('PANOPTICON_MAIN_SITES_LBL_INTEGRITY_PROBLEMS_N');
@@ -358,33 +362,6 @@ class Html extends \Awf\Mvc\DataView\Html
 	protected function getExtensions(Registry $config): array
 	{
 		return get_object_vars($config->get('extensions.list', new \stdClass()));
-	}
-
-	/**
-	 * Retrieves the number of extensions that have updates available.
-	 *
-	 * @param   array  $extensions  An array of extension objects.
-	 *
-	 * @return  int  The number of extensions with available updates.
-	 * @since   1.0.6
-	 */
-	protected function getNumberOfExtensionUpdates(array $extensions): int
-	{
-		return array_reduce(
-			$extensions,
-			function (int $carry, object $item): int {
-				$current = $item?->version?->current;
-				$new     = $item?->version?->new;
-
-				if (empty($new))
-				{
-					return $carry;
-				}
-
-				return $carry + ((empty($current) || version_compare($current, $new, 'ge')) ? 0 : 1);
-			},
-			0
-		);
 	}
 
 	/**
