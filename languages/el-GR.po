@@ -14613,3 +14613,93 @@ msgstr "Φιλτράρισμα ανά ενέργεια"
 msgctxt "PANOPTICON_REPORTS_LBL_SITE_ACTION"
 msgid "Site action"
 msgstr "Ενέργεια ιστότοπου"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_NONE"
+msgid "None"
+msgstr "Καμία"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_LOW"
+msgid "Low"
+msgstr "Χαμηλό"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_MEDIUM"
+msgid "Medium"
+msgstr "Μέτριο"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_HIGH"
+msgid "High"
+msgstr "Υψηλό"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_CRITICAL"
+msgid "Critical"
+msgstr "Κρίσιμο"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_BADGE"
+msgid "Security: %s"
+msgstr "Ασφάλεια: %s"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_NONE"
+msgid "None (no action based on security)"
+msgstr "Καμία (καμία ενέργεια βάσει ασφαλείας)"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_ANY"
+msgid "Any security level"
+msgstr "Οποιοδήποτε επίπεδο ασφαλείας"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_LOW"
+msgid "Low or higher"
+msgstr "Χαμηλό ή υψηλότερο"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_MEDIUM"
+msgid "Medium or higher"
+msgstr "Μέτριο ή υψηλότερο"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_HIGH"
+msgid "High and Critical"
+msgstr "Υψηλό και Κρίσιμο"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_CRITICAL"
+msgid "Critical"
+msgstr "Κρίσιμο"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ALL"
+msgid "Any (regardless of security level)"
+msgstr "Οποιοδήποτε (ανεξαρτήτως επιπέδου ασφαλείας)"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ANY"
+msgid "All Security Releases"
+msgstr "Όλες οι εκδόσεις ασφαλείας"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_LOW"
+msgid "Low or higher"
+msgstr "Χαμηλό ή υψηλότερο"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_MEDIUM"
+msgid "Medium or higher"
+msgstr "Μέτριο ή υψηλότερο"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_HIGH"
+msgid "High and Critical"
+msgstr "Υψηλό και Κρίσιμο"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_CRITICAL"
+msgid "Critical"
+msgstr "Κρίσιμο"
