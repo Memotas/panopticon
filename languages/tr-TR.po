@@ -11831,6 +11831,11 @@ msgctxt "PANOPTICON_REPORTS_LBL_EXT_UPDATE_INSTALLED_SUCCESS"
 msgid "Installed software update"
 msgstr "Yüklü Yazılım Güncellemesi"
 
+#, phpformat
+msgctxt "PANOPTICON_REPORTS_LBL_EXT_UPDATE_SECURITY_INSTALLED"
+msgid "Security release, level %s"
+msgstr "Güvenlik sürümü, seviye %s"
+
 msgctxt "PANOPTICON_REPORTS_EXT_CORE_UPDATE_INSTALLED_FAILURE"
 msgid "Failed to install software update"
 msgstr "Yazılım güncellemesi yüklenemedi"

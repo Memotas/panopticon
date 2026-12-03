@@ -197,6 +197,9 @@ class ExtensionsUpdate extends AbstractCallback
 		$oldVersion = $extensions[$extensionId]->version?->current;
 		$newVersion = $extensions[$extensionId]->version?->new;
 
+		// Cache the security level; the extension information is reloaded after installation and loses it
+		$securityLevel = ExtensionSecurityLevel::fromExtension($extensions[$extensionId])?->value;
+
 		// Send the HTTP request
 		$httpClient = $this->container->httpFactory->makeClient(cache: false);
 		[$url, $options] = $this->getRequestOptions($site, '/index.php/v1/panopticon/update');
@@ -240,7 +243,8 @@ class ExtensionsUpdate extends AbstractCallback
 				$newVersion,
 				false,
 				$e,
-				$initiatingUser
+				$initiatingUser,
+				$securityLevel
 			);
 
 			return;
@@ -285,7 +289,8 @@ class ExtensionsUpdate extends AbstractCallback
 				$newVersion,
 				false,
 				$e,
-				$initiatingUser
+				$initiatingUser,
+				$securityLevel
 			);
 
 			return;
@@ -327,7 +332,8 @@ class ExtensionsUpdate extends AbstractCallback
 				[
 					'invalidJson' => $rawJSONData,
 				],
-				$initiatingUser
+				$initiatingUser,
+				$securityLevel
 			);
 
 			return;
@@ -389,7 +395,8 @@ class ExtensionsUpdate extends AbstractCallback
 				[
 					'messages' => $messages,
 				],
-				$initiatingUser
+				$initiatingUser,
+				$securityLevel
 			);
 
 			return;
@@ -469,7 +476,8 @@ class ExtensionsUpdate extends AbstractCallback
 			[
 				'messages' => $returnedAttributes?->messages ?? [],
 			],
-			$initiatingUser
+			$initiatingUser,
+			$securityLevel
 		);
 	}
 
@@ -483,13 +491,14 @@ class ExtensionsUpdate extends AbstractCallback
 	 * @param   bool         $status          Did we succeed?
 	 * @param   mixed        $e               Additional context (on failure)
 	 * @param   int|null     $initiatingUser  The initiating user of this update installation
+	 * @param   int|null     $securityLevel   The security level of the update (1-4), null if not a security release
 	 *
 	 * @return  void
 	 * @since   1.0.4
 	 */
 	private function logReport(
 		Site $site, object $extension, ?string $oldVersion, ?string $newVersion, bool $status = true, mixed $e = null,
-		?int $initiatingUser = null
+		?int $initiatingUser = null, ?int $securityLevel = null
 	): void
 	{
 		$report = Reports::fromExtensionUpdateInstalled(
@@ -502,7 +511,8 @@ class ExtensionsUpdate extends AbstractCallback
 			$oldVersion,
 			$newVersion,
 			$status,
-			$e
+			$e,
+			$securityLevel
 		);
 
 		if ($initiatingUser !== null && $initiatingUser !== 0)

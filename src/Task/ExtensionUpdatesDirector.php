@@ -231,7 +231,8 @@ class ExtensionUpdatesDirector extends AbstractCallback
 						$key,
 						$item->name,
 						$item->version?->current,
-						$item->version?->new
+						$item->version?->new,
+						ExtensionSecurityLevel::fromExtension($item)?->value
 					)->save();
 				} catch (\Throwable $e) {
 					$this->logger->error(

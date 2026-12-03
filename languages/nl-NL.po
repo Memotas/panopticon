@@ -10308,6 +10308,11 @@ msgid "Installed software update"
 msgstr "Geïnstalleerde software update"
 
 #, phpformat
+msgctxt "PANOPTICON_REPORTS_LBL_EXT_UPDATE_SECURITY_INSTALLED"
+msgid "Security release, level %s"
+msgstr "Beveiligingsrelease, niveau %s"
+
+#, phpformat
 msgctxt "PANOPTICON_REPORTS_EXT_CORE_UPDATE_INSTALLED_FAILURE"
 msgid "Failed to install software update"
 msgstr "Software update mislukt"

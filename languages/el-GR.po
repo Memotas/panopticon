@@ -11309,6 +11309,11 @@ msgctxt "PANOPTICON_REPORTS_LBL_EXT_UPDATE_INSTALLED_SUCCESS"
 msgid "Installed software update"
 msgstr "Εγκατάσταση ενημέρωσης λογισμικού"
 
+#, phpformat
+msgctxt "PANOPTICON_REPORTS_LBL_EXT_UPDATE_SECURITY_INSTALLED"
+msgid "Security release, level %s"
+msgstr "Έκδοση ασφαλείας, επίπεδο %s"
+
 msgctxt "PANOPTICON_REPORTS_EXT_CORE_UPDATE_INSTALLED_FAILURE"
 msgid "Failed to install software update"
 msgstr "Αποτυχία εγκατάστασης ενημέρωσης λογισμικού"

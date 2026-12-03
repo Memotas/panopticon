@@ -42,6 +42,12 @@ $errorContext = $item->context->get('context');
         {{{ $newVersion }}}
     </div>
 @endif
+@if ($item->getSecurityLevel() !== null)
+    <div>
+        @include('Common/securitybadge', ['level' => $item->getSecurityLevel()])
+        <span class="small text-muted">{{{ sprintf($this->getLanguage()->text('PANOPTICON_REPORTS_LBL_EXT_UPDATE_SECURITY_INSTALLED'), $this->getLanguage()->text($item->getSecurityLevel()->languageKey())) }}}</span>
+    </div>
+@endif
 
 @if (!$success)
 <div>

@@ -11,6 +11,7 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Library\Enumerations\ApiScope;
 use Akeeba\Panopticon\Library\Enumerations\CMSType;
+use Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel;
 use Akeeba\Panopticon\Library\Mcp\AbstractTool;
 
 /**
@@ -33,7 +34,9 @@ class ListSiteExtensions extends AbstractTool
 	public function getDescription(): string
 	{
 		return 'List the extensions (Joomla) or plugins and themes (WordPress) installed on a site, including their '
-			. 'current and latest versions and whether an update is available.';
+			. 'current and latest versions and whether an update is available. For Joomla! extensions, the "security" '
+			. 'field is the security level of the available update as marked by its developer: null = not a security '
+			. 'release, 1 = Low, 2 = Medium, 3 = High, 4 = Critical. Joomla!\'s level 0 (None) is reported as null.';
 	}
 
 	public function getRequiredScope(): ?ApiScope
@@ -72,6 +75,7 @@ class ListSiteExtensions extends AbstractTool
 
 		$result      = [];
 		$cntUpdates  = 0;
+		$cntSecurity = 0;
 		$cntKeys     = 0;
 		$cntSites    = 0;
 
@@ -87,6 +91,11 @@ class ListSiteExtensions extends AbstractTool
 			if ($hasUpdate)
 			{
 				$cntUpdates++;
+
+				if (ExtensionSecurityLevel::fromExtension($extension) !== null)
+				{
+					$cntSecurity++;
+				}
 			}
 
 			if (!($extension->hasUpdateSites ?? false))
@@ -124,6 +133,7 @@ class ListSiteExtensions extends AbstractTool
 				'current_version'      => $current,
 				'latest_version'       => $latest,
 				'update_available'     => $hasUpdate,
+				'security'             => ExtensionSecurityLevel::fromExtension($extension)?->value,
 				'download_key_missing' => ($extension->downloadkey?->supported ?? false)
 					&& !($extension->downloadkey?->valid ?? false),
 			];
@@ -133,6 +143,7 @@ class ListSiteExtensions extends AbstractTool
 			'extensions' => $result,
 			'summary'    => [
 				'updates'       => $cntUpdates,
+				'security_updates' => $cntSecurity,
 				'missing_keys'  => $cntKeys,
 				'missing_sites' => $cntSites,
 			],
