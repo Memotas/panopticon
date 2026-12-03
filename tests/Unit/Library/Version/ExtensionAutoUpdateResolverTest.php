@@ -163,4 +163,104 @@ class ExtensionAutoUpdateResolverTest extends AbstractUnitTestCase
 			ExtensionAutoUpdateResolver::willAutoUpdate('always', '1.0.0', '2.0.0')
 		);
 	}
+
+	// -------------------------------------------------------------------------
+	// decide() with the security override
+	// -------------------------------------------------------------------------
+
+	public static function decideProvider(): array
+	{
+		$rows = [];
+
+		// Version preference x security preference x level, for a minor jump (1.2.0 -> 1.3.0) and a major jump
+		// (1.2.0 -> 2.0.0). Expected values are written out by hand.
+		$minor = ['1.2.0', '1.3.0'];
+		$major = ['1.2.0', '2.0.0'];
+
+		$expected = [
+			// pref, jump, secPref, level => result
+			['none', 'minor', 'none', null, 'none'],
+			['none', 'minor', 'none', 0, 'none'],
+			['none', 'minor', 'none', 3, 'none'],
+			['none', 'minor', 'any', null, 'none'],
+			['none', 'minor', 'any', 0, 'update'],
+			['none', 'minor', 'any', 3, 'update'],
+			['none', 'minor', 'high', null, 'none'],
+			['none', 'minor', 'high', 0, 'none'],
+			['none', 'minor', 'high', 3, 'update'],
+			['none', 'major', 'high', 3, 'update'],
+			['none', 'major', 'high', 0, 'none'],
+			['email', 'minor', 'none', null, 'email'],
+			['email', 'minor', 'none', 3, 'email'],
+			['email', 'minor', 'any', null, 'email'],
+			['email', 'minor', 'any', 0, 'update'],
+			['email', 'minor', 'high', 0, 'email'],
+			['email', 'minor', 'high', 3, 'update'],
+			['major', 'major', 'none', null, 'update'],
+			['major', 'major', 'high', 0, 'update'],
+			['minor', 'minor', 'none', null, 'update'],
+			['minor', 'major', 'none', null, 'email'],
+			['minor', 'major', 'none', 4, 'email'],
+			['minor', 'major', 'any', 0, 'update'],
+			['minor', 'major', 'high', 2, 'email'],
+			['minor', 'major', 'high', 3, 'update'],
+			['patch', 'minor', 'none', null, 'email'],
+			['patch', 'major', 'none', 4, 'email'],
+			['patch', 'major', 'critical', 4, 'update'],
+			['patch', 'major', 'critical', 3, 'email'],
+			['', 'minor', 'none', null, 'none'],
+			['', 'minor', 'any', 0, 'update'],
+			['', 'minor', 'high', 2, 'none'],
+			['bogus', 'major', 'none', 3, 'none'],
+			['bogus', 'major', 'any', 0, 'update'],
+			['bogus', 'major', 'bogus', 3, 'none'],
+		];
+
+		foreach ($expected as [$pref, $jump, $secPref, $level, $result])
+		{
+			[$old, $new] = $jump === 'minor' ? $minor : $major;
+			$rows[sprintf('%s/%s/%s/%s', $pref ?: 'empty', $jump, $secPref, $level ?? 'null')] =
+				[$pref, $old, $new, $level, $secPref, $result];
+		}
+
+		return $rows;
+	}
+
+	#[\PHPUnit\Framework\Attributes\DataProvider('decideProvider')]
+	public function testDecide(
+		string $pref, string $old, string $new, ?int $level, string $secPref, string $expected
+	): void
+	{
+		$this->assertSame($expected, ExtensionAutoUpdateResolver::decide($pref, $old, $new, $level, $secPref));
+		$this->assertSame(
+			$expected === 'update',
+			ExtensionAutoUpdateResolver::willAutoUpdate($pref, $old, $new, $level, $secPref)
+		);
+	}
+
+	public static function notUpgradeProvider(): array
+	{
+		return [
+			'same version'  => ['1.0.0', '1.0.0'],
+			'older version' => ['2.0.0', '1.0.0'],
+			'empty old'     => ['', '2.0.0'],
+			'empty new'     => ['1.0.0', ''],
+			'both empty'    => ['', ''],
+		];
+	}
+
+	#[\PHPUnit\Framework\Attributes\DataProvider('notUpgradeProvider')]
+	public function testNotAnUpgradeIsAlwaysNoneEvenForCriticalSecurity(string $old, string $new): void
+	{
+		foreach (['none', 'email', 'major', 'minor', 'patch'] as $pref)
+		{
+			$this->assertSame('none', ExtensionAutoUpdateResolver::decide($pref, $old, $new, 4, 'any'));
+		}
+	}
+
+	public function testDefaultSecurityArgumentsKeepOldBehaviour(): void
+	{
+		$this->assertSame('update', ExtensionAutoUpdateResolver::decide('major', '1.0.0', '2.0.0'));
+		$this->assertSame('none', ExtensionAutoUpdateResolver::decide('none', '1.0.0', '2.0.0'));
+	}
 }

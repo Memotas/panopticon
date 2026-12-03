@@ -9,10 +9,11 @@ namespace Akeeba\Panopticon\Task;
 
 defined('AKEEBA') || die;
 
+use Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel;
 use Akeeba\Panopticon\Library\Task\AbstractCallback;
 use Akeeba\Panopticon\Library\Task\Attribute\AsTask;
 use Akeeba\Panopticon\Library\Task\Status;
-use Akeeba\Panopticon\Library\Version\Version;
+use Akeeba\Panopticon\Library\Version\ExtensionAutoUpdateResolver;
 use Akeeba\Panopticon\Model\Reports;
 use Akeeba\Panopticon\Model\Site;
 use Akeeba\Panopticon\Model\Sysconfig;
@@ -184,8 +185,15 @@ class ExtensionUpdatesDirector extends AbstractCallback
 						$extensionsWithMeta[$key]?->preference ?: $globalExtUpdatePreferences[$key]?->preference;
 					$effectivePreference = $effectivePreference ?: $defaultExtUpdatePreference;
 
+					$securityPreference = $sysConfigModel->getEffectiveExtensionSecurityPreference(
+						(string) $key, $extensionsWithMeta, $globalExtUpdatePreferences
+					);
+
 					// Exclude extensions we are told to do nothing with.
-					return $effectivePreference !== 'none';
+					return ExtensionAutoUpdateResolver::decide(
+							(string) $effectivePreference, (string) $currentVersion, (string) $newVersion,
+							ExtensionSecurityLevel::fromExtension($item)?->value, $securityPreference
+						) !== 'none';
 				}
 			);
 
@@ -238,46 +246,52 @@ class ExtensionUpdatesDirector extends AbstractCallback
 					$extensionsWithMeta[$key]?->preference ?: $globalExtUpdatePreferences[$key]?->preference;
 				$effectivePreference = $effectivePreference ?: $defaultExtUpdatePreference;
 
+				$securityLevel      = ExtensionSecurityLevel::fromExtension($item)?->value;
+				$securityPreference = $sysConfigModel->getEffectiveExtensionSecurityPreference(
+					$key, $extensionsWithMeta, $globalExtUpdatePreferences
+				);
+
 				/**
-				 * Extensions here can have an effective preference of email, major, minor, or patch.
+				 * The single source of truth for the decision is the resolver. It returns:
 				 *
-				 * - `email`. Always sends an email. No post-processing necessary.
-				 * - `major`. Always installs an update. No post-processing necessary.
-				 * - `minor`. Only install an update if it's a minor or patch version update, otherwise send email.
-				 * - `patch`. Only install an update if it's a patch version update, otherwise send email.
-				 *
-				 * Therefore, if the effective preference is `minor` or `patch` I need to check the old and new versions
-				 * to decide what kind of action to execute.
+				 * - `none`. Do nothing (defensive; the filter above already drops these).
+				 * - `email`. Only send an email.
+				 * - `update`. Install the update.
 				 */
-				if (in_array($effectivePreference, ['minor', 'patch']))
+				$decision = ExtensionAutoUpdateResolver::decide(
+					(string) $effectivePreference, (string) $item->version?->current, (string) $item->version?->new,
+					$securityLevel, $securityPreference
+				);
+
+				if ($decision === 'none')
 				{
-					// Parse the old (current) and new versions.
-					$currentVersion = $item->version?->current;
-					$newVersion     = $item->version?->new;
-
-					$vOld = Version::create($currentVersion);
-					$vNew = Version::create($newVersion);
-
-					// Install a new version by comparing the old and new versions, base on the effective preference.
-					$isInstall = match ($effectivePreference)
-					{
-						default => false,
-						'minor' => $vOld->major() === $vNew->major(),
-						'patch' => $vOld->versionFamily() === $vNew->versionFamily(),
-					};
-
-					// If I am not installing an update then I must just send an email.
-					if (!$isInstall)
-					{
-						$effectivePreference = 'email';
-					}
+					continue;
 				}
 
-				$added = $this->enqueueExtensionUpdate($site, $item->extension_id, $effectivePreference);
+				if ($decision === 'update' && $securityLevel !== null
+				    && ExtensionAutoUpdateResolver::decide(
+					    (string) $effectivePreference, (string) $item->version?->current,
+					    (string) $item->version?->new
+				    ) !== 'update')
+				{
+					$this->logger->debug(
+						sprintf(
+							'Security override: installing %s (level %s, threshold %s)',
+							$key,
+							ExtensionSecurityLevel::from($securityLevel)->name,
+							$securityPreference
+						)
+					);
+				}
+
+				// EnqueueExtensionUpdateTrait only distinguishes `email` from anything else, which means `update`.
+				$enqueueMode = $decision === 'email' ? 'email' : 'major';
+
+				$added = $this->enqueueExtensionUpdate($site, $item->extension_id, $enqueueMode);
 
 				if ($added)
 				{
-					$effectivePreference === 'email' ? $numExtensionsEmail++ : $numExtensionsUpdate++;
+					$enqueueMode === 'email' ? $numExtensionsEmail++ : $numExtensionsUpdate++;
 				}
 			}
 

@@ -61,6 +61,7 @@ trait DefaultConfigurationTrait
 			'siteinfo_freq'            => 60,
 			'tasks_coreupdate_install' => 'patch',
 			'tasks_extupdate_install'  => 'none',
+			'tasks_extupdate_security' => 'none',
 			'checksums_base_url'       => '',
 			'caching_time'             => 60,
 			'cache_adapter'            => 'filesystem',
@@ -225,6 +226,12 @@ trait DefaultConfigurationTrait
 			),
 			'tasks_extupdate_install' => fn($x) => $this->validatePresetValues(
 				$x, 'none', ['none', 'email', 'patch', 'minor', 'major']
+			),
+			'tasks_extupdate_security' => fn($x) => $this->validatePresetValues(
+				$x, 'none', array_map(
+					fn(\Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityThreshold $c) => $c->value,
+					\Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityThreshold::cases()
+				)
 			),
 			'checksums_base_url' => [$this, 'validateOptionalUrl'],
 			'caching_time' => fn($x) => $this->validateInteger($x, 60, 1, 1440),

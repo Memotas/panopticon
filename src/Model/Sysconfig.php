@@ -10,6 +10,7 @@ namespace Akeeba\Panopticon\Model;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Library\Enumerations\CMSType;
+use Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityThreshold;
 use Awf\Mvc\Model;
 use Awf\User\User;
 use Complexify\Complexify;
@@ -162,7 +163,8 @@ class Sysconfig extends Model
 
 		return $cachePool->get($key, function () use ($siteId): array
 		{
-			$preferences = $this->getExtensionUpdatePreferences($siteId);
+			$preferences         = $this->getExtensionUpdatePreferences($siteId);
+			$securityPreferences = $this->getExtensionSecurityPreferences($siteId);
 
 			$db    = $this->container->db;
 			$query =
@@ -256,6 +258,9 @@ class Sysconfig extends Model
 						'authorUrl'   => $ext->authorUrl,
 						'authorEmail' => $ext->authorEmail,
 						'preference'  => $preferences[$extKey] ?? '',
+						'securityPreference' => $cmsType === CMSType::JOOMLA->value
+							? (string) ($securityPreferences[$extKey] ?? '')
+							: '',
 					];
 				}
 			}
@@ -333,6 +338,77 @@ class Sysconfig extends Model
 		// Finally, bust the cache
 		$cacheKey = empty($siteId) ? 'all' : "site.$siteId";
 		$this->container->cacheFactory->pool('extensions')->delete($cacheKey);
+	}
+
+	/**
+	 * Save the new extension security (auto-update threshold) preferences to the database.
+	 *
+	 * @param   array     $data    The data we're saving in the form [ 'extension' => 'threshold', ... ].
+	 * @param   int|null  $siteId  The site ID for which we are saving preferences; NULL for global.
+	 *
+	 * @return  void
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function saveExtensionSecurityPreferences(array $data, ?int $siteId = null): void
+	{
+		$allowed = array_merge([''], array_map(fn($c) => $c->value, ExtensionSecurityThreshold::cases()));
+
+		$data = array_filter(
+			$data,
+			fn($v) => is_string($v) && in_array($v, $allowed, true)
+		);
+
+		if (empty($data))
+		{
+			return;
+		}
+
+		$data = array_merge($this->getExtensionSecurityPreferences($siteId), $data);
+
+		$db    = $this->container->db;
+		$key   = $this->getExtensionSecurityPreferencesKey($siteId);
+		$query = $db
+			->getQuery(true)
+			->replace($db->quoteName('#__akeeba_common'))
+			->columns([
+				$db->quoteName('key'),
+				$db->quoteName('value'),
+			])
+			->values(
+				$db->quote($key) . ',' .
+				$db->quote(json_encode($data))
+			);
+
+		$db->setQuery($query)->execute();
+
+		// Bust the cache of the combined preferences and meta
+		$cacheKey = empty($siteId) ? 'all' : "site.$siteId";
+		$this->container->cacheFactory->pool('extensions')->delete($cacheKey);
+	}
+
+	/**
+	 * Resolve the effective security (auto-update threshold) preference of an extension.
+	 *
+	 * Per-site setting, then global per-extension setting, then the global default, then 'none'. An empty string at
+	 * any level means "inherit".
+	 *
+	 * @param   string  $extKey                   The extension shortname.
+	 * @param   array   $sitePreferencesAndMeta   Result of getExtensionPreferencesAndMeta($siteId).
+	 * @param   array   $globalPreferencesAndMeta Result of getExtensionPreferencesAndMeta().
+	 *
+	 * @return  string
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function getEffectiveExtensionSecurityPreference(
+		string $extKey, array $sitePreferencesAndMeta, array $globalPreferencesAndMeta
+	): string
+	{
+		// Preference strings, not security levels: a falsy test is correct here.
+		return (string) (
+			($sitePreferencesAndMeta[$extKey]?->securityPreference ?? '')
+			?: ($globalPreferencesAndMeta[$extKey]?->securityPreference ?? '')
+				?: ($this->container->appConfig->get('tasks_extupdate_security', 'none') ?: 'none')
+		);
 	}
 
 	/**
@@ -653,5 +729,48 @@ class Sysconfig extends Model
 	private function getExtensionsPreferencesKey(?int $siteId): string
 	{
 		return 'extensions.' . (empty($siteId) ? 'all' : "site.{$siteId}");
+	}
+
+	/**
+	 * Returns the extension security preferences, global or per site.
+	 *
+	 * @param   int|null  $siteId  The site for which to get the preferences; NULL for global preferences.
+	 *
+	 * @return  array
+	 * @since   __DEPLOY_VERSION__
+	 */
+	private function getExtensionSecurityPreferences(?int $siteId = null): array
+	{
+		$db    = $this->container->db;
+		$query = $db->getQuery(true)
+			->select($db->quoteName('value'))
+			->from($db->quoteName('#__akeeba_common'))
+			->where($db->quoteName('key') . ' = ' . $db->quote($this->getExtensionSecurityPreferencesKey($siteId)));
+
+		$json = $db->setQuery($query)->loadResult() ?? '{}';
+
+		try
+		{
+			$decoded = @json_decode($json, true);
+		}
+		catch (Throwable)
+		{
+			$decoded = null;
+		}
+
+		return is_array($decoded) ? $decoded : [];
+	}
+
+	/**
+	 * Returns the `#__akeeba_common` key for extension security preferences
+	 *
+	 * @param   int|null  $siteId  The site ID; null for the global preferences
+	 *
+	 * @return  string
+	 * @since   __DEPLOY_VERSION__
+	 */
+	private function getExtensionSecurityPreferencesKey(?int $siteId): string
+	{
+		return 'extensions_security.' . (empty($siteId) ? 'all' : "site.{$siteId}");
 	}
 }
