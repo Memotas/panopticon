@@ -14283,3 +14283,18 @@ msgstr "Vysoká a kritická"
 msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_CRITICAL"
 msgid "Critical"
 msgstr "Kritická"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY"
+msgid "Security Update Override"
+msgstr "Přepsání aktualizací zabezpečení"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY_HELP"
+msgid "Applies to Joomla! extensions only. Installs an extension update automatically when its developer has marked it as a security release at or above this level. This overrides the update preference above, even when it is set to Do nothing. You can override this for any individual extension below, and for any individual extension and site in each site's configuration page."
+msgstr "Platí pouze pro rozšíření Joomla!. Aktualizace rozšíření se nainstaluje automaticky, pokud ji vývojář označil jako bezpečnostní vydání na této úrovni nebo vyšší. Toto nastavení přepíše výše uvedenou preferenci aktualizace, i když je nastavena na Nedělat nic. Můžete jej přepsat pro každé jednotlivé rozšíření níže a pro každé jednotlivé rozšíření a web na stránce konfigurace příslušného webu."
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_SECURITY_PREFERENCE"
+msgid "Security Override"
+msgstr "Přepsání zabezpečení"

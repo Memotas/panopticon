@@ -12969,3 +12969,18 @@ msgstr "Hoog en Kritiek"
 msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_CRITICAL"
 msgid "Critical"
 msgstr "Kritiek"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY"
+msgid "Security Update Override"
+msgstr "Overschrijving voor beveiligingsupdates"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY_HELP"
+msgid "Applies to Joomla! extensions only. Installs an extension update automatically when its developer has marked it as a security release at or above this level. This overrides the update preference above, even when it is set to Do nothing. You can override this for any individual extension below, and for any individual extension and site in each site's configuration page."
+msgstr "Geldt alleen voor Joomla!-extensies. Installeert automatisch een extensie-update wanneer de ontwikkelaar deze heeft gemarkeerd als beveiligingsrelease van dit niveau of hoger. Dit overschrijft de bovenstaande updatevoorkeur, zelfs als die op Niets doen staat. U kunt dit overschrijven voor elke afzonderlijke extensie hieronder, en voor elke afzonderlijke extensie en site op de configuratiepagina van elke site."
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_SECURITY_PREFERENCE"
+msgid "Security Override"
+msgstr "Beveiligingsoverschrijving"

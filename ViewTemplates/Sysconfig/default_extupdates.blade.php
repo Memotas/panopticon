@@ -8,6 +8,7 @@
 defined('AKEEBA') || die;
 
 use \Akeeba\Panopticon\Library\Enumerations\CMSType;
+use \Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityThreshold;
 
 /**
  * @var \Akeeba\Panopticon\View\Sysconfig\Html $this
@@ -46,6 +47,30 @@ $config = $this->container->appConfig;
 
                 <div class="form-text">
                     @lang('PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_INSTALL_HELP')
+                </div>
+            </div>
+        </div>
+
+        {{--tasks_extupdate_security--}}
+        <div class="row mb-3">
+            <label for="tasks_extupdate_security" class="col-sm-3 col-form-label">
+                @lang('PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY')
+            </label>
+            <div class="col-sm-9">
+                {{ $this->container->html->select->genericList(
+                    data: ExtensionSecurityThreshold::preferenceOptions(),
+                    name: 'options[tasks_extupdate_security]',
+                    attribs: [
+                        'class' => 'form-select',
+                        'required' => 'required',
+                    ],
+                    selected: $config->get('tasks_extupdate_security', 'none'),
+                    idTag: 'tasks_extupdate_security',
+                    translate: true
+                ) }}
+
+                <div class="form-text">
+                    @lang('PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY_HELP')
                 </div>
             </div>
         </div>
@@ -94,6 +119,9 @@ $config = $this->container->appConfig;
                 </th>
                 <th style="min-width: max(30vw, 100px)">
                     @lang('PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_PREFERENCE')
+                </th>
+                <th style="min-width: max(20vw, 100px)">
+                    @lang('PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_SECURITY_PREFERENCE')
                 </th>
             </tr>
             </thead>
@@ -190,6 +218,23 @@ $config = $this->container->appConfig;
                         idTag: 'extupdates_' . $key,
                         translate: true
                     ) }}
+                </td>
+                <td data-label="@lang('PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_SECURITY_PREFERENCE')">
+                    @if ($item->cmsType === CMSType::JOOMLA->value)
+                    <label for="extupdates_security_{{ $key }}" class="visually-hidden">
+                        @sprintf('PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_PREFERENCE_SELECT', strip_tags($item->name))
+                    </label>
+                    {{ $this->container->html->select->genericList(
+                        data: ['' => 'PANOPTICON_SYSCONFIG_OPT_TASKS_COREUPDATE_INSTALL_GLOBAL'] + ExtensionSecurityThreshold::preferenceOptions(),
+                        name: 'extupdates_security['.$key.']',
+                        attribs: ['class' => 'form-select'],
+                        selected: $item->securityPreference ?? '',
+                        idTag: 'extupdates_security_' . $key,
+                        translate: true
+                    ) }}
+                    @else
+                    <span class="text-body-tertiary" aria-hidden="true">&mdash;</span>
+                    @endif
                 </td>
             </tr>
             @endforeach
