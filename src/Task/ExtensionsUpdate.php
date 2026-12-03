@@ -12,6 +12,7 @@ defined('AKEEBA') || die;
 use Akeeba\Panopticon\Helper\Html2Text;
 use Akeeba\Panopticon\Helper\LanguageListTrait;
 use Akeeba\Panopticon\Library\Enumerations\CMSType;
+use Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel;
 use Akeeba\Panopticon\Library\Queue\QueueItem;
 use Akeeba\Panopticon\Library\Queue\QueueTypeEnum;
 use Akeeba\Panopticon\Library\Task\AbstractCallback;
@@ -611,7 +612,36 @@ class ExtensionsUpdate extends AbstractCallback
 
 	private function enqueueUpdateEmail(Site $site, ?object $extension): void
 	{
-		$emailKey  = 'extension_update_found';
+		$data = $this->getUpdateEmailData($site, $extension);
+
+		$this->logger->debug(
+			sprintf(
+				"Sending email %s (extension updates found)",
+				$data->get('template')
+			),
+			$data->toArray()
+		);
+
+		$this->enqueueEmail($data, $site->id, 'now');
+	}
+
+	/**
+	 * Builds the mail queue item data for the "update found" email of an extension.
+	 *
+	 * If the available update has a security level (1-4; Joomla's level 0 is treated as not a security release), the
+	 * `extension_security_update_found` template is used, with the `SECURITY_LEVEL` variable translated per language.
+	 * Otherwise, it's the `extension_update_found` template and there is no `SECURITY_LEVEL` variable.
+	 *
+	 * @param   Site         $site       The site the extension belongs to
+	 * @param   object|null  $extension  The extension item, from the site's `extensions.list`
+	 *
+	 * @return  Registry
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function getUpdateEmailData(Site $site, ?object $extension): Registry
+	{
+		$level     = $extension === null ? null : ExtensionSecurityLevel::fromExtension($extension);
+		$emailKey  = $level === null ? 'extension_update_found' : 'extension_security_update_found';
 		$variables = [
 			'SITE_NAME'             => $site->name,
 			'SITE_URL'              => $site->getBaseUrl(),
@@ -622,6 +652,21 @@ class ExtensionsUpdate extends AbstractCallback
 			'EXTENSION_DESCRIPTION' => $extension?->description,
 			'EXTENSION_AUTHOR'      => $extension?->author,
 		];
+
+		$perLanguageVars = [];
+
+		if ($level !== null)
+		{
+			// The fallback for the default language
+			$variables['SECURITY_LEVEL'] = $this->container->languageFactory('en-GB')->text($level->languageKey());
+
+			foreach ($this->getAllKnownLanguages() as $language)
+			{
+				$perLanguageVars[$language] = [
+					'SECURITY_LEVEL' => $this->container->languageFactory($language)->text($level->languageKey()),
+				];
+			}
+		}
 
 		// Get the CC email addresses
 		$config = $site->getFieldValue('config', '{}');
@@ -639,12 +684,16 @@ class ExtensionsUpdate extends AbstractCallback
 		$data = new Registry();
 		$data->set('template', $emailKey);
 		$data->set('email_variables', $variables);
+
+		if (!empty($perLanguageVars))
+		{
+			$data->set('email_variables_by_lang', $perLanguageVars);
+		}
+
 		$data->set('permissions', ['panopticon.super', 'panopticon.admin', 'panopticon.editown']);
 		$data->set('email_cc', $this->getSiteNotificationEmails($config));
 
-		$this->logger->debug("Sending email extensions_update_found (extension updates found)", $data->toArray());
-
-		$this->enqueueEmail($data, $site->id, 'now');
+		return $data;
 	}
 
 	private function reloadExtensionInformation(Site $site): void

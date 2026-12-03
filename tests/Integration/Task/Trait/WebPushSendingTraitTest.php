@@ -98,6 +98,33 @@ class WebPushSendingTraitTest extends AbstractIntegrationTestCase
 		parent::tearDown();
 	}
 
+	public function testPayloadBodyUsesPerLanguageEmailVariables(): void
+	{
+		$userId = $this->createSubscribedUser('de-DE');
+
+		$data = new Registry();
+		$data->set('template', 'extension_security_update_found');
+		$data->set(
+			'email_variables',
+			['SITE_NAME' => 'Example Site', 'EXTENSION_NAME' => 'Foo', 'SECURITY_LEVEL' => 'High']
+		);
+		$data->set('email_variables_by_lang', ['de-DE' => ['SECURITY_LEVEL' => 'Hoch'], 'fr-FR' => ['SECURITY_LEVEL' => 'Élevé']]);
+
+		$this->makeSut()->enqueue($data, 123, [$userId]);
+
+		$items = $this->pushQueueItems();
+
+		$this->assertCount(1, $items);
+
+		$payload = json_decode((new Registry($items[0]->getData()))->get('payload'), true, flags: JSON_THROW_ON_ERROR);
+
+		$this->assertStringContainsString('(Hoch)', $payload['body']);
+		$this->assertStringContainsString('Foo', $payload['body']);
+		$this->assertStringContainsString('Example Site', $payload['body']);
+		$this->assertStringNotContainsString('[SECURITY_LEVEL]', $payload['body']);
+		$this->assertStringNotContainsString('[EXTENSION_NAME]', $payload['body']);
+	}
+
 	public function testPayloadUsesEachRecipientsOwnLanguage(): void
 	{
 		$germanId = $this->createSubscribedUser('de-DE');

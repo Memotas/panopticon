@@ -8678,6 +8678,11 @@ msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_UPDATE_FOUND"
 msgid "Joomla! Extension Update: Update Found"
 msgstr "Joomla Eklenti Güncellemesi: Güncelleme Bulundu"
 
+#, phpformat
+msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Joomla! Extension Update: Security Update Found"
+msgstr "Joomla! Uzantı Güncellemesi: Güvenlik Güncellemesi Bulundu"
+
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSIONS_UPDATE_DONE"
 msgid "Joomla! Extension Update: Autoupdate Results"
 msgstr "Joomla Eklenti Güncellemesi: Otomatik Güncelleme Sonuçları"
@@ -12792,6 +12797,11 @@ msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_UPDATE_FOUND"
 msgid "Extension Update Available"
 msgstr "Eklenti Güncellemesi Mevcut"
 
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Security Update Available"
+msgstr "Güvenlik Güncellemesi Mevcut"
+
 msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions Updated"
 msgstr "Eklentiler Güncellendi"
@@ -12871,6 +12881,11 @@ msgstr "[SITE_NAME] sitesinde WordPress güncellemesi başarısız oldu."
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_UPDATE_FOUND"
 msgid "An extension update is available for [SITE_NAME]."
 msgstr "[SITE_NAME] için bir eklenti güncellemesi mevcut."
+
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "A security update ([SECURITY_LEVEL]) of [EXTENSION_NAME] is available for [SITE_NAME]."
+msgstr "[SITE_NAME] için [EXTENSION_NAME] uzantısının bir güvenlik güncellemesi ([SECURITY_LEVEL]) mevcut."
 
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions have been updated on [SITE_NAME]."

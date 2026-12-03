@@ -7709,6 +7709,11 @@ msgid "Joomla! Extension Update: Update Found"
 msgstr "Joomla! Tilläggsuppdatering: Uppdatering hittad"
 
 #, phpformat
+msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Joomla! Extension Update: Security Update Found"
+msgstr "Joomla!-tilläggsuppdatering: säkerhetsuppdatering hittad"
+
+#, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSIONS_UPDATE_DONE"
 msgid "Joomla! Extension Update: Autoupdate Results"
 msgstr "Joomla! Tilläggsuppdatering: Resultat av automatisk uppdatering"
@@ -12459,6 +12464,11 @@ msgid "Extension Update Available"
 msgstr "Tilläggsuppdatering tillgänglig"
 
 #, phpformat
+msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Security Update Available"
+msgstr "Säkerhetsuppdatering tillgänglig"
+
+#, phpformat
 msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions Updated"
 msgstr "Tillägg uppdaterade"
@@ -12557,6 +12567,11 @@ msgstr "WordPress-uppdateringen misslyckades på [SITE_NAME]."
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_UPDATE_FOUND"
 msgid "An extension update is available for [SITE_NAME]."
 msgstr "En tilläggsuppdatering är tillgänglig för [SITE_NAME]."
+
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "A security update ([SECURITY_LEVEL]) of [EXTENSION_NAME] is available for [SITE_NAME]."
+msgstr "En säkerhetsuppdatering ([SECURITY_LEVEL]) av [EXTENSION_NAME] är tillgänglig för [SITE_NAME]."
 
 #, phpformat
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSIONS_UPDATE_DONE"

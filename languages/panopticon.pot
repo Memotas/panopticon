@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: 2.5.0\n"
-"POT-Creation-Date: 2026-12-03 16:47:14\n"
+"POT-Creation-Date: 2026-12-03 16:50:39\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -8378,6 +8378,11 @@ msgid "Joomla! Extension Update: Update Found"
 msgstr ""
 
 #, phpformat
+msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Joomla! Extension Update: Security Update Found"
+msgstr ""
+
+#, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSIONS_UPDATE_DONE"
 msgid "Joomla! Extension Update: Autoupdate Results"
 msgstr ""
@@ -12658,6 +12663,11 @@ msgid "Extension Update Available"
 msgstr ""
 
 #, phpformat
+msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Security Update Available"
+msgstr ""
+
+#, phpformat
 msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions Updated"
 msgstr ""
@@ -12755,6 +12765,11 @@ msgstr ""
 #, phpformat
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_UPDATE_FOUND"
 msgid "An extension update is available for [SITE_NAME]."
+msgstr ""
+
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "A security update ([SECURITY_LEVEL]) of [EXTENSION_NAME] is available for [SITE_NAME]."
 msgstr ""
 
 #, phpformat

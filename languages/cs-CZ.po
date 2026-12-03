@@ -8448,6 +8448,11 @@ msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_UPDATE_FOUND"
 msgid "Joomla! Extension Update: Update Found"
 msgstr "Aktualizace rozšíření Joomla: Nalezena aktualizace"
 
+#, phpformat
+msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Joomla! Extension Update: Security Update Found"
+msgstr "Rozšíření Joomla!: nalezena bezpečnostní aktualizace"
+
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSIONS_UPDATE_DONE"
 msgid "Joomla! Extension Update: Autoupdate Results"
 msgstr "Aktualizace rozšíření Joomla: Výsledky automatické aktualizace"
@@ -13424,6 +13429,11 @@ msgid "Extension Update Available"
 msgstr "Dostupná aktualizace rozšíření"
 
 #, phpformat
+msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Security Update Available"
+msgstr "Dostupná bezpečnostní aktualizace"
+
+#, phpformat
 msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions Updated"
 msgstr "Rozšíření aktualizována"
@@ -13522,6 +13532,11 @@ msgstr "Aktualizace WordPress selhala na [SITE_NAME]."
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_UPDATE_FOUND"
 msgid "An extension update is available for [SITE_NAME]."
 msgstr "Je dostupná aktualizace rozšíření pro [SITE_NAME]."
+
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "A security update ([SECURITY_LEVEL]) of [EXTENSION_NAME] is available for [SITE_NAME]."
+msgstr "Pro web [SITE_NAME] je dostupná bezpečnostní aktualizace ([SECURITY_LEVEL]) rozšíření [EXTENSION_NAME]."
 
 #, phpformat
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSIONS_UPDATE_DONE"

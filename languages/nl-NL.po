@@ -7709,6 +7709,11 @@ msgid "Joomla! Extension Update: Update Found"
 msgstr "Joomla! Extension Update: Update Gevonden"
 
 #, phpformat
+msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Joomla! Extension Update: Security Update Found"
+msgstr "Joomla!-extensie-update: beveiligingsupdate gevonden"
+
+#, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSIONS_UPDATE_DONE"
 msgid "Joomla! Extension Update: Autoupdate Results"
 msgstr "Joomla! Extension Update: Autoupdate Resultaten"
@@ -12158,6 +12163,11 @@ msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_UPDATE_FOUND"
 msgid "Extension Update Available"
 msgstr "Extensie-update beschikbaar"
 
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Security Update Available"
+msgstr "Beveiligingsupdate beschikbaar"
+
 msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions Updated"
 msgstr "Extensies bijgewerkt"
@@ -12237,6 +12247,11 @@ msgstr "De WordPress-update is mislukt op [SITE_NAME]."
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_UPDATE_FOUND"
 msgid "An extension update is available for [SITE_NAME]."
 msgstr "Er is een extensie-update beschikbaar voor [SITE_NAME]."
+
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "A security update ([SECURITY_LEVEL]) of [EXTENSION_NAME] is available for [SITE_NAME]."
+msgstr "Er is een beveiligingsupdate ([SECURITY_LEVEL]) van [EXTENSION_NAME] beschikbaar voor [SITE_NAME]."
 
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions have been updated on [SITE_NAME]."

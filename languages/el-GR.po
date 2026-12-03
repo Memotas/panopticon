@@ -8620,6 +8620,11 @@ msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_UPDATE_FOUND"
 msgid "Joomla! Extension Update: Update Found"
 msgstr "Ενημέρωση Επέκτασης του Joomla: Βρέθηκε Ενημέρωση"
 
+#, phpformat
+msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Joomla! Extension Update: Security Update Found"
+msgstr "Ενημέρωση επέκτασης Joomla!: Βρέθηκε ενημέρωση ασφαλείας"
+
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSIONS_UPDATE_DONE"
 msgid "Joomla! Extension Update: Autoupdate Results"
 msgstr "Ενημέρωση Επέκτασης του Joomla: Αποτελέσματα Αυτόματης Ενημέρωσης"
@@ -13053,6 +13058,11 @@ msgid "Extension Update Available"
 msgstr "Διαθέσιμη Ενημέρωση Επέκτασης"
 
 #, phpformat
+msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Security Update Available"
+msgstr "Διαθέσιμη ενημέρωση ασφαλείας"
+
+#, phpformat
 msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions Updated"
 msgstr "Επεκτάσεις Ενημερώθηκαν"
@@ -13151,6 +13161,11 @@ msgstr "Η ενημέρωση του WordPress απέτυχε στον [SITE_NAM
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_UPDATE_FOUND"
 msgid "An extension update is available for [SITE_NAME]."
 msgstr "Μια ενημέρωση επέκτασης είναι διαθέσιμη για τον [SITE_NAME]."
+
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "A security update ([SECURITY_LEVEL]) of [EXTENSION_NAME] is available for [SITE_NAME]."
+msgstr "Υπάρχει διαθέσιμη ενημέρωση ασφαλείας ([SECURITY_LEVEL]) της επέκτασης [EXTENSION_NAME] για το [SITE_NAME]."
 
 #, phpformat
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSIONS_UPDATE_DONE"
