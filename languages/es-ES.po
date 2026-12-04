@@ -1210,7 +1210,7 @@ msgstr "Continuando la copia de seguridad antes de actualizar el sitio %d (%s)"
 
 #, phpformat
 msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_LOG_BACKUP_FAIL"
-msgid "Failed to take a backup before updating site %d (%s); update canceled"
+msgid "Failed to take a backup before updating site %d (%s); update cancelled"
 msgstr "Error al realizar una copia de seguridad antes de actualizar el sitio %d (%s); actualización cancelada"
 
 #, phpformat
@@ -4835,7 +4835,7 @@ msgstr "Algunas distribuciones Linux, como RedHat Enterprise Linux y Ubuntu Serv
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_PHP_LTS_P2"
-msgid "Please note that this typically requires an additional, often expensive, per-server license. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
+msgid "Please note that this typically requires an additional, often expensive, per-server licence. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
 msgstr "Tenga en cuenta que esto normalmente requiere una licencia adicional por servidor, a menudo costosa. Además, algunas correcciones de seguridad que exigen cambios en la arquitectura interna de PHP no pueden aplicarse en estas versiones antiguas de PHP. Por último, los problemas funcionales («bugs») y la compatibilidad con los estándares de Internet y las buenas prácticas más recientes <em>nunca</em> se abordan."
 
 #, phpformat
@@ -6059,8 +6059,8 @@ msgstr "La biblioteca de comunicación usada por PHP (cURL) ha reportado el sigu
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH2"
-msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your Joomla! site is on - which requires contacting the respective host to help you address."
-msgstr ""
+msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your site is on - which requires contacting the respective host to help you address."
+msgstr "Consulte la <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">documentación de errores de libcurl</a> para obtener más información sobre este error."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_GUZZLE_HEAD"
@@ -6229,8 +6229,8 @@ msgstr "Por favor, vaya al backend de su sitio y haga clic en Sistema, Gestionar
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_HEAD"
-msgid "Cannot communicate to the “System - Panopticon Connector for Joomla 3” plugin on your site"
-msgstr ""
+msgid "Cannot communicate with the “System - Panopticon Connector for Joomla 3” plugin on your site"
+msgstr "No se puede comunicar con el plugin \"Sistema - Conector Panopticon para Joomla 3\""
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_BLAH1"
@@ -6374,7 +6374,7 @@ msgstr "No puede ver ni modificar la Configuración del sistema en Panopticon cu
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_ERR_USING_ENVIRONMENT"
-msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerized and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
+msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerised and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
 msgstr "No puede ver ni modificar la Configuración del sistema en Panopticon cuando se ejecuta en un contenedor y ha establecido la variable de entorno <code>PANOPTICON_USING_ENV</code> en 1. Configure Panopticon estableciendo variables de entorno en su lugar."
 
 #, phpformat
@@ -7734,13 +7734,13 @@ msgstr "Actualización de extensión de Joomla!: resultados de actualización au
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGIN_UPDATE_FOUND"
-msgid "Wordpress Plugin/Theme Update: Update Found"
-msgstr ""
+msgid "WordPress Plugin/Theme Update: Update Found"
+msgstr "Actualización de plugin/tema de WordPress: actualización encontrada"
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGINS_UPDATE_DONE"
-msgid "Wordpress Plugin/Theme Update: Autoupdate Results"
-msgstr ""
+msgid "WordPress Plugin/Theme Update: Autoupdate Results"
+msgstr "Actualización de plugin/tema de WordPress: resultados de actualización automática"
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_SELFUPDATE_FOUND"
@@ -8249,8 +8249,8 @@ msgstr "Nombre de usuario"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_NAME"
-msgid "Full name"
-msgstr ""
+msgid "Full Name"
+msgstr "Nombre completo"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_EMAIL"
@@ -8269,8 +8269,8 @@ msgstr "Contraseña"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD2"
-msgid "Password (repeat)"
-msgstr ""
+msgid "Confirm Password"
+msgstr "Confirmar contraseña"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD_HELP"
@@ -8384,7 +8384,7 @@ msgstr "Acerca de"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_LICENSE"
-msgid "License"
+msgid "Licence"
 msgstr "Licencia"
 
 #, phpformat
@@ -8404,7 +8404,7 @@ msgstr "Copyright &copy; %s Akeeba Ltd"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_PLEASE_READ_LICENSE"
-msgid "For the complete text of the software license, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
+msgid "For the complete text of the software licence, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
 msgstr "Para consultar el texto completo de la licencia del software, lea el archivo <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> suministrado con el software."
 
 #, phpformat
@@ -8414,7 +8414,7 @@ msgstr "Software de terceros incluido"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_3PD_SOFTWARE_ABOUT"
-msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive license. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
+msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive licence. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
 msgstr "El software no se hace en el vacío. Construimos sobre el trabajo de muchas otras personas."
 
 #, phpformat
@@ -9109,7 +9109,7 @@ msgstr "<p>Este es un complemento de autenticación multifactor de demostración
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE"
-msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customized by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customised by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
 msgstr "<p class=\"alert alert-info\">Los mensajes que aparecen arriba y abajo del área de código se pueden personalizar reemplazando las cadenas de idioma <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> y <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
 
 #, phpformat
@@ -9124,7 +9124,7 @@ msgstr "<p>Introduzca una contraseña a continuación. Esta contraseña será re
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE"
-msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customized by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customised by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
 msgstr "<p class=\"alert alert-info\">Los mensajes que aparecen arriba y abajo del área de configuración se pueden personalizar reemplazando las cadenas de idioma <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> y <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
 
 #, phpformat
@@ -11053,11 +11053,6 @@ msgid "Please check your installed plugins. Kindly note that no, Admin Tools Pro
 msgstr "Por favor, revise sus plugins instalados. Tenga en cuenta que no, Admin Tools Professional for WordPress <em>no</em> interfiere con el token de API de Panopticon. Si esto no ayuda, póngase en contacto con su proveedor de alojamiento."
 
 #, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH2"
-msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your site is on - which requires contacting the respective host to help you address."
-msgstr "Consulte la <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">documentación de errores de libcurl</a> para obtener más información sobre este error."
-
-#, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH3"
 msgid "In rare circumstances the problem may be caused by a third party plugin –especially security, cache, and SEO plugins– or an external CDN, proxy, or firewall which may modify or redirect the API request, even if they are not supposed to do so."
 msgstr "En circunstancias raras, el problema puede ser causado por un plugin de terceros, especialmente plugins de seguridad."
@@ -11086,11 +11081,6 @@ msgstr "¿Ha instalado el plugin Akeeba Panopticon Connector para WordPress en s
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPCONNECTOR_CHECK2"
 msgid "Go to wp-admin, Plugins. Is the “Akeeba Panopticon Connector for WordPress” plugin installed <em>and</em> activated?"
 msgstr "Vaya a wp-admin, Plugins. ¿Está el plugin «Akeeba Panopticon Connector for WordPress» instalado <em>y</em> activado?"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_HEAD"
-msgid "Cannot communicate with the “System - Panopticon Connector for Joomla 3” plugin on your site"
-msgstr "No se puede comunicar con el plugin \"Sistema - Conector Panopticon para Joomla 3\""
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_HEAD"
@@ -11378,16 +11368,6 @@ msgid "Enter the secret key from your hCaptcha dashboard."
 msgstr "Introduzca la clave secreta de su panel de hCaptcha."
 
 #, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGIN_UPDATE_FOUND"
-msgid "WordPress Plugin/Theme Update: Update Found"
-msgstr "Actualización de plugin/tema de WordPress: actualización encontrada"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGINS_UPDATE_DONE"
-msgid "WordPress Plugin/Theme Update: Autoupdate Results"
-msgstr "Actualización de plugin/tema de WordPress: resultados de actualización automática"
-
-#, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_CORE_CHECKSUMS_FOUND"
 msgid "Core File Integrity: Modified Files Found"
 msgstr "Integridad de archivos del núcleo: archivos modificados encontrados"
@@ -11441,16 +11421,6 @@ msgstr "La contraseña es demasiado corta. Por favor, use al menos 12 caracteres
 msgctxt "PANOPTICON_USERS_ERR_PASSWORD_WEAK"
 msgid "The password is too easy to guess. Please use a more complex password with a mix of letters, numbers, and symbols."
 msgstr "La contraseña es demasiado fácil de adivinar. Por favor, use una contraseña más compleja con una mezcla de letras, números y símbolos."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_FIELD_NAME"
-msgid "Full Name"
-msgstr "Nombre completo"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD2"
-msgid "Confirm Password"
-msgstr "Confirmar contraseña"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSKEY_LOGIN_NO_PASSWORD"
@@ -13294,7 +13264,7 @@ msgstr "Herramientas MCP desactivadas"
 
 #, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_MCP_DISALLOWED_TOOLS_HELP"
-msgid "MCP tools that members of this group may NOT use. Important: access is granted if ANY of a user\'s groups allows a tool. A tool is only blocked for a user when EVERY group they belong to disables it. This is the opposite of Joomla\'s \"deny wins\" logic. The globally disabled tools list in System Configuration always takes precedence."
+msgid "MCP tools that members of this group may NOT use. Important: access is granted if ANY of a user\'s groups allows a tool. A tool is only blocked for a user when EVERY group they belong to disables it. This is the opposite of Joomla\'s “deny wins” logic. The globally disabled tools list in System Configuration always takes precedence."
 msgstr "Herramientas MCP que los miembros de este grupo NO pueden usar. Importante: el acceso se concede si CUALQUIERA de los grupos de un usuario permite una herramienta. Una herramienta solo se bloquea para un usuario cuando TODOS los grupos a los que pertenece la desactivan. Esto es lo contrario de la lógica \"deny wins\" (prevalece la denegación) de Joomla. La lista de herramientas desactivadas globalmente en la Configuración del sistema siempre tiene prioridad."
 
 

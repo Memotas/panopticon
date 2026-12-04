@@ -1210,7 +1210,7 @@ msgstr "Continuando il backup prima di aggiornare il sito %d (%s)"
 
 #, phpformat
 msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_LOG_BACKUP_FAIL"
-msgid "Failed to take a backup before updating site %d (%s); update canceled"
+msgid "Failed to take a backup before updating site %d (%s); update cancelled"
 msgstr "Impossibile eseguire un backup prima di aggiornare il sito %d (%s); aggiornamento annullato"
 
 #, phpformat
@@ -4835,7 +4835,7 @@ msgstr "Alcune distribuzioni Linux, come RedHat Enterprise Linux e Ubuntu Server
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_PHP_LTS_P2"
-msgid "Please note that this typically requires an additional, often expensive, per-server license. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
+msgid "Please note that this typically requires an additional, often expensive, per-server licence. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
 msgstr "Si prega di notare che ciò richiede tipicamente una licenza aggiuntiva, spesso costosa, per server. Inoltre, alcune correzioni di sicurezza che richiedono modifiche nell\'architettura interna di PHP non possono essere applicate in queste vecchie versioni di PHP. Infine, i problemi funzionali (‘bug’) e la compatibilità con gli standard Internet più recenti e le migliori pratiche non vengono <em>mai</em> affrontati."
 
 #, phpformat
@@ -6059,8 +6059,8 @@ msgstr "La libreria di comunicazione utilizzata da PHP (cURL) ha segnalato il se
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH2"
-msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your Joomla! site is on - which requires contacting the respective host to help you address."
-msgstr "Consulta il <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">riferimento al codice di errore della libreria cURL</a> per maggiori informazioni sull'errore. Nella maggior parte dei casi il problema è relativo alla configurazione della rete o del server —sia il server su cui hai installato Panopticon, sia il server su cui è installato il tuo sito Joomla!&reg; — che richiede di contattare l'host di riferimento."
+msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your site is on - which requires contacting the respective host to help you address."
+msgstr "Consultare la <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">documentazione sugli errori di cURL</a> per ulteriori informazioni sul codice di errore specifico."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_GUZZLE_HEAD"
@@ -6229,8 +6229,8 @@ msgstr "Vai sul backend del tuo sito e clicca su Sistema, Gestisci, Estensioni. 
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_HEAD"
-msgid "Cannot communicate to the “System - Panopticon Connector for Joomla 3” plugin on your site"
-msgstr "Non è possibile comunicare con il plugin \"System - Panopticon Connector per Joomla!&reg; 3\" sul tuo sito"
+msgid "Cannot communicate with the “System - Panopticon Connector for Joomla 3” plugin on your site"
+msgstr "Impossibile comunicare con il plugin \"System - Panopticon Connector for Joomla 3\" sul sito"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_BLAH1"
@@ -6374,7 +6374,7 @@ msgstr "Non è possibile visualizzare o modificare la Configurazione di Sistema 
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_ERR_USING_ENVIRONMENT"
-msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerized and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
+msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerised and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
 msgstr "Non è possibile visualizzare o modificare la Configurazione di sistema in Panopticon quando è in esecuzione in un container e la variabile d'ambiente <code>PANOPTICON_USING_ENV</code> è impostata su 1. Configurare invece Panopticon impostando le variabili d'ambiente."
 
 #, phpformat
@@ -7734,13 +7734,13 @@ msgstr "Aggiornamento estensione Joomla!&reg;: risultati autoupdate"
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGIN_UPDATE_FOUND"
-msgid "Wordpress Plugin/Theme Update: Update Found"
-msgstr ""
+msgid "WordPress Plugin/Theme Update: Update Found"
+msgstr "Aggiornamento Plugin/Tema WordPress: Aggiornamento trovato"
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGINS_UPDATE_DONE"
-msgid "Wordpress Plugin/Theme Update: Autoupdate Results"
-msgstr ""
+msgid "WordPress Plugin/Theme Update: Autoupdate Results"
+msgstr "Aggiornamento Plugin/Tema WordPress: Risultati aggiornamento automatico"
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_SELFUPDATE_FOUND"
@@ -8249,7 +8249,7 @@ msgstr "Nome utente"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_NAME"
-msgid "Full name"
+msgid "Full Name"
 msgstr "Nome completo"
 
 #, phpformat
@@ -8269,8 +8269,8 @@ msgstr "Password"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD2"
-msgid "Password (repeat)"
-msgstr "Password (ripeti)"
+msgid "Confirm Password"
+msgstr "Conferma password"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD_HELP"
@@ -8384,7 +8384,7 @@ msgstr "About"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_LICENSE"
-msgid "License"
+msgid "Licence"
 msgstr "Licenza"
 
 #, phpformat
@@ -8404,7 +8404,7 @@ msgstr "Copyright &copy; %s Akeeba Ltd"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_PLEASE_READ_LICENSE"
-msgid "For the complete text of the software license, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
+msgid "For the complete text of the software licence, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
 msgstr "Per il testo completo della licenza software, si prega di leggere il file <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> fornito con il software."
 
 #, phpformat
@@ -8414,7 +8414,7 @@ msgstr "Software di Terze Parti Incluso"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_3PD_SOFTWARE_ABOUT"
-msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive license. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
+msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive licence. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
 msgstr "Il software non è fatto nel vuoto, o per generazione spontanea. Costruiamo sull\'opera di altre persone e organizzazioni che hanno gentilmente fornito le loro librerie software sotto una licenza permissiva. Di seguito, puoi trovare il software di terze parti che è incluso in Akeeba Panopticon, i suoi numeri di versione e il suo checksum di integrità, sostanzialmente una Software Bill Of Materials (SBOM) che potresti aver bisogno per motivi di conformità."
 
 #, phpformat
@@ -9109,7 +9109,7 @@ msgstr "<p>Questo è un plugin di Autenticazione Multi-fattore dimostrativo per 
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE"
-msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customized by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customised by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
 msgstr "<p class=\"alert alert-info\">I messaggi che appaiono sopra e sotto l'area del codice possono essere personalizzati sovrascrivendo le stringhe di lingua <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> e <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
 
 #, phpformat
@@ -9124,7 +9124,7 @@ msgstr "<p>Inserisci una password qui sotto. Questa password sarà richiesta dop
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE"
-msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customized by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customised by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
 msgstr "<p class=\"alert alert-info\">I messaggi che appaiono sopra e sotto l'area di configurazione possono essere personalizzati sovrascrivendo le stringhe di lingua <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> e <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
 
 #, phpformat
@@ -10874,12 +10874,12 @@ msgstr "Accedere al backend del sito. Andare su Akeeba Backup, Configurazione di
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_3"
-msgid "Make sure that no third party extensions (especially security extensions) and/or server configuration settings prevent access to your site\\'s <code>api</code> folder. Also check that the responses from that file are <em>not</em> cached by any third party plugins on your site, your web server, or any CDN / caching proxy which may be configured to be in front of your site."
+msgid "Make sure that no third party extensions (especially security extensions) and/or server configuration settings prevent access to your site\'s <code>api</code> folder. Also check that the responses from that file are <em>not</em> cached by any third party plugins on your site, your web server, or any CDN / caching proxy which may be configured to be in front of your site."
 msgstr "Assicurarsi che nessuna estensione di terze parti (specialmente le estensioni di sicurezza) e/o impostazione di configurazione del server impedisca l'accesso alla cartella <code>api</code> del sito. Verificare inoltre che le risposte di quel file <em>non</em> siano memorizzate nella cache da plugin di terze parti sul sito, dal web server o da qualsiasi CDN / proxy di caching eventualmente configurato davanti al sito."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_3_WP"
-msgid "Make sure that no third party plugins (especially security plugins) and/or server configuration settings prevent access to your site\\'s <code>wp-admin/admin-ajax.php</code> file. Also check that the responses from that file are <em>not</em> cached by any third party plugins on your site, your web server, or any CDN / caching proxy which may be configured to be in front of your site."
+msgid "Make sure that no third party plugins (especially security plugins) and/or server configuration settings prevent access to your site\'s <code>wp-admin/admin-ajax.php</code> file. Also check that the responses from that file are <em>not</em> cached by any third party plugins on your site, your web server, or any CDN / caching proxy which may be configured to be in front of your site."
 msgstr "Assicurarsi che nessun plugin di terze parti (specialmente i plugin di sicurezza) e/o impostazione di configurazione del server impedisca l'accesso al file <code>wp-admin/admin-ajax.php</code> del sito. Verificare inoltre che le risposte di quel file <em>non</em> siano memorizzate nella cache da plugin di terze parti sul sito, dal web server o da qualsiasi CDN / proxy di caching eventualmente configurato davanti al sito."
 
 #, phpformat
@@ -10934,12 +10934,12 @@ msgstr "L'applicazione WordPress JSON API è bloccata (errore HTTP 403)"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK1"
-msgid "Does your host, or your server configuration file (e.g. <code>.htaccess</code>), block access to the WordPress API Application endpoint (<span class=\\\"font-monospace\\\">%s</span>) altogether?"
+msgid "Does your host, or your server configuration file (e.g. <code>.htaccess</code>), block access to the WordPress API Application endpoint (<span class=\"font-monospace\">%s</span>) altogether?"
 msgstr "L'host o il file di configurazione del server (ad es. <code>.htaccess</code>) blocca completamente l'accesso all'endpoint dell'applicazione WordPress API (<span class=\"font-monospace\">%s</span>)?"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK2"
-msgid "Does your host have a server–side protection solution (such as Apache\\'s mod_security2) which might be blocking the WordPress API Application endpoint (<span class=\\\"font-monospace\\\">%s</span>), your API token (<span class=\\\"font-monospace\\\">%s</span>), or the User-Agent of Panopticon (<span class=\\\"font-monospace\\\">panopticon/%s</span>)?"
+msgid "Does your host have a server–side protection solution (such as Apache\'s mod_security2) which might be blocking the WordPress API Application endpoint (<span class=\"font-monospace\">%s</span>), your API token (<span class=\"font-monospace\">%s</span>), or the User-Agent of Panopticon (<span class=\"font-monospace\">panopticon/%s</span>)?"
 msgstr "L'host dispone di una soluzione di protezione lato server (come mod_security2 di Apache) che potrebbe bloccare l'endpoint dell'applicazione API di WordPress (<span class=\"font-monospace\">%s</span>), il token API (<span class=\"font-monospace\">%s</span>) o lo User-Agent di Panopticon (<span class=\"font-monospace\">panopticon/%s</span>)?"
 
 #, phpformat
@@ -10954,12 +10954,12 @@ msgstr "La risposta dell'applicazione WordPress JSON API contiene output non API
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_DIRTYOUTPUTWP_BLAH1"
-msgid "The response from the API is preceded and / or followed by other text content such as PHP messages (e.g. deprecation notices, warnings, or fatal errors), or output from third party plugins. As a result, the API response cannot be decoded, meaning that Panopticon cannot understand your site\\'s response."
+msgid "The response from the API is preceded and / or followed by other text content such as PHP messages (e.g. deprecation notices, warnings, or fatal errors), or output from third party plugins. As a result, the API response cannot be decoded, meaning that Panopticon cannot understand your site\'s response."
 msgstr "La risposta dell'API è preceduta e/o seguita da altro contenuto testuale, come messaggi PHP (ad es. avvisi di deprecazione, warning o errori fatali) o output di plugin di terze parti. Di conseguenza, la risposta API non può essere decodificata e Panopticon non è in grado di comprendere la risposta del sito."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_DIRTYOUTPUTWP_BLAH2"
-msgid "Make sure PHP on your server is configured with <code>display_errors</code> disabled, and that you have not enabled <code>WP_DEBUG</code> in your site\\'s <code>wp-config.php</code> file. This prevents PHP from printing messages which pollute the API response."
+msgid "Make sure PHP on your server is configured with <code>display_errors</code> disabled, and that you have not enabled <code>WP_DEBUG</code> in your site\'s <code>wp-config.php</code> file. This prevents PHP from printing messages which pollute the API response."
 msgstr "Assicurarsi che PHP sul server sia configurato con <code>display_errors</code> disabilitato e di non aver abilitato <code>WP_DEBUG</code> nel file <code>wp-config.php</code> del sito. Questo impedisce a PHP di stampare messaggi che inquinano la risposta dell'API."
 
 #, phpformat
@@ -10979,7 +10979,7 @@ msgstr "L'applicazione WordPress JSON API dovrebbe rispondere con dati JSON. Il 
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPNOTJSON_BLAH2"
-msgid "Please make sure that there is no .htaccess code, third party plugins, or custom code (including in your theme\\'s <code>functions.php</code> file) which block or otherwise limit WordPress\\' JSON API – either at all, or for unauthenticated (guest) access."
+msgid "Please make sure that there is no .htaccess code, third party plugins, or custom code (including in your theme\'s <code>functions.php</code> file) which block or otherwise limit WordPress\' JSON API – either at all, or for unauthenticated (guest) access."
 msgstr "Assicurarsi che non vi siano codice .htaccess, plugin di terze parti o codice personalizzato (incluso quello nel file <code>functions.php</code> del tema) che blocchino o limitino in altro modo l'API JSON di WordPress, del tutto oppure per l'accesso non autenticato (ospite)."
 
 #, phpformat
@@ -10994,7 +10994,7 @@ msgstr "Il codice di stato HTTP %s indica un errore del server. Verificare se vi
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_HTTPERROR_400"
-msgid "The HTTP status code 400 usually means that your site can only be accessed by a limited number of domain names; the one you tried using (<span class=\\\"font-monospace\\\">%s</span>) may not be one of them. Please contact your host if you are unsure why you are receiving this message."
+msgid "The HTTP status code 400 usually means that your site can only be accessed by a limited number of domain names; the one you tried using (<span class=\"font-monospace\">%s</span>) may not be one of them. Please contact your host if you are unsure why you are receiving this message."
 msgstr "Il codice di stato HTTP 400 indica solitamente che il sito è accessibile solo da un numero limitato di nomi di dominio; quello che si è tentato di usare (<span class=\"font-monospace\">%s</span>) potrebbe non essere tra questi. Contattare l'host se non è chiaro il motivo per cui si riceve questo messaggio."
 
 #, phpformat
@@ -11053,11 +11053,6 @@ msgid "Please check your installed plugins. Kindly note that no, Admin Tools Pro
 msgstr "Verificare i plugin installati. Si noti che Admin Tools Professional per WordPress <em>non</em> blocca le richieste API di Panopticon se configurato correttamente."
 
 #, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH2"
-msgid "Please consult the <a href=\\\"https://curl.se/libcurl/c/libcurl-errors.html\\\" target=\\\"_blank\\\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your site is on - which requires contacting the respective host to help you address."
-msgstr "Consultare la <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">documentazione sugli errori di cURL</a> per ulteriori informazioni sul codice di errore specifico."
-
-#, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH3"
 msgid "In rare circumstances the problem may be caused by a third party plugin –especially security, cache, and SEO plugins– or an external CDN, proxy, or firewall which may modify or redirect the API request, even if they are not supposed to do so."
 msgstr "In rari casi il problema potrebbe essere causato da un plugin di terze parti, in particolare plugin di sicurezza, cache o di ottimizzazione."
@@ -11088,23 +11083,18 @@ msgid "Go to wp-admin, Plugins. Is the “Akeeba Panopticon Connector for WordPr
 msgstr "Accedere a wp-admin, Plugin. Il plugin \"Akeeba Panopticon Connector for WordPress\" è installato <em>e</em> abilitato?"
 
 #, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_HEAD"
-msgid "Cannot communicate with the “System - Panopticon Connector for Joomla 3” plugin on your site"
-msgstr "Impossibile comunicare con il plugin \"System - Panopticon Connector for Joomla 3\" sul sito"
-
-#, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_HEAD"
 msgid "Cannot communicate with the “Akeeba Panopticon Connector for WordPress” plugin on your site"
 msgstr "Impossibile comunicare con il plugin \"Akeeba Panopticon Connector for WordPress\" sul sito"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_BLAH1"
-msgid "Panopticon uses its own plugin, “Akeeba Panopticon Connector for WordPress”, to provide the necessary API through WordPress\\' JSON services API (<code>wp-json</code>)."
+msgid "Panopticon uses its own plugin, “Akeeba Panopticon Connector for WordPress”, to provide the necessary API through WordPress\' JSON services API (<code>wp-json</code>)."
 msgstr "Panopticon utilizza un proprio plugin, «Akeeba Panopticon Connector for WordPress», per fornire l'API necessaria tramite l'API dei servizi JSON di WordPress (<code>wp-json</code>)."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_BLAH2"
-msgid "Please go to your site\\'s wp-admin backend and click on Plugins. Search for the “Akeeba Panopticon Connector for WordPress” plugin and enable it."
+msgid "Please go to your site\'s wp-admin backend and click on Plugins. Search for the “Akeeba Panopticon Connector for WordPress” plugin and enable it."
 msgstr "Accedere al backend wp-admin del sito e cliccare su Plugin. Cercare il \"Akeeba Panopticon Connector for WordPress\" e assicurarsi che sia installato e abilitato."
 
 #, phpformat
@@ -11224,7 +11214,7 @@ msgstr "Registrazione utenti"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_USER_REGISTRATION_HELP"
-msgid "Controls whether new users can create their own accounts. In \\'Admin approval\\' mode, an administrator must approve new accounts. In \\'Self-approval\\' mode, users activate their account via an email link."
+msgid "Controls whether new users can create their own accounts. In \'Admin approval\' mode, an administrator must approve new accounts. In \'Self-approval\' mode, users activate their account via an email link."
 msgstr "Controlla se i nuovi utenti possono creare i propri account. In modalità 'Approvazione amministratore', un amministratore deve approvare manualmente ogni nuova registrazione. In modalità 'Auto-approvazione', l'utente deve solo attivare l'account tramite un link email."
 
 #, phpformat
@@ -11378,16 +11368,6 @@ msgid "Enter the secret key from your hCaptcha dashboard."
 msgstr "Inserire la chiave segreta dalla dashboard di hCaptcha."
 
 #, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGIN_UPDATE_FOUND"
-msgid "WordPress Plugin/Theme Update: Update Found"
-msgstr "Aggiornamento Plugin/Tema WordPress: Aggiornamento trovato"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGINS_UPDATE_DONE"
-msgid "WordPress Plugin/Theme Update: Autoupdate Results"
-msgstr "Aggiornamento Plugin/Tema WordPress: Risultati aggiornamento automatico"
-
-#, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_CORE_CHECKSUMS_FOUND"
 msgid "Core File Integrity: Modified Files Found"
 msgstr "Integrità file core: File modificati trovati"
@@ -11441,16 +11421,6 @@ msgstr "La password è troppo corta. Utilizzare almeno 12 caratteri."
 msgctxt "PANOPTICON_USERS_ERR_PASSWORD_WEAK"
 msgid "The password is too easy to guess. Please use a more complex password with a mix of letters, numbers, and symbols."
 msgstr "La password è troppo facile da indovinare. Utilizzare una password più complessa con un mix di lettere, numeri e simboli."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_FIELD_NAME"
-msgid "Full Name"
-msgstr "Nome completo"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD2"
-msgid "Confirm Password"
-msgstr "Conferma password"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSKEY_LOGIN_NO_PASSWORD"
@@ -11704,8 +11674,8 @@ msgstr "⚠️ Esegui una volta, poi ELIMINA questa pianificazione"
 
 #, phpformat
 msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_TIMEZONE_NOTICE"
-msgid "The check schedule is a <a href=\\'%s\\' target=\\'_blank\\'>CRON expression</a>. It uses the %s time zone."
-msgstr "La pianificazione della verifica è un'<a href='%s' target='_blank'>espressione CRON</a>. Usa il fuso orario %s."
+msgid "The check schedule is a <a href=\'%s\' target=\'_blank\'>CRON expression</a>. It uses the %s time zone."
+msgstr "La pianificazione della verifica è un'<a href=\'%s\' target=\'_blank\'>espressione CRON</a>. Usa il fuso orario %s."
 
 #, phpformat
 msgctxt "PANOPTICON_CHECKSUMTASKS_ERR_CANNOT_EDIT_MANUAL"
@@ -11789,7 +11759,7 @@ msgstr "Passo 2: Rivedi e installa"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_SELECT_SITE"
-msgid "Select site \\\"%s\\\""
+msgid "Select site \"%s\""
 msgstr "Seleziona sito \"%s\""
 
 #, phpformat
@@ -12950,2722 +12920,282 @@ msgstr "È stato raggiunto il limite di token API. Eliminare o disabilitare un t
 #, phpformat
 msgctxt "PANOPTICON_APITOKENS_LBL_QUOTA_STATUS"
 msgid "%1$d of %2$d API tokens created"
-msgstr "%1$d di %2$d token API creati"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_SCOPES"
-msgid "Scopes"
-msgstr "Ambiti"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_SCOPES_DESC"
-msgid "Select the API operations this token is allowed to perform. Leave all unchecked to grant access to all scopes (default)."
-msgstr "Selezionare le operazioni API che questo token è autorizzato a eseguire. Lasciare tutto deselezionato per concedere accesso a tutte le operazioni."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_SEARCH_DESCRIPTION"
-msgid "Search by description"
-msgstr "Cerca per descrizione"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_SELECT_ENABLED"
-msgid "— Select state —"
-msgstr "— Seleziona stato —"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_GROUP_SELFUPDATE"
-msgid "Self-Update"
-msgstr "Auto-aggiornamento"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_GROUP_SITES"
-msgid "Sites"
-msgstr "Siti"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_GROUP_SYSCONFIG"
-msgid "System Configuration"
-msgstr "Configurazione di sistema"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_GROUP_TASKS"
-msgid "Tasks"
-msgstr "Attività"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SELFUPDATE_READ"
-msgid "Read update info"
-msgstr "Leggi info aggiornamento"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SELFUPDATE_READ_DESC"
-msgid "Read self-update status and available version information."
-msgstr "Leggi lo stato dell'auto-aggiornamento e le informazioni sulla versione disponibile."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SELFUPDATE_WRITE"
-msgid "Perform updates"
-msgstr "Esegui aggiornamenti"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SELFUPDATE_WRITE_DESC"
-msgid "Download, install, and finalise Panopticon self-updates."
-msgstr "Scarica, installa e finalizza gli auto-aggiornamenti di Panopticon."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_CMS_UPDATE"
-msgid "CMS updates"
-msgstr "Aggiornamenti CMS"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_CMS_UPDATE_DESC"
-msgid "Trigger, cancel, or clear CMS (Joomla/WordPress) core update operations."
-msgstr "Avvia, annulla o cancella le operazioni di aggiornamento del core CMS (Joomla/WordPress)."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_EXTENSIONS"
-msgid "Manage extensions"
-msgstr "Gestisci estensioni"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_EXTENSIONS_DESC"
-msgid "List extensions, refresh extension data, manage download keys, and schedule or cancel extension updates."
-msgstr "Elenca estensioni, aggiorna dati estensioni, gestisci chiavi di download e pianifica o annulla aggiornamenti estensioni."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_READ"
-msgid "Read sites"
-msgstr "Leggi siti"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_READ_DESC"
-msgid "List sites and read their details, configuration, and status."
-msgstr "Elenca i siti e leggi i loro dettagli, configurazione e stato."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_REFRESH"
-msgid "Refresh sites"
-msgstr "Aggiorna siti"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_REFRESH_DESC"
-msgid "Trigger a manual data refresh for a site."
-msgstr "Avvia un aggiornamento manuale dei dati per un sito."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_WRITE"
-msgid "Write sites"
-msgstr "Scrivi siti"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_WRITE_DESC"
-msgid "Add new sites and modify existing site settings."
-msgstr "Aggiungi nuovi siti e modifica le impostazioni dei siti esistenti."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SYSCONFIG_READ"
-msgid "Read configuration"
-msgstr "Leggi configurazione"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SYSCONFIG_READ_DESC"
-msgid "Read non-sensitive system configuration parameters."
-msgstr "Leggi i parametri di configurazione di sistema non sensibili."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SYSCONFIG_WRITE"
-msgid "Write configuration"
-msgstr "Scrivi configurazione"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SYSCONFIG_WRITE_DESC"
-msgid "Set system configuration parameters."
-msgstr "Imposta i parametri di configurazione di sistema."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_TASKS_READ"
-msgid "Read tasks"
-msgstr "Leggi attività"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_TASKS_READ_DESC"
-msgid "List and read task details."
-msgstr "Elenca e leggi i dettagli delle attività."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_TASKS_WRITE"
-msgid "Write tasks"
-msgstr "Scrivi attività"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_TASKS_WRITE_DESC"
-msgid "Create and modify scheduled tasks."
-msgstr "Crea e modifica le attività pianificate."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_TABLE_HEAD_DESCRIPTION"
-msgid "Description"
-msgstr "Descrizione"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_TABLE_HEAD_LAST_USED"
-msgid "Last Used"
-msgstr "Ultimo utilizzo"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_TITLE_EDIT"
-msgid "Edit API Token"
-msgstr "Modifica token API"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_TITLE_NEW"
-msgid "New API Token"
-msgstr "Nuovo token API"
-
-#, phpformat
-msgctxt "PANOPTICON_GROUPS_FIELD_API_TOKEN_LIMIT"
-msgid "API Token Limit"
-msgstr "Limite token API"
-
-#, phpformat
-msgctxt "PANOPTICON_GROUPS_FIELD_API_TOKEN_LIMIT_HELP"
-msgid "Override the global API token limit for users in this group. Leave empty to use the global default. Set to 0 to deny API access to group members (unless another group they belong to grants a higher limit)."
-msgstr "Sovrascrive il limite globale di token API per gli utenti di questo gruppo. Lasciare vuoto per utilizzare il valore predefinito globale."
-
-#, phpformat
-msgctxt "PANOPTICON_GROUPS_FIELD_API_TOKEN_LIMIT_PLACEHOLDER"
-msgid "(Use global default)"
-msgstr "(Usa predefinito globale)"
-
-#, phpformat
-msgctxt "PANOPTICON_LBL_APITOKEN_COPIED"
-msgid "The API token has been copied."
-msgstr "Il token API è stato copiato."
-
-#, phpformat
-msgctxt "PANOPTICON_LBL_APITOKEN_DELETED"
-msgid "The selected API tokens have been deleted."
-msgstr "I token API selezionati sono stati eliminati."
-
-#, phpformat
-msgctxt "PANOPTICON_LBL_APITOKEN_SAVED"
-msgid "The API token has been saved."
-msgstr "Il token API è stato salvato."
-
-#, phpformat
-msgctxt "PANOPTICON_LBL_MODIFIED_BY"
-msgid "Modified by"
-msgstr "Modificato da"
-
-#, phpformat
-msgctxt "PANOPTICON_LBL_MODIFIED_ON"
-msgid "Modified on"
-msgstr "Modificato il"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_FILESCANNER_FAILED"
-msgid "PHP File Change Scanner: Task Failure"
-msgstr "Scanner modifiche file PHP: Attività fallita"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_FIELD_CONFIG_CORE_UPDATE_EMAIL_LOG_GROUPS"
-msgid "Attach Log File for These Groups"
-msgstr "Allega file di log per questi gruppi"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_FIELD_CONFIG_CORE_UPDATE_EMAIL_LOG_GROUPS_HELP"
-msgid "Override the global setting: select which user groups receive the task log file as an email attachment on failure. Leave empty to use the global Panopticon setting."
-msgstr "Sovrascrive l'impostazione globale: selezionare i gruppi utenti che ricevono il file di log dell'attività come allegato email."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_FIELD_CONFIG_EXTENSIONS_UPDATE_TIME"
-msgid "Time Of The Day to Install Extension Updates On (Hour:Minute)"
-msgstr "Orario di installazione degli aggiornamenti estensioni (Ora:Minuto)"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_FIELD_CONFIG_EXTENSIONS_UPDATE_TIME_HELP"
-msgid "The time expressed in the %s timezone. If updates are found <em>after</em> this time of the day the update installation will take place on the next calendar day. Avoid using the Daylight Savings Time changeover time of the day (usually: between 2am and 4am); otherwise, update scheduling will act in what you perceive to be a “weird” or “wrong” way if an update is found on the day of the Daylight Savings Time changeover. Manually-triggered updates always run immediately, regardless of this setting."
-msgstr "L'orario espresso nel fuso orario %s. Se gli aggiornamenti vengono trovati <em>dopo</em> questo orario del giorno, verranno installati il giorno successivo."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_FIELD_CONFIG_EXTENSIONS_UPDATE_WHEN"
-msgid "When Should Updates Be Installed"
-msgstr "Quando installare gli aggiornamenti"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_OPT_CONFIG_EXTENSIONS_UPDATE_WHEN_IMMEDIATELY"
-msgid "Immediately"
-msgstr "Immediatamente"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_OPT_CONFIG_EXTENSIONS_UPDATE_WHEN_TIME"
-msgid "Time of Day"
-msgstr "Orario del giorno"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_API_TOKENS_PER_USER_MAX"
-msgid "Maximum tokens per user"
-msgstr "Numero massimo di token per utente"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_API_TOKENS_PER_USER_MAX_HELP"
-msgid "The maximum number of enabled, non-expired API tokens a user may hold. User groups can override this on a per-group basis. Set to 0 to deny API access to all users by default (individual groups may still grant access via their own override)."
-msgstr "Il numero massimo di token API abilitati e non scaduti che un utente può possedere. I gruppi utenti possono sovrascrivere questa impostazione."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_LOG_ATTACHMENT_GROUPS"
-msgid "Attach Log File to These Groups"
-msgstr "Allega file di log a questi gruppi"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_LOG_ATTACHMENT_GROUPS_HELP"
-msgid "Select which user groups receive the task log file as an email attachment when a core or extension update fails. Leave empty to send the attachment to all notification recipients."
-msgstr "Selezionare i gruppi utenti che ricevono il file di log dell'attività come allegato email quando un aggiornamento core o estensione fallisce."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_APITOKENS"
-msgid "API Tokens"
-msgstr "Token API"
-
-#, phpformat
-msgctxt "PANOPTICON_TASKTYPE_CORECHECKSUMS"
-msgid "Core File Integrity Check"
-msgstr "Verifica integrità file core"
-
-#, phpformat
-msgctxt "PANOPTICON_TASKTYPE_REGISTRATIONCLEANUP"
-msgid "Clean up expired user registrations"
-msgstr "Pulisci le registrazioni utente scadute"
-
-#, phpformat
-msgctxt "PANOPTICON_TASKTYPE_EXTENSIONINSTALL"
-msgid "Remote Extension Installation"
-msgstr "Installazione remota di estensioni"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIPS"
-msgid "Tips to connect Akeeba Panopticon to Akeeba Backup Professional"
-msgstr "Suggerimenti per collegare Akeeba Panopticon ad Akeeba Backup Professional"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_1"
-msgid "Make sure that you have installed and enabled the Akeeba Backup Professional component, and the Web Services - Akeeba Backup plugin on your site. Akeeba Backup Core <em>is not</em> compatible with Akeeba Panopticon."
-msgstr "Assicurarsi di avere installato e abilitato il componente Akeeba Backup Professional e il plugin Web Services - Akeeba Backup sul sito. Akeeba Backup Core <em>non è</em> compatibile con Akeeba Panopticon."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_1_WP"
-msgid "Make sure that you have installed and enabled the Akeeba Backup Professional plugin on your site. Akeeba Backup Core <em>is not</em> compatible with Akeeba Panopticon."
-msgstr "Assicurarsi di avere installato e abilitato il plugin Akeeba Backup Professional sul sito. Akeeba Backup Core <em>non è</em> compatibile con Akeeba Panopticon."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_2"
-msgid "Log into your site's backend. Go to Components, Akeeba Backup, Control Panel. Click on Options, Front-end Backup and set “Enable JSON API (remote backup)” to Yes. Enter a new “Secret Word”; you can create a new, random, secure secret word at <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Then, click on Save &amp Close in the toolbar."
-msgstr "Accedere al backend del sito. Andare su Componenti, Akeeba Backup, Pannello di controllo. Fare clic su Opzioni, Backup front-end e impostare «Abilita API JSON (backup remoto)» su Sì. Inserire una nuova «Parola segreta»; è possibile creare una parola segreta nuova, casuale e sicura su <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Infine, fare clic su Salva e chiudi nella barra degli strumenti."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_2_WP"
-msgid "Log into your site's backend. Go to Akeeba Backup, System Configuration, Public API and set “Enable JSON API (remote backup)” to Yes. Enter a new “Secret Key”; you can create a new, random, secure key at <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Then, click on Save &amp Close in the toolbar."
-msgstr "Accedere al backend del sito. Andare su Akeeba Backup, Configurazione di sistema, API pubblica e impostare «Abilita API JSON (backup remoto)» su Sì. Inserire una nuova «Chiave segreta»; è possibile creare una chiave nuova, casuale e sicura su <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Infine, fare clic su Salva e chiudi nella barra degli strumenti."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_3"
-msgid "Make sure that no third party extensions (especially security extensions) and/or server configuration settings prevent access to your site\\'s <code>api</code> folder. Also check that the responses from that file are <em>not</em> cached by any third party plugins on your site, your web server, or any CDN / caching proxy which may be configured to be in front of your site."
-msgstr "Assicurarsi che nessuna estensione di terze parti (specialmente le estensioni di sicurezza) e/o impostazione di configurazione del server impedisca l'accesso alla cartella <code>api</code> del sito. Verificare inoltre che le risposte di quel file <em>non</em> siano memorizzate nella cache da plugin di terze parti sul sito, dal web server o da qualsiasi CDN / proxy di caching eventualmente configurato davanti al sito."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_3_WP"
-msgid "Make sure that no third party plugins (especially security plugins) and/or server configuration settings prevent access to your site\\'s <code>wp-admin/admin-ajax.php</code> file. Also check that the responses from that file are <em>not</em> cached by any third party plugins on your site, your web server, or any CDN / caching proxy which may be configured to be in front of your site."
-msgstr "Assicurarsi che nessun plugin di terze parti (specialmente i plugin di sicurezza) e/o impostazione di configurazione del server impedisca l'accesso al file <code>wp-admin/admin-ajax.php</code> del sito. Verificare inoltre che le risposte di quel file <em>non</em> siano memorizzate nella cache da plugin di terze parti sul sito, dal web server o da qualsiasi CDN / proxy di caching eventualmente configurato davanti al sito."
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_HEAD"
-msgid "Core File Integrity"
-msgstr "Integrità file core"
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_NEVER_RUN"
-msgid "No core file integrity check has been run yet."
-msgstr "Non è ancora stata eseguita alcuna verifica dell'integrità dei file core."
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_CLEAN"
-msgid "All core files are intact. Last checked: %s"
-msgstr "Tutti i file core sono intatti. Ultima verifica: %s"
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_MODIFIED"
-msgid "%d modified core file(s) detected. Last checked: %s"
-msgstr "%d file/i core modificati rilevati. Ultima verifica: %s"
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_DETAILS"
-msgid "View Modified Files"
-msgstr "Visualizza file modificati"
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_RUN"
-msgid "Run Check"
-msgstr "Esegui verifica"
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_SCHEDULE"
-msgid "Schedule"
-msgstr "Pianifica"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_HEAD"
-msgid "The WordPress JSON API application is blocked (HTTP error 403)"
-msgstr "L'applicazione WordPress JSON API è bloccata (errore HTTP 403)"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK1"
-msgid "Does your host, or your server configuration file (e.g. <code>.htaccess</code>), block access to the WordPress API Application endpoint (<span class=\\\"font-monospace\\\">%s</span>) altogether?"
-msgstr "L'host o il file di configurazione del server (ad es. <code>.htaccess</code>) blocca completamente l'accesso all'endpoint dell'applicazione WordPress API (<span class=\"font-monospace\">%s</span>)?"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK2"
-msgid "Does your host have a server–side protection solution (such as Apache\\'s mod_security2) which might be blocking the WordPress API Application endpoint (<span class=\\\"font-monospace\\\">%s</span>), your API token (<span class=\\\"font-monospace\\\">%s</span>), or the User-Agent of Panopticon (<span class=\\\"font-monospace\\\">panopticon/%s</span>)?"
-msgstr "L'host dispone di una soluzione di protezione lato server (come mod_security2 di Apache) che potrebbe bloccare l'endpoint dell'applicazione API di WordPress (<span class=\"font-monospace\">%s</span>), il token API (<span class=\"font-monospace\">%s</span>) o lo User-Agent di Panopticon (<span class=\"font-monospace\">panopticon/%s</span>)?"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK3"
-msgid "Do you have a security, SEO, or other similar plugin which may be blocking the above?"
-msgstr "È presente un plugin di sicurezza, SEO o simile che potrebbe bloccare quanto sopra?"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_DIRTYOUTPUTWP_HEAD"
-msgid "The WordPress JSON API Application response includes non-API output"
-msgstr "La risposta dell'applicazione WordPress JSON API contiene output non API"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_DIRTYOUTPUTWP_BLAH1"
-msgid "The response from the API is preceded and / or followed by other text content such as PHP messages (e.g. deprecation notices, warnings, or fatal errors), or output from third party plugins. As a result, the API response cannot be decoded, meaning that Panopticon cannot understand your site\\'s response."
-msgstr "La risposta dell'API è preceduta e/o seguita da altro contenuto testuale, come messaggi PHP (ad es. avvisi di deprecazione, warning o errori fatali) o output di plugin di terze parti. Di conseguenza, la risposta API non può essere decodificata e Panopticon non è in grado di comprendere la risposta del sito."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_DIRTYOUTPUTWP_BLAH2"
-msgid "Make sure PHP on your server is configured with <code>display_errors</code> disabled, and that you have not enabled <code>WP_DEBUG</code> in your site\\'s <code>wp-config.php</code> file. This prevents PHP from printing messages which pollute the API response."
-msgstr "Assicurarsi che PHP sul server sia configurato con <code>display_errors</code> disabilitato e di non aver abilitato <code>WP_DEBUG</code> nel file <code>wp-config.php</code> del sito. Questo impedisce a PHP di stampare messaggi che inquinano la risposta dell'API."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_DIRTYOUTPUTWP_BLAH3"
-msgid "If this is not enough, it is possible that a third party plugin is causing an error in the API application. Check if there are any third party plugins, including any must-use plugins (<code>mu-plugins</code>), which may be accidentally breaking the API plugin and contact their author."
-msgstr "Se ciò non basta, è possibile che un plugin di terze parti stia causando un errore nell'applicazione API. Verificare se ci sono plugin di terze parti, inclusi eventuali plugin must-use (<code>mu-plugins</code>), che potrebbero compromettere accidentalmente il plugin API, e contattarne l'autore."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPNOTJSON_HEAD"
-msgid "The WordPress JSON API application responded with non-JSON data"
-msgstr "L'applicazione WordPress JSON API ha risposto con dati non JSON"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPNOTJSON_BLAH1"
-msgid "The WordPress JSON API application is supposed to respond with JSON data. Your server returned non-JSON data. This means that something is broken on your site."
-msgstr "L'applicazione WordPress JSON API dovrebbe rispondere con dati JSON. Il server ha restituito dati non JSON. Questo di solito indica un problema di configurazione del server o un conflitto con un plugin."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPNOTJSON_BLAH2"
-msgid "Please make sure that there is no .htaccess code, third party plugins, or custom code (including in your theme\\'s <code>functions.php</code> file) which block or otherwise limit WordPress\\' JSON API – either at all, or for unauthenticated (guest) access."
-msgstr "Assicurarsi che non vi siano codice .htaccess, plugin di terze parti o codice personalizzato (incluso quello nel file <code>functions.php</code> del tema) che blocchino o limitino in altro modo l'API JSON di WordPress, del tutto oppure per l'accesso non autenticato (ospite)."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_HTTPERROR_HEAD"
-msgid "The WordPress JSON API Application responded with an unexpected HTTP status code (%s)"
-msgstr "L'applicazione WordPress JSON API ha risposto con un codice di stato HTTP inatteso (%s)"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_HTTPERROR_5XX"
-msgid "The HTTP status code %s means there has been a server error. Check if there are any third party plugins which may be accidentally breaking the WordPress JSON API application and contact their author."
-msgstr "Il codice di stato HTTP %s indica un errore del server. Verificare se vi sono plugin di terze parti o configurazioni del server che causano errori."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_HTTPERROR_400"
-msgid "The HTTP status code 400 usually means that your site can only be accessed by a limited number of domain names; the one you tried using (<span class=\\\"font-monospace\\\">%s</span>) may not be one of them. Please contact your host if you are unsure why you are receiving this message."
-msgstr "Il codice di stato HTTP 400 indica solitamente che il sito è accessibile solo da un numero limitato di nomi di dominio; quello che si è tentato di usare (<span class=\"font-monospace\">%s</span>) potrebbe non essere tra questi. Contattare l'host se non è chiaro il motivo per cui si riceve questo messaggio."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_401_HEAD"
-msgid "WordPress believes that your API Token is incorrect, corrupt, or otherwise cannot log you in."
-msgstr "WordPress ritiene che il token API sia errato, corrotto o non possa autenticarsi."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_401_BLAH1"
-msgid "Make sure that the API Token you are using is up-to-date, and that you have not accidentally truncated it, or copied any whitespace around it."
-msgstr "Assicurarsi che il token API in uso sia aggiornato e che non sia stato accidentalmente troncato o modificato."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_401_BLAH2"
-msgid "Make sure that the plugin “Akeeba Panopticon Connector for WordPress” is enabled on your site."
-msgstr "Assicurarsi che il plugin \"Akeeba Panopticon Connector for WordPress\" sia abilitato sul sito."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_401_BLAH3"
-msgid "It is also possible that something on your server, or a plugin on your site, is corrupting the API Token as it is transmitted to your site."
-msgstr "È anche possibile che qualcosa sul server o un plugin stia corrompendo il token API. Provare a rigenerare il token."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_401_BLAH4"
-msgid "Please check your installed plugins. Kindly note that no, Admin Tools Professional for WordPress <em>does not</em> interfere with the Panopticon API Token. If this does not help please contact your host."
-msgstr "Verificare i plugin installati. Si noti che Admin Tools Professional per WordPress <em>non</em> blocca le richieste API di Panopticon se configurato correttamente."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_HUH_WPGENERIC"
-msgid "Most likely a plugin on your server modified the request we sent, resulting in an error. Please check your installed plugins."
-msgstr "Molto probabilmente un plugin sul server ha modificato la richiesta inviata, causando un errore. Verificare i plugin installati e la configurazione del server."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPITOKEN_HEAD"
-msgid "Your site believes that your API Token is incorrect, corrupt, or otherwise cannot log you in."
-msgstr "Il sito ritiene che il token API sia errato, corrotto o non possa autenticarsi."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPITOKEN_BLAH1"
-msgid "Make sure that the API Token you are using is up-to-date, and that you have not accidentally truncated it, or copied any whitespace around it."
-msgstr "Assicurarsi che il token API in uso sia aggiornato e che non sia stato accidentalmente troncato o modificato."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPITOKEN_BLAH2"
-msgid "Make sure that the plugin “Akeeba Panopticon Connector for WordPress” is enabled on your site."
-msgstr "Assicurarsi che il plugin \"Akeeba Panopticon Connector for WordPress\" sia abilitato sul sito."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPITOKEN_BLAH3"
-msgid "It is also possible that something on your server, or a plugin on your site, is corrupting the API Token as it is transmitted to your site."
-msgstr "È anche possibile che qualcosa sul server o un plugin stia corrompendo il token API. Provare a rigenerare il token."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPITOKEN_BLAH4"
-msgid "Please check your installed plugins. Kindly note that no, Admin Tools Professional for WordPress <em>does not</em> interfere with the Panopticon API Token. If this does not help please contact your host."
-msgstr "Verificare i plugin installati. Si noti che Admin Tools Professional per WordPress <em>non</em> blocca le richieste API di Panopticon se configurato correttamente."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH2"
-msgid "Please consult the <a href=\\\"https://curl.se/libcurl/c/libcurl-errors.html\\\" target=\\\"_blank\\\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your site is on - which requires contacting the respective host to help you address."
-msgstr "Consultare la <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">documentazione sugli errori di cURL</a> per ulteriori informazioni sul codice di errore specifico."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH3"
-msgid "In rare circumstances the problem may be caused by a third party plugin –especially security, cache, and SEO plugins– or an external CDN, proxy, or firewall which may modify or redirect the API request, even if they are not supposed to do so."
-msgstr "In rari casi il problema potrebbe essere causato da un plugin di terze parti, in particolare plugin di sicurezza, cache o di ottimizzazione."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPCONNECTOR_HEAD"
-msgid "The Akeeba Panopticon Connector for WordPress plugin is not enabled on your site"
-msgstr "Il plugin Akeeba Panopticon Connector for WordPress non è abilitato sul sito"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPCONNECTOR_BLAH"
-msgid "Your WordPress site needs to have the Akeeba Panopticon Connector for WordPress plugin installed and enabled for Akeeba Panopticon to work with it."
-msgstr "Il sito WordPress deve avere il plugin Akeeba Panopticon Connector for WordPress installato e abilitato per funzionare con Panopticon."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPCONNECTOR_CHECK"
-msgid "Please check the following:"
-msgstr "Verificare quanto segue:"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPCONNECTOR_CHECK1"
-msgid "Have you installed the Akeeba Panopticon Connector for WordPress plugin on your site?"
-msgstr "È stato installato il plugin Akeeba Panopticon Connector for WordPress sul sito?"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPCONNECTOR_CHECK2"
-msgid "Go to wp-admin, Plugins. Is the “Akeeba Panopticon Connector for WordPress” plugin installed <em>and</em> activated?"
-msgstr "Accedere a wp-admin, Plugin. Il plugin \"Akeeba Panopticon Connector for WordPress\" è installato <em>e</em> abilitato?"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_HEAD"
-msgid "Cannot communicate with the “System - Panopticon Connector for Joomla 3” plugin on your site"
-msgstr "Impossibile comunicare con il plugin \"System - Panopticon Connector for Joomla 3\" sul sito"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_HEAD"
-msgid "Cannot communicate with the “Akeeba Panopticon Connector for WordPress” plugin on your site"
-msgstr "Impossibile comunicare con il plugin \"Akeeba Panopticon Connector for WordPress\" sul sito"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_BLAH1"
-msgid "Panopticon uses its own plugin, “Akeeba Panopticon Connector for WordPress”, to provide the necessary API through WordPress\\' JSON services API (<code>wp-json</code>)."
-msgstr "Panopticon utilizza un proprio plugin, «Akeeba Panopticon Connector for WordPress», per fornire l'API necessaria tramite l'API dei servizi JSON di WordPress (<code>wp-json</code>)."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_BLAH2"
-msgid "Please go to your site\\'s wp-admin backend and click on Plugins. Search for the “Akeeba Panopticon Connector for WordPress” plugin and enable it."
-msgstr "Accedere al backend wp-admin del sito e cliccare su Plugin. Cercare il \"Akeeba Panopticon Connector for WordPress\" e assicurarsi che sia installato e abilitato."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_REGISTRATION"
-msgid "User Registration"
-msgstr "Registrazione utenti"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_PASSKEY"
-msgid "Passkey login"
-msgstr "Accesso con passkey"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_PWRESET"
-msgid "Self-service Password Reset"
-msgstr "Reimpostazione password self-service"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_ACCURATE_PHP_CLI"
-msgid "Accurate PHP-CLI path"
-msgstr "Percorso accurato PHP-CLI"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_ACCURATE_PHP_CLI_HELP"
-msgid "Enable to have Akeeba Panopticon try to detect the accurate PHP-CLI path on your server. Disable if your server does not allow you to do that, locking your IP address out of your site for several minutes to hours when this happens (for example IONOS)."
-msgstr "Se abilitato, Akeeba Panopticon tenterà di rilevare il percorso accurato di PHP-CLI sul server. Disabilitare se si verificano problemi con l'esecuzione di attività."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN"
-msgid "Login with passkey"
-msgstr "Accesso con passkey"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_NO_MFA"
-msgid "Bypass MFA when using a passkey"
-msgstr "Ignora MFA quando si usa una passkey"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_NO_PASSWORD"
-msgid "Disable password login when login with passkey is set up"
-msgstr "Disabilita accesso con password quando è configurato l'accesso con passkey"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_NO_PASSWORD_OPT_USER"
-msgid "Let the user decide"
-msgstr "Lascia decidere all'utente"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_FORCE_GROUPS"
-msgid "Force passkey login for these groups"
-msgstr "Forza accesso con passkey per questi gruppi"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_FORCE_SUPERUSER"
-msgid "Force passkey login for Superusers"
-msgstr "Forza accesso con passkey per i Super Utenti"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_FORCE_ADMIN"
-msgid "Force passkey login for Administrators"
-msgstr "Forza accesso con passkey per gli Amministratori"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET"
-msgid "Allow self-service password reset"
-msgstr "Consenti reimpostazione password self-service"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_MINTIME"
-msgid "Minimum time between password reset requests (seconds)"
-msgstr "Tempo minimo tra le richieste di reimpostazione password (secondi)"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_MAXFAILS"
-msgid "Maximum failed password reset attempts"
-msgstr "Numero massimo di tentativi falliti di reimpostazione password"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_MFA"
-msgid "Password reset removes MFA"
-msgstr "La reimpostazione della password rimuove MFA"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_COMMON_SECURITY_NOTE"
-msgid "<em>Caution</em>: Enabling this option will reduce the security of your installation."
-msgstr "<em>Attenzione</em>: Abilitare questa opzione ridurrà la sicurezza dell'installazione."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_PASSKEYS"
-msgid "Password reset removes passkeys"
-msgstr "La reimpostazione della password rimuove le passkey"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_SUPERUSER"
-msgid "Password reset allowed for Superusers"
-msgstr "Reimpostazione password consentita per i Super Utenti"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_ADMIN"
-msgid "Password reset allowed for Administrators"
-msgstr "Reimpostazione password consentita per gli Amministratori"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_GROUPS"
-msgid "Password reset allowed for these groups"
-msgstr "Reimpostazione password consentita per questi gruppi"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_GROUPS_HELP"
-msgid "Leaving empty will allow users in any user group to reset their password. Superuser and administrator restrictions take precedence over this option."
-msgstr "Lasciare vuoto per consentire agli utenti di qualsiasi gruppo di reimpostare la propria password. Le impostazioni per Super Utente e Amministratore sovrascrivono questa opzione."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_USER_REGISTRATION"
-msgid "User registration"
-msgstr "Registrazione utenti"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_USER_REGISTRATION_HELP"
-msgid "Controls whether new users can create their own accounts. In \\'Admin approval\\' mode, an administrator must approve new accounts. In \\'Self-approval\\' mode, users activate their account via an email link."
-msgstr "Controlla se i nuovi utenti possono creare i propri account. In modalità 'Approvazione amministratore', un amministratore deve approvare manualmente ogni nuova registrazione. In modalità 'Auto-approvazione', l'utente deve solo attivare l'account tramite un link email."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_OPT_REGISTRATION_DISABLED"
-msgid "Disabled"
-msgstr "Disabilitata"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_OPT_REGISTRATION_ADMIN"
-msgid "Admin approval"
-msgstr "Approvazione amministratore"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_OPT_REGISTRATION_SELF"
-msgid "Self-approval (email activation)"
-msgstr "Auto-approvazione (attivazione email)"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_REGISTRATION_ALLOWED_DOMAINS"
-msgid "Allowed email domains"
-msgstr "Domini email consentiti"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_REGISTRATION_ALLOWED_DOMAINS_HELP"
-msgid "Only email addresses from these domains will be allowed to register. Separate with commas or newlines. Leave empty to allow all domains."
-msgstr "Saranno consentite alla registrazione solo le email di questi domini. Separare con virgole o a capo riga."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_REGISTRATION_DISALLOWED_DOMAINS"
-msgid "Disallowed email domains"
-msgstr "Domini email non consentiti"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_REGISTRATION_DISALLOWED_DOMAINS_HELP"
-msgid "Email addresses from these domains will be blocked from registering. Separate with commas or newlines. Useful for blocking disposable email services."
-msgstr "Le email di questi domini saranno bloccate dalla registrazione. Separare con virgole o a capo riga."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_REGISTRATION_DEFAULT_GROUP"
-msgid "Default group"
-msgstr "Gruppo predefinito"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_REGISTRATION_DEFAULT_GROUP_HELP"
-msgid "New registered users will be automatically added to this group."
-msgstr "I nuovi utenti registrati verranno automaticamente aggiunti a questo gruppo."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_OPT_REGISTRATION_NO_GROUP"
-msgid "— None —"
-msgstr "— Nessuno —"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_REGISTRATION_BLOCK_USERNAMES"
-msgid "Block common usernames"
-msgstr "Blocca nomi utente comuni"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_REGISTRATION_BLOCK_USERNAMES_HELP"
-msgid "When enabled, a hardcoded list of commonly abused usernames (admin, root, test, etc.) will be blocked during registration."
-msgstr "Se abilitato, un elenco predefinito di nomi utente comunemente abusati (admin, root, test, ecc.) verrà bloccato durante la registrazione."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_REGISTRATION_CUSTOM_BLOCKED_USERNAMES"
-msgid "Custom blocked usernames"
-msgstr "Nomi utente bloccati personalizzati"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_REGISTRATION_CUSTOM_BLOCKED_USERNAMES_HELP"
-msgid "Additional usernames to block during registration. Separate with commas or newlines."
-msgstr "Nomi utente aggiuntivi da bloccare durante la registrazione. Separare con virgole o a capo riga."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_REGISTRATION_ACTIVATION_DAYS"
-msgid "Activation period"
-msgstr "Periodo di attivazione"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_REGISTRATION_ACTIVATION_TRIES"
-msgid "Maximum activation attempts"
-msgstr "Numero massimo di tentativi di attivazione"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CAPTCHA_PROVIDER"
-msgid "CAPTCHA provider"
-msgstr "Provider CAPTCHA"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CAPTCHA_PROVIDER_HELP"
-msgid "The CAPTCHA provider to use on the registration form to prevent automated registrations."
-msgstr "Il provider CAPTCHA da utilizzare nel modulo di registrazione per prevenire registrazioni automatizzate."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_OPT_CAPTCHA_ALTCHA"
-msgid "ALTCHA (self-hosted proof-of-work)"
-msgstr "ALTCHA (proof-of-work self-hosted)"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_OPT_CAPTCHA_RECAPTCHA_INVISIBLE"
-msgid "reCAPTCHA Invisible (Google)"
-msgstr "reCAPTCHA Invisible (Google)"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_OPT_CAPTCHA_HCAPTCHA"
-msgid "hCaptcha"
-msgstr "hCaptcha"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_OPT_CAPTCHA_NONE"
-msgid "None"
-msgstr "Nessuno"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CAPTCHA_RECAPTCHA_SITE_KEY"
-msgid "reCAPTCHA Site Key"
-msgstr "Chiave sito reCAPTCHA"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CAPTCHA_RECAPTCHA_SITE_KEY_HELP"
-msgid "Enter the site key from your Google reCAPTCHA admin console. You need an Invisible reCAPTCHA v2 key."
-msgstr "Inserire la chiave sito dalla console di amministrazione di Google reCAPTCHA. È necessaria una chiave reCAPTCHA v2 Invisible."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CAPTCHA_RECAPTCHA_SECRET_KEY"
-msgid "reCAPTCHA Secret Key"
-msgstr "Chiave segreta reCAPTCHA"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CAPTCHA_RECAPTCHA_SECRET_KEY_HELP"
-msgid "Enter the secret key from your Google reCAPTCHA admin console."
-msgstr "Inserire la chiave segreta dalla console di amministrazione di Google reCAPTCHA."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CAPTCHA_HCAPTCHA_SITE_KEY"
-msgid "hCaptcha Site Key"
-msgstr "Chiave sito hCaptcha"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CAPTCHA_HCAPTCHA_SITE_KEY_HELP"
-msgid "Enter the site key from your hCaptcha dashboard."
-msgstr "Inserire la chiave sito dalla dashboard di hCaptcha."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CAPTCHA_HCAPTCHA_SECRET_KEY"
-msgid "hCaptcha Secret Key"
-msgstr "Chiave segreta hCaptcha"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CAPTCHA_HCAPTCHA_SECRET_KEY_HELP"
-msgid "Enter the secret key from your hCaptcha dashboard."
-msgstr "Inserire la chiave segreta dalla dashboard di hCaptcha."
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGIN_UPDATE_FOUND"
-msgid "WordPress Plugin/Theme Update: Update Found"
-msgstr "Aggiornamento Plugin/Tema WordPress: Aggiornamento trovato"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGINS_UPDATE_DONE"
-msgid "WordPress Plugin/Theme Update: Autoupdate Results"
-msgstr "Aggiornamento Plugin/Tema WordPress: Risultati aggiornamento automatico"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_CORE_CHECKSUMS_FOUND"
-msgid "Core File Integrity: Modified Files Found"
-msgstr "Integrità file core: File modificati trovati"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PWRESET"
-msgid "Password Reset"
-msgstr "Reimpostazione password"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_REGISTRATION_PENDING_ADMIN"
-msgid "Registration: Pending Admin Approval"
-msgstr "Registrazione: In attesa di approvazione amministratore"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_REGISTRATION_NOTIFY_ADMIN"
-msgid "Registration: Admin Notification"
-msgstr "Registrazione: Notifica all'amministratore"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_REGISTRATION_ACTIVATE"
-msgid "Registration: Activation Required"
-msgstr "Registrazione: Attivazione richiesta"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_REGISTRATION_APPROVED"
-msgid "Registration: Account Approved"
-msgstr "Registrazione: Account approvato"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_REGISTRATION_EXPIRED"
-msgid "Registration: Account Expired"
-msgstr "Registrazione: Account scaduto"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_INSTALL_SUMMARY"
-msgid "Remote Extension Installation: Summary"
-msgstr "Installazione remota estensioni: Riepilogo"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_ERR_PASSWORD_BANNED"
-msgid "The password you entered is in a list of commonly used passwords. Please choose a different password."
-msgstr "La password inserita è in un elenco di password comunemente usate. Scegliere una password diversa."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_ERR_PASSWORD_TOOSHORT"
-msgid "The password is too short. Please use at least 12 characters."
-msgstr "La password è troppo corta. Utilizzare almeno 12 caratteri."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_ERR_PASSWORD_WEAK"
-msgid "The password is too easy to guess. Please use a more complex password with a mix of letters, numbers, and symbols."
-msgstr "La password è troppo facile da indovinare. Utilizzare una password più complessa con un mix di lettere, numeri e simboli."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_FIELD_NAME"
-msgid "Full Name"
-msgstr "Nome completo"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD2"
-msgid "Confirm Password"
-msgstr "Conferma password"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSKEY_LOGIN_NO_PASSWORD"
-msgid "Disable password login when passkeys are available"
-msgstr "Disabilita accesso con password quando le passkey sono disponibili"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_PWRESET_PROMPT"
-msgid "Forgot your password?"
-msgstr "Password dimenticata?"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_PWRESET_HEAD"
-msgid "Request Password Reset"
-msgstr "Richiedi reimpostazione password"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_PWRESET_INFO"
-msgid "Enter your username and email address in the form below. An email will be sent to you with instructions to reset your password."
-msgstr "Inserire il nome utente e l'indirizzo email nel modulo sottostante. Verrà inviata un'email con le istruzioni per reimpostare la password."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_PWRESET_SUBMIT_BUTTON"
-msgid "Request password reset"
-msgstr "Richiedi reimpostazione password"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_PWRESET_SENT"
-msgid "Your password reset request has been submitted."
-msgstr "La richiesta di reimpostazione della password è stata inviata."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_PWRESET_RESET"
-msgid "Your password has been reset. You can now log in."
-msgstr "La password è stata reimpostata. È ora possibile accedere."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_PWRESET_NOT_RESET"
-msgid "Your password has not been reset."
-msgstr "La password non è stata reimpostata."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_ERR_PWRESET_DISABLED"
-msgid "Password reset requests are not allowed."
-msgstr "Le richieste di reimpostazione della password non sono consentite."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_CONFIRMRESET_HEAD"
-msgid "Confirm Password Reset"
-msgstr "Conferma reimpostazione password"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_CONFIRMRESET_TOKEN"
-msgid "Token"
-msgstr "Token"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_CONFIRMRESET_PASSWORD"
-msgid "New Password"
-msgstr "Nuova password"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_CONFIRMRESET_SUBMIT_BUTTON"
-msgid "Reset Password"
-msgstr "Reimposta password"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_REGISTER_PROMPT"
-msgid "Create an account"
-msgstr "Crea un account"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_REGISTER_HEAD"
-msgid "Register New Account"
-msgstr "Registra nuovo account"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_REGISTER_INFO"
-msgid "Fill in the form below to create a new account."
-msgstr "Compilare il modulo sottostante per creare un nuovo account."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_REGISTER_SUBMIT_BUTTON"
-msgid "Register"
-msgstr "Registra"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_REGISTER_SUCCESS_ADMIN"
-msgid "Your account has been created and is pending administrator approval. You will receive an email when your account is approved."
-msgstr "L'account è stato creato ed è in attesa di approvazione da parte dell'amministratore. Verrà inviata un'email quando l'account sarà approvato."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_REGISTER_SUCCESS_SELF"
-msgid "Your account has been created. Please check your email for the activation link."
-msgstr "L'account è stato creato. Controllare l'email per il link di attivazione."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_BACK_TO_LOGIN"
-msgid "Back to login"
-msgstr "Torna al login"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_ERR_REGISTRATION_DISABLED"
-msgid "User registration is currently disabled."
-msgstr "La registrazione degli utenti è attualmente disabilitata."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_ERR_FORBIDDEN_USERNAME"
-msgid "This username is not allowed. Please choose a different username."
-msgstr "Questo nome utente non è consentito. Scegliere un nome utente diverso."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_ERR_EMAIL_EXISTS"
-msgid "An account with this email address already exists."
-msgstr "Esiste già un account con questo indirizzo email."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_ERR_EMAIL_DOMAIN_NOT_ALLOWED"
-msgid "Registration is not allowed for this email domain."
-msgstr "La registrazione non è consentita per questo dominio email."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_ERR_CAPTCHA_FAILED"
-msgid "CAPTCHA verification failed. Please try again."
-msgstr "Verifica CAPTCHA fallita. Riprovare."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_ACTIVATE_HEAD"
-msgid "Activate Your Account"
-msgstr "Attiva il tuo account"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_ACTIVATE_INFO"
-msgid "Enter your username, password, and the activation token from your email to activate your account."
-msgstr "Inserire il nome utente, la password e il token di attivazione ricevuto via email per attivare l'account."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_ACTIVATE_TOKEN"
-msgid "Activation Token"
-msgstr "Token di attivazione"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_ACTIVATE_SUBMIT_BUTTON"
-msgid "Activate Account"
-msgstr "Attiva account"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_ACTIVATE_SUCCESS"
-msgid "Your account has been activated. You can now log in."
-msgstr "L'account è stato attivato. È ora possibile accedere."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_ACTIVATE_FAILED"
-msgid "Activation failed. Please check your username, password, and token."
-msgstr "Attivazione fallita. Verificare nome utente, password e token."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_ACTIVATE_EXPIRED"
-msgid "Your registration has expired. Please register again."
-msgstr "La registrazione è scaduta. Registrarsi nuovamente."
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_TITLE"
-msgid "Core File Integrity Check Schedules"
-msgstr "Pianificazioni verifica integrità file core"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_TITLE_NEW"
-msgid "New Checksum Check Schedule"
-msgstr "Nuova pianificazione verifica checksum"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_TITLE_EDIT"
-msgid "Edit a Checksum Check Schedule"
-msgstr "Modifica pianificazione verifica checksum"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_TABLE_COMMENT"
-msgid "List of core file integrity check task schedules"
-msgstr "Elenco delle pianificazioni delle attività di verifica integrità file core"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_MINUTES"
-msgid "Minutes"
-msgstr "Minuti"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_MINUTES_HELP"
-msgid "Number <code>0</code> to <code>59</code>, contiguous range e.g. <code>5-15</code>, comma–separated list of values e.g. <code>1,15,30,45</code>, every minute as <code>*</code>, every X minutes using slash e.g. <code>*/5</code> (every 5 minutes)."
-msgstr "Numero da <code>0</code> a <code>59</code>, intervallo contiguo ad es. <code>5-15</code>, elenco di valori separati da virgola ad es. <code>1,15,30,45</code>, ogni minuto come <code>*</code>, ogni X minuti con la barra ad es. <code>*/5</code> (ogni 5 minuti)."
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_HOURS"
-msgid "Hours"
-msgstr "Ore"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_HOURS_HELP"
-msgid "Number <code>0</code> to <code>23</code> (0–11 is a.m., 12–23 is p.m.), contiguous range e.g. <code>5-15</code>, comma–separated list of values e.g. <code>0,6,12,18</code>, every hour as <code>*</code>, every X hours using slash e.g. <code>*/2</code> (every 2 hours)."
-msgstr "Numero da <code>0</code> a <code>23</code> (0–11 è a.m., 12–23 è p.m.), intervallo contiguo ad es. <code>5-15</code>, elenco di valori separati da virgola ad es. <code>0,6,12,18</code>, ogni ora come <code>*</code>, ogni X ore con la barra ad es. <code>*/2</code> (ogni 2 ore)."
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_DOM"
-msgid "Day of the Month"
-msgstr "Giorno del mese"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_DOM_HELP"
-msgid "Number <code>1</code> to <code>31</code>, contiguous range e.g. <code>5-15</code>, comma–separated list of values e.g. <code>1,15</code>, every day as <code>*</code>, every X days using slash e.g. <code>*/2</code> (every 2 days)."
-msgstr "Numero da <code>1</code> a <code>31</code>, intervallo contiguo ad es. <code>5-15</code>, elenco di valori separati da virgola ad es. <code>1,15</code>, ogni giorno come <code>*</code>, ogni X giorni con la barra ad es. <code>*/2</code> (ogni 2 giorni)."
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_MONTH"
-msgid "Month"
-msgstr "Mese"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_MONTH_HELP"
-msgid "Number <code>1</code> to <code>12</code>, contiguous range e.g. <code>1-6</code>, comma–separated list of values e.g. <code>1,4,7,10</code>, every month as <code>*</code>, every X months using slash e.g. <code>*/3</code> (every 3 months)."
-msgstr "Numero da <code>1</code> a <code>12</code>, intervallo contiguo ad es. <code>1-6</code>, elenco di valori separati da virgola ad es. <code>1,4,7,10</code>, ogni mese come <code>*</code>, ogni X mesi con la barra ad es. <code>*/3</code> (ogni 3 mesi)."
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_DOW"
-msgid "Day of the Week"
-msgstr "Giorno della settimana"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_DOW_HELP"
-msgid "Number <code>0</code> to <code>7</code> (0 or 7 is Sunday), contiguous range e.g. <code>1-5</code>, comma–separated list of values e.g. <code>1,3,5</code>, every day as <code>*</code>."
-msgstr "Numero da <code>0</code> a <code>7</code> (0 o 7 è domenica), intervallo contiguo ad es. <code>1-5</code>, elenco di valori separati da virgola ad es. <code>1,3,5</code>, ogni giorno come <code>*</code>."
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_FIELD_RUN_ONCE"
-msgid "Repetition"
-msgstr "Ripetizione"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_FIELD_RUN_ONCE_NONE"
-msgid "Repeat according to schedule"
-msgstr "Ripeti secondo pianificazione"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_FIELD_RUN_ONCE_DISABLE"
-msgid "Run once, then disable this check schedule"
-msgstr "Esegui una volta, poi disabilita questa pianificazione"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_FIELD_RUN_ONCE_DELETE"
-msgid "⚠️ Run once, then DELETE this check schedule"
-msgstr "⚠️ Esegui una volta, poi ELIMINA questa pianificazione"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_TIMEZONE_NOTICE"
-msgid "The check schedule is a <a href=\\'%s\\' target=\\'_blank\\'>CRON expression</a>. It uses the %s time zone."
-msgstr "La pianificazione della verifica è un'<a href='%s' target='_blank'>espressione CRON</a>. Usa il fuso orario %s."
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_ERR_CANNOT_EDIT_MANUAL"
-msgid "You cannot edit manual check schedules."
-msgstr "Non è possibile modificare le pianificazioni di verifica manuali."
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_MANUAL_SCAN"
-msgid "Manual Check"
-msgstr "Verifica manuale"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_SELECT_MANUAL"
-msgid "– Manual –"
-msgstr "– Manuale –"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_MANUAL_NO"
-msgid "Scheduled"
-msgstr "Pianificato"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_MANUAL_YES"
-msgid "Manual"
-msgstr "Manuale"
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_VIEW_MANUAL"
-msgid "List Manual Checks"
-msgstr "Elenca verifiche manuali"
-
-#, phpformat
-msgctxt "PANOPTICON_CORECHECKSUMS_TITLE"
-msgid "Core File Integrity Check Results"
-msgstr "Risultati verifica integrità file core"
-
-#, phpformat
-msgctxt "PANOPTICON_CORECHECKSUMS_LBL_LAST_CHECK"
-msgid "Last check: %s"
-msgstr "Ultima verifica: %s"
-
-#, phpformat
-msgctxt "PANOPTICON_CORECHECKSUMS_LBL_ALL_CLEAN"
-msgid "All core files are intact. No modifications detected."
-msgstr "Tutti i file core sono intatti. Nessuna modifica rilevata."
-
-#, phpformat
-msgctxt "PANOPTICON_CORECHECKSUMS_LBL_FOUND_MODIFIED"
-msgid "%d modified core file(s) detected"
-msgstr "%d file/i core modificati rilevati"
-
-#, phpformat
-msgctxt "PANOPTICON_CORECHECKSUMS_LBL_FILE_PATH"
-msgid "File Path"
-msgstr "Percorso file"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_TITLE"
-msgid "Install Extension"
-msgstr "Installa estensione"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_WARNING_HEAD"
-msgid "Danger Zone"
-msgstr "Zona di pericolo"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_WARNING_BODY"
-msgid "Installing extensions remotely is a powerful and potentially dangerous operation. Installing an incompatible or malicious extension can break your site, cause data loss, or introduce security vulnerabilities. Only install extensions you trust, and always have a recent backup before proceeding."
-msgstr "L'installazione remota di estensioni è un'operazione potente e potenzialmente pericolosa. L'installazione di un'estensione incompatibile o mal configurata può rendere inaccessibile il sito."
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_STEP_SELECT"
-msgid "Step 1: Select Sites"
-msgstr "Passo 1: Seleziona siti"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_STEP_REVIEW"
-msgid "Step 2: Review & Install"
-msgstr "Passo 2: Rivedi e installa"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_SELECT_SITE"
-msgid "Select site \\\"%s\\\""
-msgstr "Seleziona sito \"%s\""
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_CONTINUE"
-msgid "Continue to Review"
-msgstr "Continua alla revisione"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_GOBACK"
-msgid "Go back to site selection"
-msgstr "Torna alla selezione del sito"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_INSTALL"
-msgid "Install Extension"
-msgstr "Installa estensione"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_SITE_NAME"
-msgid "Site Name"
-msgstr "Nome sito"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_CMS_TYPE"
-msgid "CMS"
-msgstr "CMS"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_CMS_VERSION"
-msgid "CMS Version"
-msgstr "Versione CMS"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_PHP_VERSION"
-msgid "PHP Version"
-msgstr "Versione PHP"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_SITE_SELECT"
-msgid "– Site –"
-msgstr "– Sito –"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_CMSTYPE_SELECT"
-msgid "– CMS Type –"
-msgstr "– Tipo CMS –"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_CMSVERSION_SELECT"
-msgid "– CMS Version –"
-msgstr "– Versione CMS –"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_PHPVERSION_SELECT"
-msgid "– PHP Version –"
-msgstr "– Versione PHP –"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_EXT_UPDATES"
-msgid "Extension Updates"
-msgstr "Aggiornamenti estensioni"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_EXT_UPDATES_SELECT"
-msgid "– Update Status –"
-msgstr "– Stato aggiornamento –"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_EXT_UPDATES_YES"
-msgid "Out of Date"
-msgstr "Non aggiornato"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_EXT_UPDATES_NO"
-msgid "Up to Date"
-msgstr "Aggiornato"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_EXT_NAME"
-msgid "Extension Name"
-msgstr "Nome estensione"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_EXT_NAME_SELECT"
-msgid "– Extension Name –"
-msgstr "– Nome estensione –"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_EXT_AUTHOR"
-msgid "Extension Author"
-msgstr "Autore estensione"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_EXT_AUTHOR_SELECT"
-msgid "– Author –"
-msgstr "– Autore –"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_EXT_AUTHOR_URL"
-msgid "Author URL"
-msgstr "URL autore"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_EXT_AUTHOR_URL_SELECT"
-msgid "– Author URL –"
-msgstr "– URL autore –"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_URL"
-msgid "Extension Download URL"
-msgstr "URL download estensione"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_URL_HELP"
-msgid "The direct download URL for the extension package (ZIP file). The remote site will download it directly from this URL."
-msgstr "L'URL di download diretto per il pacchetto dell'estensione (file ZIP). Il sito remoto lo scaricherà direttamente da questo URL."
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_FILE"
-msgid "Extension Package File"
-msgstr "File pacchetto estensione"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_FILE_HELP"
-msgid "Upload an extension package file (ZIP). It will be sent to each selected site for installation."
-msgstr "Caricare un file pacchetto estensione (ZIP). Verrà inviato a ciascun sito selezionato per l'installazione."
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_URL_OR_FILE"
-msgid "Provide a download URL or upload a file"
-msgstr "Fornire un URL di download o caricare un file"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_WARN_MIXED_CMS"
-msgid "You have selected both Joomla!® and WordPress sites. An extension package is typically only compatible with one CMS. Please remove one type."
-msgstr "Sono stati selezionati siti sia Joomla!® che WordPress. Un pacchetto di estensione è tipicamente compatibile solo con un tipo di CMS."
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_WARN_MIXED_VERSIONS"
-msgid "The selected sites use different CMS and/or PHP versions. This could lead to failed installations on some sites."
-msgstr "I siti selezionati utilizzano versioni diverse di CMS e/o PHP. Questo potrebbe causare installazioni fallite su alcuni siti."
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_REMOVE_JOOMLA"
-msgid "Remove Joomla!® sites"
-msgstr "Rimuovi siti Joomla!®"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_REMOVE_WORDPRESS"
-msgid "Remove WordPress sites"
-msgstr "Rimuovi siti WordPress"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_TASK_CREATED"
-msgid "Extension installation has been scheduled. You will receive a summary email and push notification when it completes."
-msgstr "L'installazione dell'estensione è stata pianificata. Verrà inviata un'email di riepilogo e una notifica push al completamento."
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_SELECTED_SITES"
-msgid "Selected Sites"
-msgstr "Siti selezionati"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_NO_SITES"
-msgid "No sites selected. Please go back and select at least one site."
-msgstr "Nessun sito selezionato. Tornare indietro e selezionare almeno un sito."
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_NO_URL_OR_FILE"
-msgid "Please provide an extension download URL or upload a file."
-msgstr "Fornire un URL di download dell'estensione o caricare un file."
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_NO_SITES"
-msgid "You must select at least one site."
-msgstr "È necessario selezionare almeno un sito."
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_NO_PERMISSION"
-msgid "You do not have permission to install extensions on one or more selected sites."
-msgstr "Non si dispone dell'autorizzazione per installare estensioni su uno o più siti selezionati."
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_NO_URL_OR_FILE"
-msgid "You must provide an extension download URL or upload a package file."
-msgstr "È necessario fornire un URL di download dell'estensione o caricare un file pacchetto."
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_TABLE_COMMENT"
-msgid "Table of selected sites for extension installation"
-msgstr "Tabella dei siti selezionati per l'installazione dell'estensione"
-
-#, phpformat
-msgctxt "PANOPTICON_REPORTS_LBL_CORECHECKSUMS_SUCCESS"
-msgid "Core file integrity check ran"
-msgstr "Verifica integrità file core eseguita"
-
-#, phpformat
-msgctxt "PANOPTICON_REPORTS_LBL_CORECHECKSUMS_FAILED"
-msgid "Core file integrity check failed"
-msgstr "Verifica integrità file core fallita"
-
-#, phpformat
-msgctxt "PANOPTICON_REPORTS_LBL_CORECHECKSUMS_MODIFIED_COUNT"
-msgid "%d modified core file(s) detected"
-msgstr "%d file/i core modificati rilevati"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_TITLE"
-msgid "Passkey authentication"
-msgstr "Autenticazione con passkey"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_DESCRIPTION"
-msgid "You can log in using a passkey &ndash;managed by your browser, and/or device&ndash; instead of your password. Passkeys are more secure."
-msgstr "È possibile accedere utilizzando una passkey &ndash;gestita dal browser e/o dal dispositivo&ndash; invece di nome utente e password."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_LBL_DEFAULT_AUTHENTICATOR"
-msgid "Passkey"
-msgstr "Passkey"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_LBL_DEFAULT_AUTHENTICATOR_LABEL"
-msgid "%s added on %s"
-msgstr "%s aggiunta il %s"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_TABLE_CAPTION"
-msgid "Table of passkeys."
-msgstr "Tabella delle passkey."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_FIELD_N_AUTHENTICATORS_REGISTERED"
-msgid "%d passkeys already set up: %s"
-msgstr "%d passkey già configurate: %s"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_FIELD_N_AUTHENTICATORS_REGISTERED_0"
-msgid "No passkeys have been set up yet"
-msgstr "Non è stata ancora configurata alcuna passkey"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_FIELD_N_AUTHENTICATORS_REGISTERED_1"
-msgid "One passkey already set up: %2$s"
-msgstr "Una passkey già configurata: %2$s"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_MANAGE_FIELD_KEYLABEL_LABEL"
-msgid "Name"
-msgstr "Nome"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_MANAGE_FIELD_KEYLABEL_DESC"
-msgid "A short name for your login method."
-msgstr "Un nome breve per il metodo di accesso."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_MANAGE_HEADER_NOMETHODS_LABEL"
-msgid "No passkeys have been set up yet."
-msgstr "Non è stata ancora configurata alcuna passkey."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_MANAGE_HEADER_ACTIONS_LABEL"
-msgid "Actions"
-msgstr "Azioni"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_MANAGE_BTN_DELETE_LABEL"
-msgid "Remove"
-msgstr "Rimuovi"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_MANAGE_BTN_EDIT_LABEL"
-msgid "Edit name"
-msgstr "Modifica nome"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_MANAGE_BTN_ADD_LABEL"
-msgid "Add new authenticator"
-msgstr "Aggiungi nuovo autenticatore"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_MANAGE_BTN_ADDRESIDENT_LABEL"
-msgid "Add new passkey"
-msgstr "Aggiungi nuova passkey"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_MANAGE_BTN_SAVE_LABEL"
-msgid "Save"
-msgstr "Salva"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_MANAGE_BTN_CANCEL_LABEL"
-msgid "Cancel"
-msgstr "Annulla"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_MANAGE_LBL_WHATISTHIS"
-msgid "What is this?"
-msgstr "Cos'è questo?"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_LBL_FORCED_NEEDED"
-msgid "You must set up a passkey to be allowed further access to this application."
-msgstr "È necessario configurare una passkey per accedere ulteriormente a questa applicazione."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_LBL_FORCED_COMPLETE"
-msgid "You can now click on the Cancel button in the toolbar to return to the application."
-msgstr "Ora è possibile fare clic sul pulsante Annulla nella barra degli strumenti per tornare all'applicazione."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_DISABLED"
-msgid "Passkey login is disabled"
-msgstr "L'accesso con passkey è disabilitato"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_NO_STORED_CREDENTIAL"
-msgid "Cannot find the stored credentials for your passkey."
-msgstr "Impossibile trovare le credenziali memorizzate per la passkey."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_CORRUPT_STORED_CREDENTIAL"
-msgid "The stored credentials are corrupt for your user account. Log in using another method, then remove and add again your passkey."
-msgstr "Le credenziali memorizzate sono corrotte per l'account utente. Accedere con un altro metodo, quindi rimuovere e riconfigurare le passkey."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_CANT_STORE_FOR_GUEST"
-msgid "Cannot possibly store credentials without a user!"
-msgstr "Impossibile memorizzare le credenziali senza un utente!"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_CREDENTIAL_ID_ALREADY_IN_USE"
-msgid "Cannot save credentials. These credentials are already being used by a different user."
-msgstr "Impossibile salvare le credenziali. Queste credenziali sono già in uso da un altro utente."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_USER_REMOVED"
-msgid "The user for this passkey seems to no longer exist on this site."
-msgstr "L'utente per questa passkey sembra non esistere più su questo sito."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_NO_BROWSER_SUPPORT"
-msgid "Sorry, your browser does not support passkeys. You will need to log into this site using your username and password."
-msgstr "Il browser non supporta le passkey. Sarà necessario accedere al sito con nome utente e password."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_CREATE_NO_PK"
-msgid "The server has not issued a Public Key for passkey registration but somehow received a passkey registration request from the browser. This means that someone tried to hack you or something is broken."
-msgstr "Il server non ha emesso una chiave pubblica per la registrazione della passkey ma ha ricevuto una risposta di registrazione passkey."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_CREATE_INVALID_PK"
-msgid "The passkey registration has failed. The authenticator response received from the browser does not match the Public Key issued by the server. This means that someone tried to hack you or something is broken."
-msgstr "La registrazione della passkey è fallita. La risposta dell'autenticatore ricevuta dal browser non corrisponde alla chiave pubblica emessa dal server."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_CREATE_INVALID_USER"
-msgid "For security reasons you are not allowed to register passkeys on behalf of another user."
-msgstr "Per motivi di sicurezza non è consentito registrare passkey per conto di un altro utente."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_CREATE_NO_ATTESTED_DATA"
-msgid "Something went wrong but no further information about the error is available at this time. Please retry registering your passkey."
-msgstr "Si è verificato un errore ma non sono disponibili ulteriori informazioni al momento. Riprovare."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_LABEL_NOT_SAVED"
-msgid "Could not save the new label"
-msgstr "Impossibile salvare la nuova etichetta"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_NOT_DELETED"
-msgid "Could not remove the passkey"
-msgstr "Impossibile rimuovere la passkey"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_CREATE_INVALID_LOGIN_REQUEST"
-msgid "Invalid passwordless login request. Something is broken or this is an attempt to hack the site."
-msgstr "Richiesta di accesso senza password non valida. Qualcosa non funziona o si tratta di un tentativo di accesso non autorizzato."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_CANNOT_FIND_USERNAME"
-msgid "Cannot find the username field. Sorry, passkeys will not work on this site."
-msgstr "Impossibile trovare il campo nome utente. Le passkey non funzioneranno su questo sito."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_EMPTY_USERNAME"
-msgid "You need to enter your username (but NOT your password) before clicking the Passwordless Login button."
-msgstr "È necessario inserire il nome utente (ma NON la password) prima di fare clic sul pulsante Accesso senza password."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_INVALID_USERNAME"
-msgid "The specified username does not correspond to a user account that has enabled passwordless login on this site."
-msgstr "Il nome utente specificato non corrisponde a un account utente che ha abilitato l'accesso senza password su questo sito."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_INVALID_USERNAME_RESIDENT"
-msgid "The passkey you selected does not correspond to an active user of this site."
-msgstr "La passkey selezionata non corrisponde a un utente attivo di questo sito."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_WEBAUTHN_REQUIRES_GMP_OR_BCMATCH"
-msgid "One of the PHP extensions GMP and BCMath must be installed and enabled on your server to add passkeys."
-msgstr "Una delle estensioni PHP GMP o BCMath deve essere installata e abilitata sul server per aggiungere supporto passkey."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_CANNOT_ADD_FOR_A_USER"
-msgid "You cannot add or remove passkeys on behalf of users. Users must login, and set up their own passkeys."
-msgstr "Non è possibile aggiungere o rimuovere passkey per conto degli utenti. Gli utenti devono accedere e configurare le proprie passkey."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_NOPASSWORDLOGIN"
-msgid "You are not allowed to log into the site with a username and password."
-msgstr "Non è consentito accedere al sito con nome utente e password."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_AJAX_INVALIDACTION"
-msgid "Invalid ajax action"
-msgstr "Azione ajax non valida"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_ERR_XHR_INITCREATE"
-msgid "Cannot get the passkey registration information from your site."
-msgstr "Impossibile ottenere le informazioni di registrazione passkey dal sito."
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_BTN_LOGIN"
-msgid "Passkey login"
-msgstr "Accesso con passkey"
-
-#, phpformat
-msgctxt "PANOPTICON_POLICIES_TITLE"
-msgid "Legal Policies"
-msgstr "Politiche legali"
-
-#, phpformat
-msgctxt "PANOPTICON_POLICIES_TITLE_TOS"
-msgid "Terms of Service"
-msgstr "Termini di servizio"
-
-#, phpformat
-msgctxt "PANOPTICON_POLICIES_TITLE_PRIVACY"
-msgid "Privacy Policy"
-msgstr "Informativa sulla privacy"
-
-#, phpformat
-msgctxt "PANOPTICON_POLICIES_TITLE_EDIT"
-msgid "Edit Legal Policies"
-msgstr "Modifica politiche legali"
-
-#, phpformat
-msgctxt "PANOPTICON_POLICIES_LBL_TYPE"
-msgid "Policy Type"
-msgstr "Tipo di politica"
-
-#, phpformat
-msgctxt "PANOPTICON_POLICIES_LBL_LANGUAGE"
-msgid "Language"
-msgstr "Lingua"
-
-#, phpformat
-msgctxt "PANOPTICON_POLICIES_LBL_CONTENT"
-msgid "Content"
-msgstr "Contenuto"
-
-#, phpformat
-msgctxt "PANOPTICON_POLICIES_LBL_PREVIEW_TOS"
-msgid "Preview Terms of Service"
-msgstr "Anteprima termini di servizio"
-
-#, phpformat
-msgctxt "PANOPTICON_POLICIES_LBL_PREVIEW_PRIVACY"
-msgid "Preview Privacy Policy"
-msgstr "Anteprima informativa sulla privacy"
-
-#, phpformat
-msgctxt "PANOPTICON_POLICIES_MSG_SAVED"
-msgid "The policy has been saved."
-msgstr "La politica è stata salvata."
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_TITLE"
-msgid "Terms and Conditions"
-msgstr "Termini e condizioni"
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_HEAD_REQUIRED"
-msgid "Your Consent is Required"
-msgstr "Il tuo consenso è richiesto"
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_LBL_EXPLANATION"
-msgid "Before you can use this service, you must review and agree to our Terms of Service and Privacy Policy. You can also export your personal data or delete your account from this page."
-msgstr "Prima di poter utilizzare questo servizio, è necessario leggere e accettare i Termini di servizio e l'Informativa sulla privacy."
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_LBL_VIEW_FULL"
-msgid "View full page"
-msgstr "Visualizza pagina intera"
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_LBL_AGREE_PROMPT"
-msgid "By clicking &ldquo;I Agree&rdquo;, you confirm that you have read and agree to the Terms of Service and Privacy Policy."
-msgstr "Facendo clic su &ldquo;Accetto&rdquo;, si conferma di aver letto e di accettare i Termini di servizio e l'Informativa sulla privacy."
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_BTN_AGREE"
-msgid "I Agree"
-msgstr "Accetto"
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_BTN_DECLINE"
-msgid "I Decline (Log Out)"
-msgstr "Non accetto (Esci)"
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_MSG_AGREED"
-msgid "Thank you for accepting the Terms of Service. You can now use the application."
-msgstr "Grazie per aver accettato i Termini di servizio. È ora possibile utilizzare l'applicazione."
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_MSG_DECLINED"
-msgid "You have declined the Terms of Service and have been logged out."
-msgstr "I Termini di servizio sono stati rifiutati e l'utente è stato disconnesso."
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_HEAD_EXPORT"
-msgid "Export Your Data"
-msgstr "Esporta i tuoi dati"
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_LBL_EXPORT_DESC"
-msgid "Download a copy of all personal data we hold about you, in XML format. This includes your profile information, owned sites, MFA methods, and passkey labels."
-msgstr "Scarica una copia di tutti i dati personali in nostro possesso, in formato XML. Include il profilo nell'applicazione e tutte le informazioni ad esso associate."
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_BTN_EXPORT"
-msgid "Download My Data"
-msgstr "Scarica i miei dati"
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_HEAD_DELETE"
-msgid "Permanently Delete My Account"
-msgstr "Elimina definitivamente il mio account"
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_LBL_DELETE_WARNING"
-msgid "Deleting your account is permanent and cannot be undone. All your data, including sites you own, will be permanently removed."
-msgstr "L'eliminazione dell'account è permanente e non può essere annullata. Tutti i dati, inclusi i siti di proprietà, verranno eliminati definitivamente."
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_LBL_DELETE_SOLE_ADMIN"
-msgid "You are the only administrator account. You cannot delete your own account as this would leave the system without an administrator."
-msgstr "Sei l'unico account amministratore. Non è possibile eliminare il proprio account poiché lascerebbe il sistema senza amministratori."
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_LBL_DELETE_TYPE_USERNAME"
-msgid "To confirm, type your username below:"
-msgstr "Per confermare, digitare il nome utente qui sotto:"
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_LBL_DELETE_CONFIRM"
-msgid "Are you absolutely sure you want to permanently delete your account? This action CANNOT be undone."
-msgstr "Si è assolutamente certi di voler eliminare definitivamente l'account? Questa azione NON può essere annullata."
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_BTN_DELETE"
-msgid "Permanently Delete My Account"
-msgstr "Elimina definitivamente il mio account"
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_ERR_USERNAME_MISMATCH"
-msgid "The username you entered does not match your account username. Account deletion was cancelled."
-msgstr "Il nome utente inserito non corrisponde al nome utente dell'account. L'eliminazione dell'account è stata annullata."
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_ERR_CANNOT_SELF_DELETE"
-msgid "You cannot delete your account. You may be the only administrator."
-msgstr "Non è possibile eliminare l'account. Potresti essere l'unico amministratore."
-
-#, phpformat
-msgctxt "PANOPTICON_USERCONSENT_MSG_ACCOUNT_DELETED"
-msgid "Your account has been permanently deleted."
-msgstr "L'account è stato eliminato definitivamente."
-
-#, phpformat
-msgctxt "PANOPTICON_TASKTYPE_SENDWEBPUSH"
-msgid "Send Enqueued Web Push Notifications"
-msgstr "Invia notifiche Web Push in coda"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_PROMPT_MESSAGE"
-msgid "Would you like to receive browser push notifications for important events like updates, backups, and site status changes?"
-msgstr "Desideri ricevere notifiche push del browser per eventi importanti come aggiornamenti, backup e problemi di sicurezza?"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_PROMPT_BTN_ENABLE"
-msgid "Enable Notifications"
-msgstr "Abilita notifiche"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_PROMPT_BTN_REMIND"
-msgid "Remind Me Later"
-msgstr "Ricordamelo più tardi"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_PROMPT_BTN_DECLINE"
-msgid "I Am Not Interested"
-msgstr "Non mi interessa"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_PROFILE_TITLE"
-msgid "Push Notifications"
-msgstr "Notifiche push"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_PROFILE_DESC"
-msgid "Manage browser push notifications for this device. When enabled, you will receive real-time notifications about important events such as CMS updates, backup results, and site status changes."
-msgstr "Gestisci le notifiche push del browser per questo dispositivo. Se abilitate, riceverai notifiche in tempo reale per eventi importanti."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_LBL_STATUS"
-msgid "Status"
-msgstr "Stato"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_LBL_STATUS_ACTIVE"
-msgid "Active"
-msgstr "Attivo"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_LBL_STATUS_INACTIVE"
-msgid "Inactive"
-msgstr "Inattivo"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BTN_SUBSCRIBE"
-msgid "Enable Push Notifications"
-msgstr "Abilita notifiche push"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BTN_UNSUBSCRIBE"
-msgid "Disable Push Notifications"
-msgstr "Disabilita notifiche push"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_ERR_SUBSCRIBE_FAILED"
-msgid "Failed to subscribe to push notifications. Please try again."
-msgstr "Iscrizione alle notifiche push fallita. Riprovare."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_ERR_PERMISSION_DENIED"
-msgid "Push notification permission was denied. Please allow notifications in your browser settings."
-msgstr "L'autorizzazione per le notifiche push è stata negata. Abilitare le notifiche nelle impostazioni del browser."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_GENERIC"
-msgid "Panopticon Notification"
-msgstr "Notifica Panopticon"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_GENERIC"
-msgid "You have a new notification from Panopticon."
-msgstr "È disponibile una nuova notifica da Panopticon."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_JOOMLAUPDATE_FOUND"
-msgid "Joomla Update Available"
-msgstr "Aggiornamento Joomla disponibile"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_JOOMLAUPDATE_WILL_INSTALL"
-msgid "Joomla Update Scheduled"
-msgstr "Aggiornamento Joomla pianificato"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_JOOMLAUPDATE_INSTALLED"
-msgid "Joomla Update Installed"
-msgstr "Aggiornamento Joomla installato"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_JOOMLAUPDATE_FAILED"
-msgid "Joomla Update Failed"
-msgstr "Aggiornamento Joomla fallito"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_WORDPRESSUPDATE_FOUND"
-msgid "WordPress Update Available"
-msgstr "Aggiornamento WordPress disponibile"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_WORDPRESSUPDATE_WILL_INSTALL"
-msgid "WordPress Update Scheduled"
-msgstr "Aggiornamento WordPress pianificato"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_WORDPRESSUPDATE_INSTALLED"
-msgid "WordPress Update Installed"
-msgstr "Aggiornamento WordPress installato"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_WORDPRESSUPDATE_FAILED"
-msgid "WordPress Update Failed"
-msgstr "Aggiornamento WordPress fallito"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_UPDATE_FOUND"
-msgid "Extension Update Available"
-msgstr "Aggiornamento estensione disponibile"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSIONS_UPDATE_DONE"
-msgid "Extensions Updated"
-msgstr "Estensioni aggiornate"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_PLUGIN_UPDATE_FOUND"
-msgid "Plugin Update Available"
-msgstr "Aggiornamento plugin disponibile"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_PLUGINS_UPDATE_DONE"
-msgid "Plugins Updated"
-msgstr "Plugin aggiornati"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_AKEEBABACKUP_SUCCESS"
-msgid "Backup Completed"
-msgstr "Backup completato"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_AKEEBABACKUP_FAIL"
-msgid "Backup Failed"
-msgstr "Backup fallito"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_SSL_TLS_EXPIRING"
-msgid "SSL/TLS Certificate Expiring"
-msgstr "Certificato SSL/TLS in scadenza"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_DOMAIN_EXPIRING"
-msgid "Domain Expiring"
-msgstr "Dominio in scadenza"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_SELFUPDATE_FOUND"
-msgid "Panopticon Update Available"
-msgstr "Aggiornamento Panopticon disponibile"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_CORE_CHECKSUMS_FOUND"
-msgid "Core Files Modified"
-msgstr "File core modificati"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_SITE_DOWN"
-msgid "Site Down"
-msgstr "Sito non raggiungibile"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_SITE_UP"
-msgid "Site Back Up"
-msgstr "Sito di nuovo attivo"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_JOOMLAUPDATE_FOUND"
-msgid "A new Joomla version is available for [SITE_NAME]."
-msgstr "È disponibile una nuova versione di Joomla per [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_JOOMLAUPDATE_WILL_INSTALL"
-msgid "A Joomla update has been scheduled for [SITE_NAME]."
-msgstr "Un aggiornamento Joomla è stato pianificato per [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_JOOMLAUPDATE_INSTALLED"
-msgid "Joomla has been successfully updated on [SITE_NAME]."
-msgstr "Joomla è stato aggiornato con successo su [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_JOOMLAUPDATE_FAILED"
-msgid "The Joomla update has failed on [SITE_NAME]."
-msgstr "L'aggiornamento Joomla è fallito su [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_WORDPRESSUPDATE_FOUND"
-msgid "A new WordPress version is available for [SITE_NAME]."
-msgstr "È disponibile una nuova versione di WordPress per [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_WORDPRESSUPDATE_WILL_INSTALL"
-msgid "A WordPress update has been scheduled for [SITE_NAME]."
-msgstr "Un aggiornamento WordPress è stato pianificato per [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_WORDPRESSUPDATE_INSTALLED"
-msgid "WordPress has been successfully updated on [SITE_NAME]."
-msgstr "WordPress è stato aggiornato con successo su [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_WORDPRESSUPDATE_FAILED"
-msgid "The WordPress update has failed on [SITE_NAME]."
-msgstr "L'aggiornamento WordPress è fallito su [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_UPDATE_FOUND"
-msgid "An extension update is available for [SITE_NAME]."
-msgstr "È disponibile un aggiornamento estensione per [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSIONS_UPDATE_DONE"
-msgid "Extensions have been updated on [SITE_NAME]."
-msgstr "Le estensioni sono state aggiornate su [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_PLUGIN_UPDATE_FOUND"
-msgid "A plugin update is available for [SITE_NAME]."
-msgstr "È disponibile un aggiornamento plugin per [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_PLUGINS_UPDATE_DONE"
-msgid "Plugins have been updated on [SITE_NAME]."
-msgstr "I plugin sono stati aggiornati su [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_AKEEBABACKUP_SUCCESS"
-msgid "The backup has been completed successfully for [SITE_NAME]."
-msgstr "Il backup è stato completato con successo per [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_AKEEBABACKUP_FAIL"
-msgid "The backup has failed for [SITE_NAME]."
-msgstr "Il backup è fallito per [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_SSL_TLS_EXPIRING"
-msgid "The SSL/TLS certificate for [SITE_NAME] is expiring soon."
-msgstr "Il certificato SSL/TLS per [SITE_NAME] è in scadenza."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_DOMAIN_EXPIRING"
-msgid "The domain for [SITE_NAME] is expiring soon."
-msgstr "Il dominio per [SITE_NAME] è in scadenza."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_SELFUPDATE_FOUND"
-msgid "A new version of Panopticon is available."
-msgstr "È disponibile una nuova versione di Panopticon."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_CORE_CHECKSUMS_FOUND"
-msgid "Modified core files detected on [SITE_NAME]."
-msgstr "File core modificati rilevati su [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_SITE_DOWN"
-msgid "[SITE_NAME] appears to be down."
-msgstr "[SITE_NAME] sembra non essere raggiungibile."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_SITE_UP"
-msgid "[SITE_NAME] is back up and running."
-msgstr "[SITE_NAME] è di nuovo attivo e funzionante."
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_INSTALL_SUMMARY"
-msgid "Extension Installation Complete"
-msgstr "Installazione estensione completata"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_INSTALL_SUMMARY"
-msgid "Mass extension installation finished. Check the summary email for per-site results."
-msgstr "Installazione massiva di estensioni completata. Controllare l'email di riepilogo per i risultati per sito."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_TITLE"
-msgid "API Tokens"
-msgstr "Token API"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_DESCRIPTION"
-msgid "Description"
-msgstr "Descrizione"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_ENABLED"
-msgid "Enabled"
-msgstr "Abilitato"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_CREATED_ON"
-msgid "Created On"
-msgstr "Creato il"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_ACTIONS"
-msgid "Actions"
-msgstr "Azioni"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_NO_TOKENS"
-msgid "You have no API tokens yet. Create one to get started."
-msgstr "Non sono presenti token API. Crearne uno per iniziare."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_API_URL"
-msgid "API Endpoint URL"
-msgstr "URL endpoint API"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_API_URL_NOTE"
-msgid "Use this base URL for all API requests. Append the API path (e.g. <code>/v1/sites</code>) to this URL."
-msgstr "Utilizzare questo URL base per tutte le richieste API. Aggiungere il percorso API (es. <code>/v1/sites</code>) a questo URL."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_SECURITY_WARNING"
-msgid "API tokens grant access to your Panopticon installation. Treat them like passwords: do not share them, do not commit them to version control, and revoke any tokens you no longer need."
-msgstr "I token API concedono accesso all'installazione di Panopticon. Trattarli come password: non condividerli e conservarli in modo sicuro."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_NEW_TOKEN_DESCRIPTION"
-msgid "New token description"
-msgstr "Descrizione nuovo token"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_TOKEN_VALUE"
-msgid "Token Value"
-msgstr "Valore token"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_TOKEN_COPIED"
-msgid "Token copied to clipboard."
-msgstr "Token copiato negli appunti."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_USER"
-msgid "User"
-msgstr "Utente"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_BTN_CREATE"
-msgid "Create Token"
-msgstr "Crea token"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_BTN_SHOW_TOKEN"
-msgid "Show Token"
-msgstr "Mostra token"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_BTN_COPY_TOKEN"
-msgid "Copy Token"
-msgstr "Copia token"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_BTN_ENABLE"
-msgid "Enable"
-msgstr "Abilita"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_BTN_DISABLE"
-msgid "Disable"
-msgstr "Disabilita"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_BTN_DELETE"
-msgid "Delete"
-msgstr "Elimina"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_BTN_CONFIRM_DELETE"
-msgid "Are you sure you want to delete this API token? This action cannot be undone."
-msgstr "Eliminare questo token API? Questa azione non può essere annullata."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_MSG_CREATED"
-msgid "API token created successfully."
-msgstr "Token API creato con successo."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_MSG_TOGGLED"
-msgid "API token status updated."
-msgstr "Stato token API aggiornato."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_MSG_DELETED"
-msgid "API token deleted."
-msgstr "Token API eliminato."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_ERR_NOT_FOUND"
-msgid "API token not found."
-msgstr "Token API non trovato."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_ERR_FORBIDDEN"
-msgid "You do not have permission to manage this token."
-msgstr "Non si dispone dell'autorizzazione per gestire questo token."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_ERR_CREATE_FAILED"
-msgid "Failed to create API token."
-msgstr "Creazione del token API fallita."
-
-#, phpformat
-msgctxt "PANOPTICON_API_ERR_INVALID_TOKEN"
-msgid "Invalid or missing API token."
-msgstr "Token API non valido o mancante."
-
-#, phpformat
-msgctxt "PANOPTICON_API_ERR_UNKNOWN_ENDPOINT"
-msgid "Unknown API endpoint."
-msgstr "Endpoint API sconosciuto."
-
-#, phpformat
-msgctxt "PANOPTICON_API_ERR_SUPER_REQUIRED"
-msgid "This endpoint requires super user privileges."
-msgstr "Questo endpoint richiede privilegi di Super Utente."
-
-#, phpformat
-msgctxt "PANOPTICON_API_ERR_SITE_NOT_FOUND"
-msgid "Site not found."
-msgstr "Sito non trovato."
-
-#, phpformat
-msgctxt "PANOPTICON_API_ERR_TASK_NOT_FOUND"
-msgid "Task not found."
-msgstr "Attività non trovata."
-
-#, phpformat
-msgctxt "PANOPTICON_API_ERR_FORBIDDEN"
-msgid "You do not have permission to perform this action."
-msgstr "Non si dispone dell'autorizzazione per eseguire questa azione."
-
-#, phpformat
-msgctxt "PANOPTICON_API_ERR_INVALID_JSON"
-msgid "Invalid JSON in request body."
-msgstr "JSON non valido nel corpo della richiesta."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_ERR_LIMIT_EXCEEDED"
-msgid "You have reached the maximum number of enabled API tokens. Please delete or disable an existing token before creating a new one."
-msgstr "È stato raggiunto il numero massimo di token API abilitati. Eliminare o disabilitare un token esistente prima di crearne uno nuovo."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_API_ACCESS_DENIED"
-msgid "API access is disabled for your account. Please contact a super administrator."
-msgstr "L'accesso API è disabilitato per il tuo account. Contattare un Super Amministratore."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_COPY"
-msgid "Copy"
-msgstr "Copia"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_CREATED_BY"
-msgid "Created by"
-msgstr "Creato da"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_ENDPOINT_WITHHTACCESS"
-msgid "API endpoint URL (recommended, requires <code>.htaccess</code> or equivalent URL rewriting)"
-msgstr "URL endpoint API (consigliato, richiede <code>.htaccess</code> o riscrittura URL equivalente)"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_ENDPOINT_WITHOUTHTACCESS"
-msgid "API endpoint URL (fallback, works without URL rewriting)"
-msgstr "URL endpoint API (alternativa, funziona senza riscrittura URL)"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_EXPIRES"
-msgid "Expires"
-msgstr "Scade"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_EXPIRES_NEVER"
-msgid "Never"
-msgstr "Mai"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_EXPIRES_ON"
-msgid "Expires on %s"
-msgstr "Scade il %s"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_FILTER_CREATED_AFTER"
-msgid "Created after"
-msgstr "Creato dopo"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_FILTER_EXPIRES_BEFORE"
-msgid "Expires before"
-msgstr "Scade prima di"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_FILTER_LAST_USED_BEFORE"
-msgid "Last used before"
-msgstr "Ultimo utilizzo prima di"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_LAST_USED"
-msgid "Last Used"
-msgstr "Ultimo utilizzo"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_LAST_USED_IP"
-msgid "Last Used IP Address"
-msgstr "Indirizzo IP ultimo utilizzo"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_METADATA"
-msgid "Metadata"
-msgstr "Metadati"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_NEVER"
-msgid "Never"
-msgstr "Mai"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_QUOTA_EXCEEDED_HINT"
-msgid "You have reached your API token limit. Please delete or disable an existing token before creating or re-enabling one."
-msgstr "È stato raggiunto il limite di token API. Eliminare o disabilitare un token esistente prima di crearne o abilitarne uno nuovo."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_QUOTA_STATUS"
-msgid "%1$d of %2$d API tokens created"
-msgstr "%1$d di %2$d token API creati"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_SCOPES"
-msgid "Scopes"
-msgstr "Ambiti"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_SCOPES_DESC"
-msgid "Select the API operations this token is allowed to perform. Leave all unchecked to grant access to all scopes (default)."
-msgstr "Selezionare le operazioni API che questo token è autorizzato a eseguire. Lasciare tutto deselezionato per concedere accesso a tutte le operazioni."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_SEARCH_DESCRIPTION"
-msgid "Search by description"
-msgstr "Cerca per descrizione"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_SELECT_ENABLED"
-msgid "— Select state —"
-msgstr "— Seleziona stato —"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_GROUP_SELFUPDATE"
-msgid "Self-Update"
-msgstr "Auto-aggiornamento"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_GROUP_SITES"
-msgid "Sites"
-msgstr "Siti"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_GROUP_SYSCONFIG"
-msgid "System Configuration"
-msgstr "Configurazione di sistema"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_GROUP_TASKS"
-msgid "Tasks"
-msgstr "Attività"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SELFUPDATE_READ"
-msgid "Read update info"
-msgstr "Leggi info aggiornamento"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SELFUPDATE_READ_DESC"
-msgid "Read self-update status and available version information."
-msgstr "Leggi lo stato dell'auto-aggiornamento e le informazioni sulla versione disponibile."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SELFUPDATE_WRITE"
-msgid "Perform updates"
-msgstr "Esegui aggiornamenti"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SELFUPDATE_WRITE_DESC"
-msgid "Download, install, and finalise Panopticon self-updates."
-msgstr "Scarica, installa e finalizza gli auto-aggiornamenti di Panopticon."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_CMS_UPDATE"
-msgid "CMS updates"
-msgstr "Aggiornamenti CMS"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_CMS_UPDATE_DESC"
-msgid "Trigger, cancel, or clear CMS (Joomla/WordPress) core update operations."
-msgstr "Avvia, annulla o cancella le operazioni di aggiornamento del core CMS (Joomla/WordPress)."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_EXTENSIONS"
-msgid "Manage extensions"
-msgstr "Gestisci estensioni"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_EXTENSIONS_DESC"
-msgid "List extensions, refresh extension data, manage download keys, and schedule or cancel extension updates."
-msgstr "Elenca estensioni, aggiorna dati estensioni, gestisci chiavi di download e pianifica o annulla aggiornamenti estensioni."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_READ"
-msgid "Read sites"
-msgstr "Leggi siti"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_READ_DESC"
-msgid "List sites and read their details, configuration, and status."
-msgstr "Elenca i siti e leggi i loro dettagli, configurazione e stato."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_REFRESH"
-msgid "Refresh sites"
-msgstr "Aggiorna siti"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_REFRESH_DESC"
-msgid "Trigger a manual data refresh for a site."
-msgstr "Avvia un aggiornamento manuale dei dati per un sito."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_WRITE"
-msgid "Write sites"
-msgstr "Scrivi siti"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_WRITE_DESC"
-msgid "Add new sites and modify existing site settings."
-msgstr "Aggiungi nuovi siti e modifica le impostazioni dei siti esistenti."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SYSCONFIG_READ"
-msgid "Read configuration"
-msgstr "Leggi configurazione"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SYSCONFIG_READ_DESC"
-msgid "Read non-sensitive system configuration parameters."
-msgstr "Leggi i parametri di configurazione di sistema non sensibili."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SYSCONFIG_WRITE"
-msgid "Write configuration"
-msgstr "Scrivi configurazione"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_SYSCONFIG_WRITE_DESC"
-msgid "Set system configuration parameters."
-msgstr "Imposta i parametri di configurazione di sistema."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_TASKS_READ"
-msgid "Read tasks"
-msgstr "Leggi attività"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_TASKS_READ_DESC"
-msgid "List and read task details."
-msgstr "Elenca e leggi i dettagli delle attività."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_TASKS_WRITE"
-msgid "Write tasks"
-msgstr "Scrivi attività"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_SCOPE_TASKS_WRITE_DESC"
-msgid "Create and modify scheduled tasks."
-msgstr "Crea e modifica le attività pianificate."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_TABLE_HEAD_DESCRIPTION"
-msgid "Description"
-msgstr "Descrizione"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_TABLE_HEAD_LAST_USED"
-msgid "Last Used"
-msgstr "Ultimo utilizzo"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_TITLE_EDIT"
-msgid "Edit API Token"
-msgstr "Modifica token API"
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_TITLE_NEW"
-msgid "New API Token"
-msgstr "Nuovo token API"
-
-#, phpformat
-msgctxt "PANOPTICON_GROUPS_FIELD_API_TOKEN_LIMIT"
-msgid "API Token Limit"
-msgstr "Limite token API"
-
-#, phpformat
-msgctxt "PANOPTICON_GROUPS_FIELD_API_TOKEN_LIMIT_HELP"
-msgid "Override the global API token limit for users in this group. Leave empty to use the global default. Set to 0 to deny API access to group members (unless another group they belong to grants a higher limit)."
-msgstr "Sovrascrive il limite globale di token API per gli utenti di questo gruppo. Lasciare vuoto per utilizzare il valore predefinito globale."
-
-#, phpformat
-msgctxt "PANOPTICON_GROUPS_FIELD_API_TOKEN_LIMIT_PLACEHOLDER"
-msgid "(Use global default)"
-msgstr "(Usa predefinito globale)"
-
-#, phpformat
-msgctxt "PANOPTICON_LBL_APITOKEN_COPIED"
-msgid "The API token has been copied."
-msgstr "Il token API è stato copiato."
-
-#, phpformat
-msgctxt "PANOPTICON_LBL_APITOKEN_DELETED"
-msgid "The selected API tokens have been deleted."
-msgstr "I token API selezionati sono stati eliminati."
-
-#, phpformat
-msgctxt "PANOPTICON_LBL_APITOKEN_SAVED"
-msgid "The API token has been saved."
-msgstr "Il token API è stato salvato."
-
-#, phpformat
-msgctxt "PANOPTICON_LBL_MODIFIED_BY"
-msgid "Modified by"
-msgstr "Modificato da"
-
-#, phpformat
-msgctxt "PANOPTICON_LBL_MODIFIED_ON"
-msgid "Modified on"
-msgstr "Modificato il"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_FILESCANNER_FAILED"
-msgid "PHP File Change Scanner: Task Failure"
-msgstr "Scanner modifiche file PHP: Attività fallita"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_FIELD_CONFIG_CORE_UPDATE_EMAIL_LOG_GROUPS"
-msgid "Attach Log File for These Groups"
-msgstr "Allega file di log per questi gruppi"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_FIELD_CONFIG_CORE_UPDATE_EMAIL_LOG_GROUPS_HELP"
-msgid "Override the global setting: select which user groups receive the task log file as an email attachment on failure. Leave empty to use the global Panopticon setting."
-msgstr "Sovrascrive l'impostazione globale: selezionare i gruppi utenti che ricevono il file di log dell'attività come allegato email."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_FIELD_CONFIG_EXTENSIONS_UPDATE_TIME"
-msgid "Time Of The Day to Install Extension Updates On (Hour:Minute)"
-msgstr "Orario di installazione degli aggiornamenti estensioni (Ora:Minuto)"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_FIELD_CONFIG_EXTENSIONS_UPDATE_TIME_HELP"
-msgid "The time expressed in the %s timezone. If updates are found <em>after</em> this time of the day the update installation will take place on the next calendar day. Avoid using the Daylight Savings Time changeover time of the day (usually: between 2am and 4am); otherwise, update scheduling will act in what you perceive to be a “weird” or “wrong” way if an update is found on the day of the Daylight Savings Time changeover. Manually-triggered updates always run immediately, regardless of this setting."
-msgstr "L'orario espresso nel fuso orario %s. Se gli aggiornamenti vengono trovati <em>dopo</em> questo orario del giorno, verranno installati il giorno successivo."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_FIELD_CONFIG_EXTENSIONS_UPDATE_WHEN"
-msgid "When Should Updates Be Installed"
-msgstr "Quando installare gli aggiornamenti"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_OPT_CONFIG_EXTENSIONS_UPDATE_WHEN_IMMEDIATELY"
-msgid "Immediately"
-msgstr "Immediatamente"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_OPT_CONFIG_EXTENSIONS_UPDATE_WHEN_TIME"
-msgid "Time of Day"
-msgstr "Orario del giorno"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_API_TOKENS_PER_USER_MAX"
-msgid "Maximum tokens per user"
-msgstr "Numero massimo di token per utente"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_API_TOKENS_PER_USER_MAX_HELP"
-msgid "The maximum number of enabled, non-expired API tokens a user may hold. User groups can override this on a per-group basis. Set to 0 to deny API access to all users by default (individual groups may still grant access via their own override)."
-msgstr "Il numero massimo di token API abilitati e non scaduti che un utente può possedere. I gruppi utenti possono sovrascrivere questa impostazione."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_LOG_ATTACHMENT_GROUPS"
-msgid "Attach Log File to These Groups"
-msgstr "Allega file di log a questi gruppi"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_LOG_ATTACHMENT_GROUPS_HELP"
-msgid "Select which user groups receive the task log file as an email attachment when a core or extension update fails. Leave empty to send the attachment to all notification recipients."
-msgstr "Selezionare i gruppi utenti che ricevono il file di log dell'attività come allegato email quando un aggiornamento core o estensione fallisce."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_APITOKENS"
-msgid "API Tokens"
-msgstr "Token API"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_2"
-msgid "Log into your site's backend. Go to Components, Akeeba Backup, Control Panel. Click on Options, Front-end Backup and set “Enable JSON API (remote backup)” to Yes. Enter a new “Secret Word”; you can create a new, random, secure secret word at <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Then, click on Save &amp Close in the toolbar."
-msgstr "Accedere al backend del sito. Andare su Componenti, Akeeba Backup, Pannello di controllo. Fare clic su Opzioni, Backup front-end e impostare «Abilita API JSON (backup remoto)» su Sì. Inserire una nuova «Parola segreta»; è possibile creare una parola segreta nuova, casuale e sicura su <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Infine, fare clic su Salva e chiudi nella barra degli strumenti."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_2_WP"
-msgid "Log into your site's backend. Go to Akeeba Backup, System Configuration, Public API and set “Enable JSON API (remote backup)” to Yes. Enter a new “Secret Key”; you can create a new, random, secure key at <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Then, click on Save &amp Close in the toolbar."
-msgstr "Accedere al backend del sito. Andare su Akeeba Backup, Configurazione di sistema, API pubblica e impostare «Abilita API JSON (backup remoto)» su Sì. Inserire una nuova «Chiave segreta»; è possibile creare una chiave nuova, casuale e sicura su <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Infine, fare clic su Salva e chiudi nella barra degli strumenti."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_3"
-msgid "Make sure that no third party extensions (especially security extensions) and/or server configuration settings prevent access to your site\'s <code>api</code> folder. Also check that the responses from that file are <em>not</em> cached by any third party plugins on your site, your web server, or any CDN / caching proxy which may be configured to be in front of your site."
-msgstr "Assicurarsi che nessuna estensione di terze parti (specialmente le estensioni di sicurezza) e/o impostazione di configurazione del server impedisca l'accesso alla cartella <code>api</code> del sito. Verificare inoltre che le risposte di quel file <em>non</em> siano memorizzate nella cache da plugin di terze parti sul sito, dal web server o da qualsiasi CDN / proxy di caching eventualmente configurato davanti al sito."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_3_WP"
-msgid "Make sure that no third party plugins (especially security plugins) and/or server configuration settings prevent access to your site\'s <code>wp-admin/admin-ajax.php</code> file. Also check that the responses from that file are <em>not</em> cached by any third party plugins on your site, your web server, or any CDN / caching proxy which may be configured to be in front of your site."
-msgstr "Assicurarsi che nessun plugin di terze parti (specialmente i plugin di sicurezza) e/o impostazione di configurazione del server impedisca l'accesso al file <code>wp-admin/admin-ajax.php</code> del sito. Verificare inoltre che le risposte di quel file <em>non</em> siano memorizzate nella cache da plugin di terze parti sul sito, dal web server o da qualsiasi CDN / proxy di caching eventualmente configurato davanti al sito."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK1"
-msgid "Does your host, or your server configuration file (e.g. <code>.htaccess</code>), block access to the WordPress API Application endpoint (<span class=\"font-monospace\">%s</span>) altogether?"
-msgstr "L'host o il file di configurazione del server (ad es. <code>.htaccess</code>) blocca completamente l'accesso all'endpoint dell'applicazione WordPress API (<span class="font-monospace">%s</span>)?"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK2"
-msgid "Does your host have a server–side protection solution (such as Apache\'s mod_security2) which might be blocking the WordPress API Application endpoint (<span class=\"font-monospace\">%s</span>), your API token (<span class=\"font-monospace\">%s</span>), or the User-Agent of Panopticon (<span class=\"font-monospace\">panopticon/%s</span>)?"
-msgstr "L'host dispone di una soluzione di protezione lato server (come mod_security2 di Apache) che potrebbe bloccare l'endpoint dell'applicazione API di WordPress (<span class=\"font-monospace\">%s</span>), il token API (<span class=\"font-monospace\">%s</span>) o lo User-Agent di Panopticon (<span class=\"font-monospace\">panopticon/%s</span>)?"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_DIRTYOUTPUTWP_BLAH1"
-msgid "The response from the API is preceded and / or followed by other text content such as PHP messages (e.g. deprecation notices, warnings, or fatal errors), or output from third party plugins. As a result, the API response cannot be decoded, meaning that Panopticon cannot understand your site\'s response."
-msgstr "La risposta dell'API è preceduta e/o seguita da altro contenuto testuale, come messaggi PHP (ad es. avvisi di deprecazione, warning o errori fatali) o output di plugin di terze parti. Di conseguenza, la risposta API non può essere decodificata e Panopticon non è in grado di comprendere la risposta del sito."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_DIRTYOUTPUTWP_BLAH2"
-msgid "Make sure PHP on your server is configured with <code>display_errors</code> disabled, and that you have not enabled <code>WP_DEBUG</code> in your site\'s <code>wp-config.php</code> file. This prevents PHP from printing messages which pollute the API response."
-msgstr "Assicurarsi che PHP sul server sia configurato con <code>display_errors</code> disabilitato e di non aver abilitato <code>WP_DEBUG</code> nel file <code>wp-config.php</code> del sito. Questo impedisce a PHP di stampare messaggi che inquinano la risposta dell'API."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPNOTJSON_BLAH2"
-msgid "Please make sure that there is no .htaccess code, third party plugins, or custom code (including in your theme\'s <code>functions.php</code> file) which block or otherwise limit WordPress\' JSON API – either at all, or for unauthenticated (guest) access."
-msgstr "Assicurarsi che non vi siano codice .htaccess, plugin di terze parti o codice personalizzato (incluso quello nel file <code>functions.php</code> del tema) che blocchino o limitino in altro modo l'API JSON di WordPress, del tutto oppure per l'accesso non autenticato (ospite)."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_HTTPERROR_400"
-msgid "The HTTP status code 400 usually means that your site can only be accessed by a limited number of domain names; the one you tried using (<span class=\"font-monospace\">%s</span>) may not be one of them. Please contact your host if you are unsure why you are receiving this message."
-msgstr "Il codice di stato HTTP 400 indica solitamente che il sito è accessibile solo da un numero limitato di nomi di dominio; quello che si è tentato di usare (<span class=\"font-monospace\">%s</span>) potrebbe non essere tra questi. Contattare l'host se non è chiaro il motivo per cui si riceve questo messaggio."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH2"
-msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your site is on - which requires contacting the respective host to help you address."
-msgstr "Consultare la <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">documentazione sugli errori di cURL</a> per ulteriori informazioni sul codice di errore specifico."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_BLAH1"
-msgid "Panopticon uses its own plugin, “Akeeba Panopticon Connector for WordPress”, to provide the necessary API through WordPress\' JSON services API (<code>wp-json</code>)."
-msgstr "Panopticon utilizza un proprio plugin, «Akeeba Panopticon Connector for WordPress», per fornire l'API necessaria tramite l'API dei servizi JSON di WordPress (<code>wp-json</code>)."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_BLAH2"
-msgid "Please go to your site\'s wp-admin backend and click on Plugins. Search for the “Akeeba Panopticon Connector for WordPress” plugin and enable it."
-msgstr "Accedere al backend wp-admin del sito e cliccare su Plugin. Cercare il "Akeeba Panopticon Connector for WordPress" e assicurarsi che sia installato e abilitato."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_USER_REGISTRATION_HELP"
-msgid "Controls whether new users can create their own accounts. In \'Admin approval\' mode, an administrator must approve new accounts. In \'Self-approval\' mode, users activate their account via an email link."
-msgstr "Controlla se i nuovi utenti possono creare i propri account. In modalità 'Approvazione amministratore', un amministratore deve approvare manualmente ogni nuova registrazione. In modalità 'Auto-approvazione', l'utente deve solo attivare l'account tramite un link email."
-
-#, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_TIMEZONE_NOTICE"
-msgid "The check schedule is a <a href=\'%s\' target=\'_blank\'>CRON expression</a>. It uses the %s time zone."
-msgstr "La pianificazione della verifica è un'<a href=\'%s\' target=\'_blank\'>espressione CRON</a>. Usa il fuso orario %s."
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_SELECT_SITE"
-msgid "Select site \"%s\""
-msgstr "Seleziona sito \"%s\""
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_QUOTA_STATUS"
-msgid "%1\$d of %2\$d API tokens created"
 msgstr "%1\$d di %2\$d token API creati"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_LBL_SCOPES"
+msgid "Scopes"
+msgstr "Ambiti"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_LBL_SCOPES_DESC"
+msgid "Select the API operations this token is allowed to perform. Leave all unchecked to grant access to all scopes (default)."
+msgstr "Selezionare le operazioni API che questo token è autorizzato a eseguire. Lasciare tutto deselezionato per concedere accesso a tutte le operazioni."
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_LBL_SEARCH_DESCRIPTION"
+msgid "Search by description"
+msgstr "Cerca per descrizione"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_LBL_SELECT_ENABLED"
+msgid "— Select state —"
+msgstr "— Seleziona stato —"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_GROUP_SELFUPDATE"
+msgid "Self-Update"
+msgstr "Auto-aggiornamento"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_GROUP_SITES"
+msgid "Sites"
+msgstr "Siti"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_GROUP_SYSCONFIG"
+msgid "System Configuration"
+msgstr "Configurazione di sistema"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_GROUP_TASKS"
+msgid "Tasks"
+msgstr "Attività"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SELFUPDATE_READ"
+msgid "Read update info"
+msgstr "Leggi info aggiornamento"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SELFUPDATE_READ_DESC"
+msgid "Read self-update status and available version information."
+msgstr "Leggi lo stato dell'auto-aggiornamento e le informazioni sulla versione disponibile."
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SELFUPDATE_WRITE"
+msgid "Perform updates"
+msgstr "Esegui aggiornamenti"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SELFUPDATE_WRITE_DESC"
+msgid "Download, install, and finalise Panopticon self-updates."
+msgstr "Scarica, installa e finalizza gli auto-aggiornamenti di Panopticon."
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_CMS_UPDATE"
+msgid "CMS updates"
+msgstr "Aggiornamenti CMS"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_CMS_UPDATE_DESC"
+msgid "Trigger, cancel, or clear CMS (Joomla/WordPress) core update operations."
+msgstr "Avvia, annulla o cancella le operazioni di aggiornamento del core CMS (Joomla/WordPress)."
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_EXTENSIONS"
+msgid "Manage extensions"
+msgstr "Gestisci estensioni"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_EXTENSIONS_DESC"
+msgid "List extensions, refresh extension data, manage download keys, and schedule or cancel extension updates."
+msgstr "Elenca estensioni, aggiorna dati estensioni, gestisci chiavi di download e pianifica o annulla aggiornamenti estensioni."
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_READ"
+msgid "Read sites"
+msgstr "Leggi siti"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_READ_DESC"
+msgid "List sites and read their details, configuration, and status."
+msgstr "Elenca i siti e leggi i loro dettagli, configurazione e stato."
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_REFRESH"
+msgid "Refresh sites"
+msgstr "Aggiorna siti"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_REFRESH_DESC"
+msgid "Trigger a manual data refresh for a site."
+msgstr "Avvia un aggiornamento manuale dei dati per un sito."
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_WRITE"
+msgid "Write sites"
+msgstr "Scrivi siti"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SITES_WRITE_DESC"
+msgid "Add new sites and modify existing site settings."
+msgstr "Aggiungi nuovi siti e modifica le impostazioni dei siti esistenti."
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SYSCONFIG_READ"
+msgid "Read configuration"
+msgstr "Leggi configurazione"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SYSCONFIG_READ_DESC"
+msgid "Read non-sensitive system configuration parameters."
+msgstr "Leggi i parametri di configurazione di sistema non sensibili."
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SYSCONFIG_WRITE"
+msgid "Write configuration"
+msgstr "Scrivi configurazione"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_SYSCONFIG_WRITE_DESC"
+msgid "Set system configuration parameters."
+msgstr "Imposta i parametri di configurazione di sistema."
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_TASKS_READ"
+msgid "Read tasks"
+msgstr "Leggi attività"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_TASKS_READ_DESC"
+msgid "List and read task details."
+msgstr "Elenca e leggi i dettagli delle attività."
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_TASKS_WRITE"
+msgid "Write tasks"
+msgstr "Scrivi attività"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_SCOPE_TASKS_WRITE_DESC"
+msgid "Create and modify scheduled tasks."
+msgstr "Crea e modifica le attività pianificate."
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_TABLE_HEAD_DESCRIPTION"
+msgid "Description"
+msgstr "Descrizione"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_TABLE_HEAD_LAST_USED"
+msgid "Last Used"
+msgstr "Ultimo utilizzo"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_TITLE_EDIT"
+msgid "Edit API Token"
+msgstr "Modifica token API"
+
+#, phpformat
+msgctxt "PANOPTICON_APITOKENS_TITLE_NEW"
+msgid "New API Token"
+msgstr "Nuovo token API"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_API_TOKEN_LIMIT"
+msgid "API Token Limit"
+msgstr "Limite token API"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_API_TOKEN_LIMIT_HELP"
+msgid "Override the global API token limit for users in this group. Leave empty to use the global default. Set to 0 to deny API access to group members (unless another group they belong to grants a higher limit)."
+msgstr "Sovrascrive il limite globale di token API per gli utenti di questo gruppo. Lasciare vuoto per utilizzare il valore predefinito globale."
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_API_TOKEN_LIMIT_PLACEHOLDER"
+msgid "(Use global default)"
+msgstr "(Usa predefinito globale)"
+
+#, phpformat
+msgctxt "PANOPTICON_LBL_APITOKEN_COPIED"
+msgid "The API token has been copied."
+msgstr "Il token API è stato copiato."
+
+#, phpformat
+msgctxt "PANOPTICON_LBL_APITOKEN_DELETED"
+msgid "The selected API tokens have been deleted."
+msgstr "I token API selezionati sono stati eliminati."
+
+#, phpformat
+msgctxt "PANOPTICON_LBL_APITOKEN_SAVED"
+msgid "The API token has been saved."
+msgstr "Il token API è stato salvato."
+
+#, phpformat
+msgctxt "PANOPTICON_LBL_MODIFIED_BY"
+msgid "Modified by"
+msgstr "Modificato da"
+
+#, phpformat
+msgctxt "PANOPTICON_LBL_MODIFIED_ON"
+msgid "Modified on"
+msgstr "Modificato il"
+
+#, phpformat
+msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_FILESCANNER_FAILED"
+msgid "PHP File Change Scanner: Task Failure"
+msgstr "Scanner modifiche file PHP: Attività fallita"
+
+#, phpformat
+msgctxt "PANOPTICON_SITES_FIELD_CONFIG_CORE_UPDATE_EMAIL_LOG_GROUPS"
+msgid "Attach Log File for These Groups"
+msgstr "Allega file di log per questi gruppi"
+
+#, phpformat
+msgctxt "PANOPTICON_SITES_FIELD_CONFIG_CORE_UPDATE_EMAIL_LOG_GROUPS_HELP"
+msgid "Override the global setting: select which user groups receive the task log file as an email attachment on failure. Leave empty to use the global Panopticon setting."
+msgstr "Sovrascrive l'impostazione globale: selezionare i gruppi utenti che ricevono il file di log dell'attività come allegato email."
+
+#, phpformat
+msgctxt "PANOPTICON_SITES_FIELD_CONFIG_EXTENSIONS_UPDATE_TIME"
+msgid "Time Of The Day to Install Extension Updates On (Hour:Minute)"
+msgstr "Orario di installazione degli aggiornamenti estensioni (Ora:Minuto)"
+
+#, phpformat
+msgctxt "PANOPTICON_SITES_FIELD_CONFIG_EXTENSIONS_UPDATE_TIME_HELP"
+msgid "The time expressed in the %s timezone. If updates are found <em>after</em> this time of the day the update installation will take place on the next calendar day. Avoid using the Daylight Savings Time changeover time of the day (usually: between 2am and 4am); otherwise, update scheduling will act in what you perceive to be a “weird” or “wrong” way if an update is found on the day of the Daylight Savings Time changeover. Manually-triggered updates always run immediately, regardless of this setting."
+msgstr "L'orario espresso nel fuso orario %s. Se gli aggiornamenti vengono trovati <em>dopo</em> questo orario del giorno, verranno installati il giorno successivo."
+
+#, phpformat
+msgctxt "PANOPTICON_SITES_FIELD_CONFIG_EXTENSIONS_UPDATE_WHEN"
+msgid "When Should Updates Be Installed"
+msgstr "Quando installare gli aggiornamenti"
+
+#, phpformat
+msgctxt "PANOPTICON_SITES_OPT_CONFIG_EXTENSIONS_UPDATE_WHEN_IMMEDIATELY"
+msgid "Immediately"
+msgstr "Immediatamente"
+
+#, phpformat
+msgctxt "PANOPTICON_SITES_OPT_CONFIG_EXTENSIONS_UPDATE_WHEN_TIME"
+msgid "Time of Day"
+msgstr "Orario del giorno"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_API_TOKENS_PER_USER_MAX"
+msgid "Maximum tokens per user"
+msgstr "Numero massimo di token per utente"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_API_TOKENS_PER_USER_MAX_HELP"
+msgid "The maximum number of enabled, non-expired API tokens a user may hold. User groups can override this on a per-group basis. Set to 0 to deny API access to all users by default (individual groups may still grant access via their own override)."
+msgstr "Il numero massimo di token API abilitati e non scaduti che un utente può possedere. I gruppi utenti possono sovrascrivere questa impostazione."
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_LOG_ATTACHMENT_GROUPS"
+msgid "Attach Log File to These Groups"
+msgstr "Allega file di log a questi gruppi"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_LOG_ATTACHMENT_GROUPS_HELP"
+msgid "Select which user groups receive the task log file as an email attachment when a core or extension update fails. Leave empty to send the attachment to all notification recipients."
+msgstr "Selezionare i gruppi utenti che ricevono il file di log dell'attività come allegato email quando un aggiornamento core o estensione fallisce."
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_APITOKENS"
+msgid "API Tokens"
+msgstr "Token API"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_MCP"
@@ -15734,7 +13264,7 @@ msgstr "Strumenti MCP disabilitati"
 
 #, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_MCP_DISALLOWED_TOOLS_HELP"
-msgid "MCP tools that members of this group may NOT use. Important: access is granted if ANY of a user's groups allows a tool. A tool is only blocked for a user when EVERY group they belong to disables it. This is the opposite of Joomla's \"deny wins\" logic. The globally disabled tools list in System Configuration always takes precedence."
+msgid "MCP tools that members of this group may NOT use. Important: access is granted if ANY of a user\'s groups allows a tool. A tool is only blocked for a user when EVERY group they belong to disables it. This is the opposite of Joomla\'s “deny wins” logic. The globally disabled tools list in System Configuration always takes precedence."
 msgstr "Gli strumenti MCP che i membri di questo gruppo NON possono usare. Importante: l'accesso viene concesso se ANCHE UNO SOLO dei gruppi dell'utente consente uno strumento. Uno strumento viene bloccato per un utente solo quando OGNI gruppo a cui appartiene lo disabilita. Questo è l'opposto della logica di Joomla \"il diniego vince\". L'elenco degli strumenti disabilitati globalmente nella Configurazione di sistema ha sempre la precedenza."
 
 

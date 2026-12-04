@@ -1225,7 +1225,7 @@ msgstr "Sicherung vor der Aktualisierung von Website %d (%s) wird fortgesetzt"
 
 #, phpformat
 msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_LOG_BACKUP_FAIL"
-msgid "Failed to take a backup before updating site %d (%s); update canceled"
+msgid "Failed to take a backup before updating site %d (%s); update cancelled"
 msgstr "Sicherung vor der Aktualisierung von Website %d (%s) fehlgeschlagen; Aktualisierung abgebrochen"
 
 #, phpformat
@@ -4885,7 +4885,7 @@ msgstr "Einige Linux-Distributionen, wie Red Hat Enterprise Linux und Ubuntu Ser
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_PHP_LTS_P2"
-msgid "Please note that this typically requires an additional, often expensive, per-server license. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
+msgid "Please note that this typically requires an additional, often expensive, per-server licence. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
 msgstr "Bitte beachten Sie, dass dafür in der Regel eine zusätzliche, oft teure Pro-Server-Lizenz erforderlich ist. Darüber hinaus können einige Sicherheitskorrekturen, die Änderungen an der internen PHP-Architektur erfordern, nicht auf diese alten PHP-Versionen angewendet werden. Schließlich werden funktionale Probleme („Bugs\") und die Kompatibilität mit neueren Internetstandards und Best Practices <em>niemals</em> behoben."
 
 #, phpformat
@@ -6674,7 +6674,7 @@ msgstr "Sie können die Systemkonfiguration in Panopticon nicht anzeigen oder be
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_ERR_USING_ENVIRONMENT"
-msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerized and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
+msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerised and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
 msgstr "Sie können die Systemkonfiguration in Panopticon nicht anzeigen oder bearbeiten, wenn es containerisiert läuft und Sie die Umgebungsvariable <code>PANOPTICON_USING_ENV</code> auf 1 gesetzt haben. Bitte konfigurieren Sie Panopticon stattdessen über Umgebungsvariablen."
 
 #, phpformat
@@ -9244,7 +9244,7 @@ msgstr "Über"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_LICENSE"
-msgid "License"
+msgid "Licence"
 msgstr "Lizenz"
 
 #, phpformat
@@ -9264,7 +9264,7 @@ msgstr "Copyright &copy; %s Akeeba Ltd"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_PLEASE_READ_LICENSE"
-msgid "For the complete text of the software license, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
+msgid "For the complete text of the software licence, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
 msgstr "Den vollständigen Text der Softwarelizenz finden Sie in der <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a>-Datei, die der Software beiliegt."
 
 #, phpformat
@@ -9274,7 +9274,7 @@ msgstr "Enthaltene Drittanbieter-Software"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_3PD_SOFTWARE_ABOUT"
-msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive license. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
+msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive licence. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
 msgstr "Software entsteht nicht im luftleeren Raum. Wir bauen auf der Arbeit anderer Personen und Organisationen auf, die freundlicherweise ihre Software-Bibliotheken unter einer freizügigen Lizenz zur Verfügung gestellt haben. Nachfolgend finden Sie die in Akeeba Panopticon enthaltene Drittanbieter-Software, ihre Versionsnummern und ihre Integritätsprüfsummen – im Wesentlichen eine Software-Stückliste (SBOM), die Sie möglicherweise aus Compliance-Gründen benötigen."
 
 #, phpformat
@@ -10119,7 +10119,7 @@ msgstr "<p>Dies ist ein Demo-Multi-Faktor-Authentifizierungs-Plugin für Panopti
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE"
-msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customized by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customised by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
 msgstr "<p class=\"alert alert-info\">Die Nachrichten, die ober- und unterhalb des Codebereichs erscheinen, können durch Überschreiben der Sprachzeichenfolgen <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> und <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code> angepasst werden.</p>"
 
 #, phpformat
@@ -10134,7 +10134,7 @@ msgstr "<p>Geben Sie unten ein Passwort ein. Dieses Passwort muss nach der Anmel
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE"
-msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customized by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customised by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
 msgstr "<p class=\"alert alert-info\">Die Nachrichten, die ober- und unterhalb des Einrichtungsbereichs erscheinen, können durch Überschreiben der Sprachzeichenfolgen <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> und <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code> angepasst werden.</p>"
 
 #, phpformat
@@ -12940,7 +12940,7 @@ msgstr "Sie haben die maximale Anzahl aktivierter API-Token erreicht. Bitte lös
 #, phpformat
 msgctxt "PANOPTICON_APITOKENS_LBL_QUOTA_STATUS"
 msgid "%1$d of %2$d API tokens created"
-msgstr "%1$d von %2$d API-Token erstellt"
+msgstr "%1\$d von %2\$d API-Token erstellt"
 
 #, phpformat
 msgctxt "PANOPTICON_APITOKENS_LBL_API_ACCESS_DENIED"
@@ -13211,11 +13211,6 @@ msgstr "Sie haben keine Berechtigung, diese Aktion auszuführen."
 msgctxt "PANOPTICON_API_ERR_INVALID_JSON"
 msgid "Invalid JSON in request body."
 msgstr "Ungültiger JSON im Anfrage-Body."
-
-#, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_QUOTA_STATUS"
-msgid "%1\$d of %2\$d API tokens created"
-msgstr "%1\$d von %2\$d API-Token erstellt"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_MCP"
