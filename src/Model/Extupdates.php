@@ -144,53 +144,18 @@ class Extupdates extends Model
 
 		foreach ($iterator as $item)
 		{
-			$incomingExtensions    = $this->extractFilteredExtensions($item);
-			$this->totalExtensions += count($incomingExtensions);
-
-			if (!$ignoreLimits && count($extensions) < $limit)
-			{
-				$extensions = array_merge($extensions, $incomingExtensions);
-			}
-
-			unset($incomingExtensions);
-
-			if ($ignoreLimits)
-			{
-				continue;
-			}
-
-			// Do I need to apply the FROM limit?
-			if ($from > 0)
-			{
-				if ($from >= count($extensions))
-				{
-					/**
-					 * $from is more than or exactly equal to how many I have, e.g. from=10, and I have 8 extensions.
-					 *
-					 * Reduce $from by the number of extensions I currently have, and empty the array.
-					 */
-					$from       -= count($extensions);
-					$extensions = [];
-				}
-				else
-				{
-					/**
-					 * $from is lower than what I have. Use array_slice.
-					 */
-					$extensions = array_slice($extensions, $from, preserve_keys: true);
-					$from       = 0;
-				}
-			}
-
-			// Do I need to apply the $limit?
-			if ($limit > 0 && count($extensions) > $limit)
-			{
-				// Since I have reached my limit I can return a clamped array slice
-				$extensions = array_slice($extensions, 0, $limit);
-			}
+			$extensions = array_merge($extensions, $this->extractFilteredExtensions($item));
 		}
 
-		return $extensions;
+		$this->totalExtensions = count($extensions);
+
+		if ($ignoreLimits)
+		{
+			return $extensions;
+		}
+
+		// A limit of 0 is the "All" page size.
+		return array_slice($extensions, max(0, $from), $limit > 0 ? $limit : null, true);
 	}
 
 	public function getTotalExtensions(): int

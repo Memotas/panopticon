@@ -15,6 +15,7 @@ Akeeba Panopticon 2.5.1
 # [MEDIUM] Joomla! auto-updates: on MariaDB, up-to-date sites could be emailed about or queued for an update [gh-1119]
 # [MEDIUM] WordPress auto-updates: on MariaDB, up-to-date sites could be emailed about or queued for an update [gh-1119]
 # [MEDIUM] Sites list: the "Core update: Yes" filter and CLI site:list --core-update showed no sites [gh-1119]
+# [MEDIUM] Extension Updates: the "All" page size showed no extension updates at all
 # [MEDIUM] Domain name expiry warnings: a failed email was never retried and delayed the remaining sites [gh-1119]
 # [MEDIUM] SSL/TLS expiry warnings: a failed email was never retried and delayed the remaining sites [gh-1119]
 # [LOW] Sites list: on MariaDB, the "no core updates" filter left out some up-to-date sites [gh-1119]
