@@ -10,6 +10,7 @@ namespace Akeeba\Panopticon\Model;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Factory;
+use Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel;
 use Akeeba\Panopticon\Library\Enumerations\ReportAction;
 use Akeeba\Panopticon\Library\User\User;
 use Awf\Container\Container;
@@ -136,11 +137,13 @@ class Reports extends DataModel
 	 * @param   string       $extensionName  The human-readable extension name, e.g. "An Example"
 	 * @param   string|null  $oldVersion     The old version of the extension
 	 * @param   string|null  $newVersion     The latest available version of the extension
+	 * @param   int|null     $securityLevel  The security level of the update (1-4), null if not a security release
 	 *
 	 * @since   1.0.4
 	 */
 	public static function fromExtensionUpdateFound(
-		int $site_id, string $extensionKey, string $extensionName, ?string $oldVersion, ?string $newVersion
+		int $site_id, string $extensionKey, string $extensionName, ?string $oldVersion, ?string $newVersion,
+		?int $securityLevel = null
 	): static
 	{
 		$item         = self::fromCoreUpdateFound($site_id, $oldVersion, $newVersion);
@@ -149,6 +152,7 @@ class Reports extends DataModel
 
 		$context->set('extension.key', $extensionKey);
 		$context->set('extension.name', $extensionName);
+		$context->set('security', $securityLevel);
 
 		$item->context = $context;
 
@@ -165,12 +169,13 @@ class Reports extends DataModel
 	 * @param   string|null  $newVersion      The latest available version of the extension
 	 * @param   bool|null    $success         Was the update successful?
 	 * @param   mixed        $furtherContext  Any further context
+	 * @param   int|null     $securityLevel   The security level of the update (1-4), null if not a security release
 	 *
 	 * @since   1.0.4
 	 */
 	public static function fromExtensionUpdateInstalled(
 		int $site_id, string $extensionKey, string $extensionName, ?string $oldVersion, ?string $newVersion,
-		?bool $success = null, mixed $furtherContext = null
+		?bool $success = null, mixed $furtherContext = null, ?int $securityLevel = null
 	): static
 	{
 		$item         = self::fromCoreUpdateInstalled($site_id, $oldVersion, $newVersion, $success, $furtherContext);
@@ -179,10 +184,24 @@ class Reports extends DataModel
 
 		$context->set('extension.key', $extensionKey);
 		$context->set('extension.name', $extensionName);
+		$context->set('security', $securityLevel);
 
 		$item->context = $context;
 
 		return $item;
+	}
+
+	/**
+	 * Returns the security level of the extension update this report entry is about, if any.
+	 *
+	 * Older entries have no `security` context key; they, and level 0, are not security releases.
+	 *
+	 * @return  ExtensionSecurityLevel|null
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function getSecurityLevel(): ?ExtensionSecurityLevel
+	{
+		return ExtensionSecurityLevel::fromMixed($this->context->get('security'));
 	}
 
 	/**

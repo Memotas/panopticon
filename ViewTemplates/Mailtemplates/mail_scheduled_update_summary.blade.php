@@ -92,6 +92,10 @@ $extensionNameHuman = match ($site->cmsType())
                         @endif
                     @endif
                     – from {{{ $item['current'] }}} to {{{ $item['new'] }}}
+                    @if (\Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel::fromMixed($item['security'] ?? null) !== null)
+                        <?php $secLevel = \Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel::fromMixed($item['security']); ?>
+                        – <strong style="color: {{ in_array($secLevel->value, [3, 4]) ? 'orangered' : 'darkorange' }}">{{{ sprintf($this->getLanguage()->text('PANOPTICON_EXTSECURITY_LBL_BADGE'), $this->getLanguage()->text($secLevel->languageKey())) }}}</strong>
+                    @endif
                 </li>
             @endforeach
         </ul>

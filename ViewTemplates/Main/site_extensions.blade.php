@@ -18,6 +18,7 @@ use Akeeba\Panopticon\View\Main\Html;
 
 $extensions    = $this->getExtensions($config);
 $numUpdates    = $this->getNumberOfExtensionUpdates($extensions);
+$numSecurity   = $this->getNumberOfExtensionSecurityUpdates($extensions);
 $numKeyMissing = $this->getNumberOfKeyMissingExtensions($extensions);
 $lastError     = $this->getLastExtensionsUpdateError($config);
 ?>
@@ -116,12 +117,25 @@ $lastError     = $this->getLastExtensionsUpdateError($config);
 			@endif
 			@if ($numUpdates)
 				<div>
-					<div class="badge text-bg-warning"
+					<?php
+					$upgradeTooltip = $this->getLanguage()->plural('PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADE_N', $numUpdates);
+
+					if ($numSecurity > 0)
+					{
+						$upgradeTooltip .= ', ' . $this->getLanguage()->plural(
+							'PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N', $numSecurity
+						);
+					}
+					?>
+					<div class="badge {{ $numSecurity > 0 ? 'text-bg-danger' : 'text-bg-warning' }}"
 						data-bs-toggle="tooltip" data-bs-placement="bottom"
-						data-bs-title="@plural('PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADE_N', $numUpdates)"
+						data-bs-title="{{{ $upgradeTooltip }}}"
 					>
 						<span class="fa ta-fw fa-box-open" aria-hidden="true"></span>
 						<span class="visually-hidden">@lang('PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADES_FOUND')</span>
+						@if ($numSecurity > 0)
+							<span class="visually-hidden">@plural('PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N', $numSecurity)</span>
+						@endif
 						{{ $numUpdates }}
 					</div>
 				</div>

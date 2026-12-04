@@ -1,17 +1,41 @@
 # Language files
 
-## Which file to edit
+## The translation process in this repository
 
-`languages/en-GB.ini` is the only hand-edited INI file. Every other language is edited in its `languages/LANG.po`
-`msgstr` and compiled to `LANG.ini` with `phing language` (`php assets/po_to_ini.php --all`). After changing en-GB,
-regenerate `languages/panopticon.pot` with `phing create-pot` (`php assets/ini_to_po.php --pot`), and translate the new
-or changed keys in every `.po` file in the same change. Per-language glossaries are `languages/LANG.glossary.md`.
+1. **English strings** (add, change, remove): edit `languages/en-GB.ini`, the only hand-edited INI file. Then run
+   `phing create-pot`, which regenerates `languages/panopticon.pot`, the template the `.po` files translate against.
+2. **Translations**: edit `languages/LANG.po` (every language, in the same change as the en-GB edit). For a new key,
+   add an entry copied from the POT and fill in `msgstr`. For a changed English text, copy the POT's new `msgid` over
+   the old one and update `msgstr` if the meaning changed. For a removed key, delete the entry. Then run
+   `phing language`, which compiles every `.po` into its `LANG.ini`.
 
-**Why:** the `.ini` translations are build output; a hand edit is overwritten by the next `phing language`.
+Per-language glossaries are `languages/LANG.glossary.md`.
 
-**How to apply:** edit `msgstr` lines in place. Don't regenerate a translation's `.po` from its `.ini` with
+**Why:** the `.ini` translations are build output; a hand edit is overwritten by the next `phing language`. Updating
+only `msgstr` and never the `msgid` let 8–28 keys per language drift from en-GB, and about 1,300 duplicate entries
+pile up, before a clean-up in December 2026.
+
+**How to apply:** edit entries in place. Don't regenerate a translation's `.po` from its `.ini` with
 `ini_to_po.php LANG` unless you have to: it rewrites the whole file and drops the wrapping and comments translation
 tools leave there.
+
+## `po_to_ini` is forgiving in ways that hide damage
+
+`LanguageTools::convertToIni()` doesn't validate the PO file, and:
+
+- only saves an entry when a **blank line** follows it; without one, the next `msgctxt` replaces its key and the
+  translation is silently lost
+- lets a **duplicate** `msgctxt` overwrite the earlier one: the key keeps its first position, with the last non-empty
+  `msgstr`
+- trims every `"` from both ends of a string, so an unescaped `"` at the end of a `msgstr` disappears from the
+  translation
+
+**Why:** all three were found in the shipped `.po` files: missing blank lines hidden by duplicates, and Russian and
+Swedish messages missing their closing quotation mark.
+
+**How to apply:** keep exactly one entry per key, separated by a blank line, with `"` escaped as `\"` inside every
+`msgid`/`msgstr` string. After `phing language`, check that no key disappeared from a compiled `.ini` you didn't mean
+to remove.
 
 ## Write each escape exactly once
 

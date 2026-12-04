@@ -80,6 +80,11 @@ defined('AKEEBA') || die;
             {{{ $oldVersion }}} → {{{ $newVersion }}}
         </div>
     @endif
+    @if ($item->getSecurityLevel() !== null)
+        <div style="font-weight: bold; color: {{ in_array($item->getSecurityLevel()->value, [3, 4]) ? 'orangered' : 'darkorange' }}">
+            🛡️ {{{ sprintf($this->getLanguage()->text('PANOPTICON_EXTSECURITY_LBL_BADGE'), $this->getLanguage()->text($item->getSecurityLevel()->languageKey())) }}}
+        </div>
+    @endif
 @endrepeatable
 @repeatable('renderCoreUpdateInstalled', $item)
     <?php
@@ -139,6 +144,11 @@ defined('AKEEBA') || die;
             {{{ $oldVersion }}} → {{{ $newVersion }}}
         </div>
     @endif
+    @if ($item->getSecurityLevel() !== null)
+        <div style="font-weight: bold; color: {{ in_array($item->getSecurityLevel()->value, [3, 4]) ? 'orangered' : 'darkorange' }}">
+            🛡️ {{{ sprintf($this->getLanguage()->text('PANOPTICON_EXTSECURITY_LBL_BADGE'), $this->getLanguage()->text($item->getSecurityLevel()->languageKey())) }}}
+        </div>
+    @endif
 @endrepeatable
 @repeatable('renderExtUpdateInstalled', $item)
     <?php
@@ -165,6 +175,11 @@ defined('AKEEBA') || die;
     @if (!empty($oldVersion) && !empty($newVersion))
         <div style="color: lightsteelblue">
             {{{ $oldVersion }}} → {{{ $newVersion }}}
+        </div>
+    @endif
+    @if ($item->getSecurityLevel() !== null)
+        <div style="font-weight: bold; color: {{ in_array($item->getSecurityLevel()->value, [3, 4]) ? 'orangered' : 'darkorange' }}">
+            🛡️ {{{ sprintf($this->getLanguage()->text('PANOPTICON_EXTSECURITY_LBL_BADGE'), $this->getLanguage()->text($item->getSecurityLevel()->languageKey())) }}}
         </div>
     @endif
 

@@ -1210,7 +1210,7 @@ msgstr "Poursuivre la sauvegarde avant de mettre à jour le site %d (%s)"
 
 #, phpformat
 msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_LOG_BACKUP_FAIL"
-msgid "Failed to take a backup before updating site %d (%s); update canceled"
+msgid "Failed to take a backup before updating site %d (%s); update cancelled"
 msgstr "Échec de la sauvegarde avant la mise à jour du site %d (%s) ; mise à jour annulée"
 
 #, phpformat
@@ -2797,6 +2797,16 @@ msgstr "Il y a %d mises à jour d\'extension disponibles"
 msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADE_N_1"
 msgid "There is one extension update available"
 msgstr "Une mise à jour d\'extension est disponible"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N"
+msgid "including %d security updates"
+msgstr "dont %d mises à jour de sécurité"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N_1"
+msgid "including one security update"
+msgstr "dont une mise à jour de sécurité"
 
 #, phpformat
 msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADES_FOUND"
@@ -4566,112 +4576,112 @@ msgstr "Les informations sur la disponibilité des mises à jour Joomla! sont fo
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_SCHEDULE_OK"
 msgid "Scheduled the WordPress core update."
-msgstr ""
+msgstr "La mise à jour du noyau WordPress a été planifiée."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_ERR_WPUPDATE_SCHEDULE_FAILED"
 msgid "Scheduling the WordPress core update has failed."
-msgstr ""
+msgstr "La planification de la mise à jour du noyau WordPress a échoué."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_SCHEDULE_ERROR_CLEARED"
 msgid "The scheduling error has been cleared."
-msgstr ""
+msgstr "L'erreur de planification a été effacée."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_SCHEDULE_ERROR_NOT_CLEARED"
 msgid "The scheduling error could not be cleared: %s"
-msgstr ""
+msgstr "L'erreur de planification n'a pas pu être effacée : %s"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_UNSCHEDULE_ERR_NOT_SCHEDULED"
 msgid "There is no scheduled update."
-msgstr ""
+msgstr "Il n'y a aucune mise à jour planifiée."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_UNSCHEDULE_ERR_RUNNING"
 msgid "The scheduled update is already running."
-msgstr ""
+msgstr "La mise à jour planifiée est déjà en cours d'exécution."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_ERR_WPUPDATE_UNSCHEDULE_FAILED"
 msgid "Could not cancel the WordPress core update."
-msgstr ""
+msgstr "Impossible d'annuler la mise à jour du noyau WordPress."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_HEAD"
 msgid "WordPress Update"
-msgstr ""
+msgstr "Mise à jour WordPress"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_NO_VERSION_HEAD"
 msgid "Version information missing"
-msgstr ""
+msgstr "Informations de version manquantes"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_NO_VERSION_BODY"
 msgid "Your site has not reported the version of WordPress it is running on."
-msgstr ""
+msgstr "Votre site n'a pas signalé la version de WordPress qu'il utilise."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_AVAILABLE_UPDATE"
 msgid "WordPress %s is available"
-msgstr ""
+msgstr "WordPress %s est disponible"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_CURRENT_VERSION"
 msgid "Your site is currently using WordPress %s."
-msgstr ""
+msgstr "Votre site utilise actuellement WordPress %s."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_IS_PATCH_RELEASE"
 msgid "This is a patch (point) update which is almost always safe."
-msgstr ""
+msgstr "Il s'agit d'une mise à jour corrective (patch) qui est presque toujours sûre."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_IS_MINOR_RELEASE"
 msgid "This is a minor (version family) update which may affect your plugins, and themes."
-msgstr ""
+msgstr "Il s'agit d'une mise à jour mineure (famille de versions) qui peut affecter vos plugins et thèmes."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_MINOR_RELEASE_ADMONISHMENT"
 msgid "It is a good idea to take a backup of your site, and test this update on a copy of your site first."
-msgstr ""
+msgstr "Il est conseillé d'effectuer une sauvegarde de votre site et de tester cette mise à jour sur une copie de votre site au préalable."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_IS_MAJOR_RELEASE"
 msgid "This is a major version update which will most likely affect your plugins, and themes."
-msgstr ""
+msgstr "Il s'agit d'une mise à jour de version majeure qui affectera très probablement vos plugins et thèmes."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_MAJOR_RELEASE_ADMONISHMENT"
 msgid "It is very strongly recommended that you take a backup of your site, and test this update on a copy of your site first."
-msgstr ""
+msgstr "Il est vivement recommandé d'effectuer une sauvegarde de votre site et de tester cette mise à jour sur une copie de votre site au préalable."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_EOL"
 msgid "WordPress %s is unsupported"
-msgstr ""
+msgstr "WordPress %s n'est plus pris en charge"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_CANNOT_INSTALL"
 msgid "The newer WordPress version %s is available but cannot be installed because of your site preferences."
-msgstr ""
+msgstr "La nouvelle version de WordPress %s est disponible mais ne peut pas être installée en raison des préférences de votre site."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_EOL_DATE"
 msgid "WordPress %s became End of Life on %s"
-msgstr ""
+msgstr "WordPress %s est arrivé en fin de vie le %s"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_UP_TO_DATE"
 msgid "WordPress %s is up-to-date"
-msgstr ""
+msgstr "WordPress %s est à jour"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_BTN_WPUPDATE_RELOAD"
 msgid "Reload WordPress update information"
-msgstr ""
+msgstr "Recharger les informations de mise à jour WordPress"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_BTN_WPUPDATE_RELOAD_SR"
@@ -4686,17 +4696,17 @@ msgstr "Les informations de disponibilité des mises à jour WordPress sont four
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_SCHEDULE_UPDATE"
 msgid "Schedule Automatic Update to WordPress %s"
-msgstr ""
+msgstr "Planifier la mise à jour automatique vers WordPress %s"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_PLUGIN_UPDATE_SCHEDULE_OK"
 msgid "Scheduled the plugin / theme update."
-msgstr ""
+msgstr "La mise à jour du plugin / thème a été planifiée."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_ERR_PLUGIN_UPDATE_SCHEDULE_FAILED"
 msgid "Scheduling the plugin / theme update has failed."
-msgstr ""
+msgstr "La planification de la mise à jour du plugin / thème a échoué."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_TEMPLATE_OVERRIDES_CHANGED_N"
@@ -4825,7 +4835,7 @@ msgstr "Certaines distributions Linux, telles que RedHat Enterprise Linux et Ubu
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_PHP_LTS_P2"
-msgid "Please note that this typically requires an additional, often expensive, per-server license. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
+msgid "Please note that this typically requires an additional, often expensive, per-server licence. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
 msgstr "Veuillez noter que cela nécessite généralement une licence supplémentaire, souvent coûteuse, par serveur. De plus, certains correctifs de sécurité nécessitant des modifications dans l\'architecture interne de PHP ne peuvent pas être appliqués dans ces anciennes versions de PHP. Enfin, les problèmes fonctionnels (‘bugs’) et de compatibilité avec les nouvelles normes et bonnes pratiques Internet ne sont <em>jamais</em> résolus."
 
 #, phpformat
@@ -5066,12 +5076,12 @@ msgstr "Avec quel CMS ce site fonctionne-t-il ?"
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_CMSTYPE_OPT_JOOMLA"
 msgid "Joomla!"
-msgstr ""
+msgstr "Joomla!"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_CMSTYPE_OPT_WORDPRESS"
 msgid "WordPress"
-msgstr ""
+msgstr "WordPress"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_CMSTYPE_OPT_OTHER"
@@ -5202,6 +5212,10 @@ msgstr "Mises à jour automatiques disponibles"
 msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_UNSCHEDULED"
 msgid "Manual Updates Available"
 msgstr "Mises à jour manuelles disponibles"
+
+msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_SECURITY"
+msgid "Security Updates Available"
+msgstr "Mises à jour de sécurité disponibles"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_BACKUP_HEAD"
@@ -6045,8 +6059,8 @@ msgstr "La bibliothèque de communication utilisée par PHP (cURL) a signalé l\
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH2"
-msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your Joomla! site is on - which requires contacting the respective host to help you address."
-msgstr "Veuillez consulter la <a href=\'https://curl.se/libcurl/c/libcurl-errors.html\' target=\'_blank\'>référence du code d\'erreur de la bibliothèque cURL</a> pour plus d\'informations sur l\'erreur. Dans la plupart des cas, le problème est un problème de configuration du réseau ou du serveur - soit le serveur sur lequel vous avez installé Panopticon, soit le serveur sur lequel se trouve votre site Joomla! - qui nécessite de contacter l\'hébergeur concerné pour vous aider à le résoudre."
+msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your site is on - which requires contacting the respective host to help you address."
+msgstr "Veuillez consulter la <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">référence des codes d'erreur de la bibliothèque cURL</a> pour plus d'informations sur l'erreur. Dans la plupart des cas, le problème est lié à la configuration réseau ou serveur – soit le serveur sur lequel Panopticon est installé, soit le serveur de votre site – ce qui nécessite de contacter l'hébergeur concerné pour vous aider à résoudre le problème."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_GUZZLE_HEAD"
@@ -6215,8 +6229,8 @@ msgstr "Veuillez accéder au backend de votre site et cliquer sur Système, Gér
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_HEAD"
-msgid "Cannot communicate to the “System - Panopticon Connector for Joomla 3” plugin on your site"
-msgstr "Impossible de communiquer avec le plugin « Système - Panopticon Connector pour Joomla! 3\" sur votre site"
+msgid "Cannot communicate with the “System - Panopticon Connector for Joomla 3” plugin on your site"
+msgstr "Impossible de communiquer avec le plugin « System - Panopticon Connector for Joomla 3 » sur votre site"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_BLAH1"
@@ -6360,7 +6374,7 @@ msgstr "Vous ne pouvez pas afficher ou modifier la configuration système dans P
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_ERR_USING_ENVIRONMENT"
-msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerized and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
+msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerised and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
 msgstr "Vous ne pouvez pas afficher ou modifier la configuration du système dans Panopticon lorsque celui-ci est exécuté en conteneur et que vous avez défini la variable d’environnement <code>PANOPTICON_USING_ENV</code> sur 1. Veuillez configurer Panopticon en définissant les variables d’environnement."
 
 #, phpformat
@@ -7709,19 +7723,24 @@ msgid "Joomla! Extension Update: Update Found"
 msgstr "Mise à jour d\'extension Joomla! : mise à jour trouvée"
 
 #, phpformat
+msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Joomla! Extension Update: Security Update Found"
+msgstr "Mise à jour d'extension Joomla! : mise à jour de sécurité trouvée"
+
+#, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSIONS_UPDATE_DONE"
 msgid "Joomla! Extension Update: Autoupdate Results"
 msgstr "Mise à jour d\'extension Joomla! : Mise à jour automatique des résultats"
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGIN_UPDATE_FOUND"
-msgid "Wordpress Plugin/Theme Update: Update Found"
-msgstr ""
+msgid "WordPress Plugin/Theme Update: Update Found"
+msgstr "Mise à jour du plugin/thème WordPress : Mise à jour trouvée"
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGINS_UPDATE_DONE"
-msgid "Wordpress Plugin/Theme Update: Autoupdate Results"
-msgstr ""
+msgid "WordPress Plugin/Theme Update: Autoupdate Results"
+msgstr "Mise à jour du plugin/thème WordPress : Résultats de la mise à jour automatique"
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_SELFUPDATE_FOUND"
@@ -8230,7 +8249,7 @@ msgstr "Nom d’utilisateur"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_NAME"
-msgid "Full name"
+msgid "Full Name"
 msgstr "Nom complet"
 
 #, phpformat
@@ -8250,8 +8269,8 @@ msgstr "Mot de passe"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD2"
-msgid "Password (repeat)"
-msgstr "Mot de passe (répéter)"
+msgid "Confirm Password"
+msgstr "Confirmer le mot de passe"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD_HELP"
@@ -8357,34 +8376,42 @@ msgstr "Vous devez configurer l'authentification multi-facteurs pour pouvoir acc
 msgctxt "PANOPTICON_USERS_LBL_FORCED_MFA_COMPLETE"
 msgid "You can now click on the Cancel button in the toolbar to return to the application."
 msgstr "Vous pouvez maintenant cliquer sur le bouton Annuler dans la barre d'outils pour revenir à l'application."
+
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_PWRESET_PROMPT"
 msgid "Forgot your password?"
 msgstr "Mot de passe oublié ?"
+
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_PWRESET_HEAD"
 msgid "Request Password Reset"
-msgstr "Demande de réinitialisation du mot de passe"
+msgstr "Demander la réinitialisation du mot de passe"
+
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_PWRESET_INFO"
 msgid "Enter your username and email address in the form below. An email will be sent to you with instructions to reset your password."
-msgstr "Saisir votre nom d’utilisateur et votre adresse électronique dans le formulaire ci-dessous. Un courriel vous sera envoyé avec des instructions pour réinitialiser votre mot de passe."
+msgstr "Saisissez votre nom d'utilisateur et votre adresse e-mail dans le formulaire ci-dessous. Un e-mail vous sera envoyé avec les instructions pour réinitialiser votre mot de passe."
+
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_PWRESET_SUBMIT_BUTTON"
 msgid "Request password reset"
-msgstr "Envoyer la demande"
+msgstr "Demander la réinitialisation du mot de passe"
+
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_PWRESET_SENT"
 msgid "Your password reset request has been submitted."
 msgstr "Votre demande de réinitialisation du mot de passe a été soumise."
+
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_PWRESET_RESET"
 msgid "Your password has been reset. You can now log in."
 msgstr "Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter."
+
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_PWRESET_NOT_RESET"
 msgid "Your password has not been reset."
 msgstr "Votre mot de passe n'a pas été réinitialisé."
+
 #, phpformat
 msgctxt "PANOPTICON_USERS_ERR_PWRESET_DISABLED"
 msgid "Password reset requests are not allowed."
@@ -8394,18 +8421,22 @@ msgstr "Les demandes de réinitialisation du mot de passe ne sont pas autorisée
 msgctxt "PANOPTICON_USERS_LBL_CONFIRMRESET_HEAD"
 msgid "Confirm Password Reset"
 msgstr "Confirmer la réinitialisation du mot de passe"
+
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_CONFIRMRESET_TOKEN"
 msgid "Token"
 msgstr "Jeton"
+
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_CONFIRMRESET_PASSWORD"
 msgid "New Password"
 msgstr "Nouveau mot de passe"
+
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_CONFIRMRESET_SUBMIT_BUTTON"
 msgid "Reset Password"
 msgstr "Réinitialiser le mot de passe"
+
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_TITLE"
 msgid "About"
@@ -8413,7 +8444,7 @@ msgstr "À propos"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_LICENSE"
-msgid "License"
+msgid "Licence"
 msgstr "Licence"
 
 #, phpformat
@@ -8433,7 +8464,7 @@ msgstr "Copyright &copy; %s Akeeba Ltd"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_PLEASE_READ_LICENSE"
-msgid "For the complete text of the software license, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
+msgid "For the complete text of the software licence, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
 msgstr "Pour obtenir le texte complet de la licence logicielle, veuillez lire le fichier <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> fourni avec le logiciel."
 
 #, phpformat
@@ -8443,7 +8474,7 @@ msgstr "Logiciels tiers inclus"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_3PD_SOFTWARE_ABOUT"
-msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive license. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
+msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive licence. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
 msgstr "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive license. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
 
 #, phpformat
@@ -9138,7 +9169,7 @@ msgstr "<p>Il s’agit d’un plugin d’authentification multifacteur de démon
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE"
-msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customized by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customised by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
 msgstr "<p class=\"alert alert-info\">Les messages apparaissant au-dessus et au-dessous de la zone de code peuvent être personnalisés en remplaçant les chaînes de langue <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> et <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
 
 #, phpformat
@@ -9153,7 +9184,7 @@ msgstr "<p>Entrez un mot de passe ci-dessous. Vous devrez saisir ce mot de passe
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE"
-msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customized by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customised by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
 msgstr "<p class=\"alert alert-info\">Les messages apparaissant au-dessus et en dessous de la zone de configuration peuvent être personnalisés en remplaçant les chaînes de langue <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> et <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
 
 #, phpformat
@@ -10337,6 +10368,11 @@ msgid "Installed software update"
 msgstr "Mise à jour du logiciel installée"
 
 #, phpformat
+msgctxt "PANOPTICON_REPORTS_LBL_EXT_UPDATE_SECURITY_INSTALLED"
+msgid "Security release, level %s"
+msgstr "Version de sécurité, niveau %s"
+
+#, phpformat
 msgctxt "PANOPTICON_REPORTS_EXT_CORE_UPDATE_INSTALLED_FAILURE"
 msgid "Failed to install software update"
 msgstr "Impossible d\'installer la mise à jour du logiciel"
@@ -10534,7 +10570,7 @@ msgstr "Bulgare"
 #, phpformat
 msgctxt "PANOPTICON_TINYMCE_LANG_BN_BD"
 msgid "Bengali"
-msgstr ""
+msgstr "Bengali"
 
 #, phpformat
 msgctxt "PANOPTICON_TINYMCE_LANG_CA"
@@ -10709,7 +10745,7 @@ msgstr "Néerlandais"
 #, phpformat
 msgctxt "PANOPTICON_TINYMCE_LANG_NL_BE"
 msgid "Butch (Belgium)"
-msgstr ""
+msgstr "Néerlandais (Belgique)"
 
 #, phpformat
 msgctxt "PANOPTICON_TINYMCE_LANG_OC"
@@ -10869,132 +10905,6 @@ msgctxt "PANOPTICON_TASKTYPE_EXTENSIONINSTALL"
 msgid "Remote Extension Installation"
 msgstr "Installation d'extension à distance"
 
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_SCHEDULE_OK"
-msgid "Scheduled the WordPress core update."
-msgstr "La mise à jour du noyau WordPress a été planifiée."
-
-msgctxt "PANOPTICON_SITE_ERR_WPUPDATE_SCHEDULE_FAILED"
-msgid "Scheduling the WordPress core update has failed."
-msgstr "La planification de la mise à jour du noyau WordPress a échoué."
-
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_SCHEDULE_ERROR_CLEARED"
-msgid "The scheduling error has been cleared."
-msgstr "L'erreur de planification a été effacée."
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_SCHEDULE_ERROR_NOT_CLEARED"
-msgid "The scheduling error could not be cleared: %s"
-msgstr "L'erreur de planification n'a pas pu être effacée : %s"
-
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_UNSCHEDULE_ERR_NOT_SCHEDULED"
-msgid "There is no scheduled update."
-msgstr "Il n'y a aucune mise à jour planifiée."
-
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_UNSCHEDULE_ERR_RUNNING"
-msgid "The scheduled update is already running."
-msgstr "La mise à jour planifiée est déjà en cours d'exécution."
-
-msgctxt "PANOPTICON_SITE_ERR_WPUPDATE_UNSCHEDULE_FAILED"
-msgid "Could not cancel the WordPress core update."
-msgstr "Impossible d'annuler la mise à jour du noyau WordPress."
-
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_HEAD"
-msgid "WordPress Update"
-msgstr "Mise à jour WordPress"
-
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_NO_VERSION_HEAD"
-msgid "Version information missing"
-msgstr "Informations de version manquantes"
-
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_NO_VERSION_BODY"
-msgid "Your site has not reported the version of WordPress it is running on."
-msgstr "Votre site n'a pas signalé la version de WordPress qu'il utilise."
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_AVAILABLE_UPDATE"
-msgid "WordPress %s is available"
-msgstr "WordPress %s est disponible"
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_CURRENT_VERSION"
-msgid "Your site is currently using WordPress %s."
-msgstr "Votre site utilise actuellement WordPress %s."
-
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_IS_PATCH_RELEASE"
-msgid "This is a patch (point) update which is almost always safe."
-msgstr "Il s'agit d'une mise à jour corrective (patch) qui est presque toujours sûre."
-
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_IS_MINOR_RELEASE"
-msgid "This is a minor (version family) update which may affect your plugins, and themes."
-msgstr "Il s'agit d'une mise à jour mineure (famille de versions) qui peut affecter vos plugins et thèmes."
-
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_MINOR_RELEASE_ADMONISHMENT"
-msgid "It is a good idea to take a backup of your site, and test this update on a copy of your site first."
-msgstr "Il est conseillé d'effectuer une sauvegarde de votre site et de tester cette mise à jour sur une copie de votre site au préalable."
-
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_IS_MAJOR_RELEASE"
-msgid "This is a major version update which will most likely affect your plugins, and themes."
-msgstr "Il s'agit d'une mise à jour de version majeure qui affectera très probablement vos plugins et thèmes."
-
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_MAJOR_RELEASE_ADMONISHMENT"
-msgid "It is very strongly recommended that you take a backup of your site, and test this update on a copy of your site first."
-msgstr "Il est vivement recommandé d'effectuer une sauvegarde de votre site et de tester cette mise à jour sur une copie de votre site au préalable."
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_EOL"
-msgid "WordPress %s is unsupported"
-msgstr "WordPress %s n'est plus pris en charge"
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_CANNOT_INSTALL"
-msgid "The newer WordPress version %s is available but cannot be installed because of your site preferences."
-msgstr "La nouvelle version de WordPress %s est disponible mais ne peut pas être installée en raison des préférences de votre site."
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_EOL_DATE"
-msgid "WordPress %s became End of Life on %s"
-msgstr "WordPress %s est arrivé en fin de vie le %s"
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_UP_TO_DATE"
-msgid "WordPress %s is up-to-date"
-msgstr "WordPress %s est à jour"
-
-msgctxt "PANOPTICON_SITE_BTN_WPUPDATE_RELOAD"
-msgid "Reload WordPress update information"
-msgstr "Recharger les informations de mise à jour WordPress"
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_BTN_WPUPDATE_RELOAD_SR"
-msgid "Reload WordPress update information for site "%s""
-msgstr "Recharger les informations de mise à jour WordPress pour le site \"%s\""
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_SOURCE_INFO"
-msgid "The WordPress update availability information is provided by your site. WordPress End-of-Life dates come from <a href=\"%s\" target=\"_blank\">%1$s</a>. The WordPress project does not publish end of security updates and / or end of life dates ahead of time, which is why this information is not displayed in Panopticon."
-msgstr "Les informations de disponibilité des mises à jour WordPress sont fournies par votre site. Les dates de fin de vie de WordPress proviennent de <a href=\"%s\" target=\"_blank\">%1$s</a>. Le projet WordPress ne publie pas les dates de fin des mises à jour de sécurité et/ou de fin de vie à l'avance, ce qui explique pourquoi ces informations ne sont pas affichées dans Panopticon."
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_SCHEDULE_UPDATE"
-msgid "Schedule Automatic Update to WordPress %s"
-msgstr "Planifier la mise à jour automatique vers WordPress %s"
-
-msgctxt "PANOPTICON_SITE_LBL_PLUGIN_UPDATE_SCHEDULE_OK"
-msgid "Scheduled the plugin / theme update."
-msgstr "La mise à jour du plugin / thème a été planifiée."
-
-msgctxt "PANOPTICON_SITE_ERR_PLUGIN_UPDATE_SCHEDULE_FAILED"
-msgid "Scheduling the plugin / theme update has failed."
-msgstr "La planification de la mise à jour du plugin / thème a échoué."
-
-msgctxt "PANOPTICON_SITE_LBL_CMSTYPE_OPT_JOOMLA"
-msgid "Joomla!"
-msgstr "Joomla!"
-
-msgctxt "PANOPTICON_SITE_LBL_CMSTYPE_OPT_WORDPRESS"
-msgid "WordPress"
-msgstr "WordPress"
-
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIPS"
 msgid "Tips to connect Akeeba Panopticon to Akeeba Backup Professional"
 msgstr "Conseils pour connecter Akeeba Panopticon à Akeeba Backup Professional"
@@ -11009,11 +10919,11 @@ msgstr "Assurez-vous d'avoir installé et activé le plugin Akeeba Backup Profes
 
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_2"
 msgid "Log into your site's backend. Go to Components, Akeeba Backup, Control Panel. Click on Options, Front-end Backup and set “Enable JSON API (remote backup)” to Yes. Enter a new “Secret Word”; you can create a new, random, secure secret word at <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Then, click on Save &amp Close in the toolbar."
-msgstr "Connectez-vous à l'administration de votre site. Accédez à Composants, Akeeba Backup, Panneau de contrôle. Cliquez sur Options, Sauvegarde frontale et définissez « Activer l'API JSON (sauvegarde distante) » sur Oui. Saisissez un nouveau « Mot secret » ; vous pouvez en créer un nouveau, aléatoire et sécurisé sur <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Cliquez ensuite sur Enregistrer &amp Fermer dans la barre d'outils."
+msgstr "Connectez-vous à l'administration de votre site. Accédez à Composants, Akeeba Backup, Panneau de contrôle. Cliquez sur Options, Sauvegarde frontale et définissez \"Activer l'API JSON (sauvegarde distante)\" sur Oui. Saisissez un nouveau \"Mot secret\" ; vous pouvez en créer un nouveau, aléatoire et sécurisé sur <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Cliquez ensuite sur Enregistrer &amp; Fermer dans la barre d'outils."
 
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_2_WP"
 msgid "Log into your site's backend. Go to Akeeba Backup, System Configuration, Public API and set “Enable JSON API (remote backup)” to Yes. Enter a new “Secret Key”; you can create a new, random, secure key at <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Then, click on Save &amp Close in the toolbar."
-msgstr "Connectez-vous à l'administration de votre site. Accédez à Akeeba Backup, Configuration système, API publique et définissez « Activer l'API JSON (sauvegarde distante) » sur Oui. Saisissez une nouvelle « Clé secrète » ; vous pouvez en créer une nouvelle, aléatoire et sécurisée sur <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Cliquez ensuite sur Enregistrer &amp Fermer dans la barre d'outils."
+msgstr "Connectez-vous à l'administration de votre site. Accédez à Akeeba Backup, Configuration système, API publique et définissez \"Activer l'API JSON (sauvegarde distante)\" sur Oui. Saisissez une nouvelle \"Clé secrète\" ; vous pouvez en créer une nouvelle, aléatoire et sécurisée sur <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Cliquez ensuite sur Enregistrer &amp; Fermer dans la barre d'outils."
 
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_3"
 msgid "Make sure that no third party extensions (especially security extensions) and/or server configuration settings prevent access to your site\'s <code>api</code> folder. Also check that the responses from that file are <em>not</em> cached by any third party plugins on your site, your web server, or any CDN / caching proxy which may be configured to be in front of your site."
@@ -11069,12 +10979,12 @@ msgstr "L'application API JSON de WordPress est bloquée (erreur HTTP 403)"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK1"
-msgid "Does your host, or your server configuration file (e.g. <code>.htaccess</code>), block access to the WordPress API Application endpoint (<span class="font-monospace">%s</span>) altogether?"
+msgid "Does your host, or your server configuration file (e.g. <code>.htaccess</code>), block access to the WordPress API Application endpoint (<span class=\"font-monospace\">%s</span>) altogether?"
 msgstr "Votre hébergeur ou votre fichier de configuration serveur (ex. <code>.htaccess</code>) bloque-t-il entièrement l'accès au point de terminaison de l'application API WordPress (<span class=\"font-monospace\">%s</span>) ?"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK2"
-msgid "Does your host have a server–side protection solution (such as Apache\'s mod_security2) which might be blocking the WordPress API Application endpoint (<span class="font-monospace">%s</span>), your API token (<span class="font-monospace">%s</span>), or the User-Agent of Panopticon (<span class="font-monospace">panopticon/%s</span>)?"
+msgid "Does your host have a server–side protection solution (such as Apache\'s mod_security2) which might be blocking the WordPress API Application endpoint (<span class=\"font-monospace\">%s</span>), your API token (<span class=\"font-monospace\">%s</span>), or the User-Agent of Panopticon (<span class=\"font-monospace\">panopticon/%s</span>)?"
 msgstr "Votre hébergeur dispose-t-il d'une solution de protection côté serveur (telle que mod_security2 d'Apache) susceptible de bloquer le point de terminaison de l'application API WordPress (<span class=\"font-monospace\">%s</span>), votre jeton API (<span class=\"font-monospace\">%s</span>) ou le User-Agent de Panopticon (<span class=\"font-monospace\">panopticon/%s</span>) ?"
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK3"
@@ -11121,7 +11031,7 @@ msgstr "Le code de statut HTTP %s indique une erreur serveur. Vérifiez s'il exi
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_HTTPERROR_400"
-msgid "The HTTP status code 400 usually means that your site can only be accessed by a limited number of domain names; the one you tried using (<span class="font-monospace">%s</span>) may not be one of them. Please contact your host if you are unsure why you are receiving this message."
+msgid "The HTTP status code 400 usually means that your site can only be accessed by a limited number of domain names; the one you tried using (<span class=\"font-monospace\">%s</span>) may not be one of them. Please contact your host if you are unsure why you are receiving this message."
 msgstr "Le code de statut HTTP 400 signifie généralement que votre site n'est accessible que par un nombre limité de noms de domaine ; celui que vous avez utilisé (<span class=\"font-monospace\">%s</span>) n'en fait peut-être pas partie. Veuillez contacter votre hébergeur si vous ne savez pas pourquoi vous recevez ce message."
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_401_HEAD"
@@ -11133,7 +11043,7 @@ msgid "Make sure that the API Token you are using is up-to-date, and that you ha
 msgstr "Assurez-vous que le jeton API que vous utilisez est à jour, et que vous ne l'avez pas accidentellement tronqué ou copié avec des espaces autour de lui."
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_401_BLAH2"
-msgid "Make sure that the plugin "Akeeba Panopticon Connector for WordPress" is enabled on your site."
+msgid "Make sure that the plugin “Akeeba Panopticon Connector for WordPress” is enabled on your site."
 msgstr "Assurez-vous que le plugin « Akeeba Panopticon Connector for WordPress » est activé sur votre site."
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_401_BLAH3"
@@ -11157,7 +11067,7 @@ msgid "Make sure that the API Token you are using is up-to-date, and that you ha
 msgstr "Assurez-vous que le jeton API que vous utilisez est à jour, et que vous ne l'avez pas accidentellement tronqué ou copié avec des espaces autour de lui."
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPITOKEN_BLAH2"
-msgid "Make sure that the plugin "Akeeba Panopticon Connector for WordPress" is enabled on your site."
+msgid "Make sure that the plugin “Akeeba Panopticon Connector for WordPress” is enabled on your site."
 msgstr "Assurez-vous que le plugin « Akeeba Panopticon Connector for WordPress » est activé sur votre site."
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPITOKEN_BLAH3"
@@ -11167,10 +11077,6 @@ msgstr "Il est également possible qu'un élément sur votre serveur ou un plugi
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPITOKEN_BLAH4"
 msgid "Please check your installed plugins. Kindly note that no, Admin Tools Professional for WordPress <em>does not</em> interfere with the Panopticon API Token. If this does not help please contact your host."
 msgstr "Veuillez vérifier vos plugins installés. Notez bien qu'Admin Tools Professional pour WordPress <em>n'interfère pas</em> avec le jeton API de Panopticon. Si cela ne résout pas le problème, veuillez contacter votre hébergeur."
-
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH2"
-msgid "Please consult the <a href="https://curl.se/libcurl/c/libcurl-errors.html" target="_blank">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your site is on - which requires contacting the respective host to help you address."
-msgstr "Veuillez consulter la <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">référence des codes d'erreur de la bibliothèque cURL</a> pour plus d'informations sur l'erreur. Dans la plupart des cas, le problème est lié à la configuration réseau ou serveur – soit le serveur sur lequel Panopticon est installé, soit le serveur de votre site – ce qui nécessite de contacter l'hébergeur concerné pour vous aider à résoudre le problème."
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH3"
 msgid "In rare circumstances the problem may be caused by a third party plugin –especially security, cache, and SEO plugins– or an external CDN, proxy, or firewall which may modify or redirect the API request, even if they are not supposed to do so."
@@ -11193,23 +11099,21 @@ msgid "Have you installed the Akeeba Panopticon Connector for WordPress plugin o
 msgstr "Avez-vous installé le plugin Akeeba Panopticon Connector for WordPress sur votre site ?"
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPCONNECTOR_CHECK2"
-msgid "Go to wp-admin, Plugins. Is the "Akeeba Panopticon Connector for WordPress" plugin installed <em>and</em> activated?"
+msgid "Go to wp-admin, Plugins. Is the “Akeeba Panopticon Connector for WordPress” plugin installed <em>and</em> activated?"
 msgstr "Accédez à wp-admin, Plugins. Le plugin « Akeeba Panopticon Connector for WordPress » est-il installé <em>et</em> activé ?"
 
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_HEAD"
-msgid "Cannot communicate with the "System - Panopticon Connector for Joomla 3" plugin on your site"
-msgstr "Impossible de communiquer avec le plugin « System - Panopticon Connector for Joomla 3 » sur votre site"
-
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_HEAD"
-msgid "Cannot communicate with the "Akeeba Panopticon Connector for WordPress" plugin on your site"
+msgid "Cannot communicate with the “Akeeba Panopticon Connector for WordPress” plugin on your site"
 msgstr "Impossible de communiquer avec le plugin « Akeeba Panopticon Connector for WordPress » sur votre site"
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_BLAH1"
-msgid "Panopticon uses its own plugin, "Akeeba Panopticon Connector for WordPress", to provide the necessary API through WordPress\' JSON services API (<code>wp-json</code>)."
+msgid "Panopticon uses its own plugin, “Akeeba Panopticon Connector for WordPress”, to provide the necessary API through WordPress\' JSON services API (<code>wp-json</code>)."
 msgstr "Panopticon utilise son propre plugin, « Akeeba Panopticon Connector for WordPress », pour fournir l'API nécessaire via l'API de services JSON de WordPress (<code>wp-json</code>)."
+
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_BLAH2"
-msgid "Please go to your site\'s wp-admin backend and click on Plugins. Search for the "Akeeba Panopticon Connector for WordPress" plugin and enable it."
+msgid "Please go to your site\'s wp-admin backend and click on Plugins. Search for the “Akeeba Panopticon Connector for WordPress” plugin and enable it."
 msgstr "Veuillez accéder à l'administration wp-admin de votre site et cliquer sur Plugins. Recherchez le plugin « Akeeba Panopticon Connector for WordPress » et activez-le."
+
 msgctxt "PANOPTICON_CHECKSUMTASKS_TITLE"
 msgid "Core File Integrity Check Schedules"
 msgstr "Planifications de vérification de l'intégrité des fichiers du noyau"
@@ -11355,8 +11259,8 @@ msgstr "Étape 2 : Vérifier et installer"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_SELECT_SITE"
-msgid "Select site "%s""
-msgstr "Sélectionner le site « %s »"
+msgid "Select site \"%s\""
+msgstr "Sélectionner le site \"%s\""
 
 msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_CONTINUE"
 msgid "Continue to Review"
@@ -11543,14 +11447,6 @@ msgctxt "PANOPTICON_REPORTS_LBL_CORECHECKSUMS_MODIFIED_COUNT"
 msgid "%d modified core file(s) detected"
 msgstr "%d fichier(s) du noyau modifié(s) détecté(s)"
 
-msgctxt "PANOPTICON_TINYMCE_LANG_BN_BD"
-msgid "Bengali"
-msgstr "Bengali"
-
-msgctxt "PANOPTICON_TINYMCE_LANG_NL_BE"
-msgid "Butch (Belgium)"
-msgstr "Néerlandais (Belgique)"
-
 msgctxt "PANOPTICON_PASSKEYS_TITLE"
 msgid "Passkey authentication"
 msgstr "Authentification par clé d'accès"
@@ -11605,6 +11501,7 @@ msgstr "Actions"
 msgctxt "PANOPTICON_PASSKEYS_MANAGE_BTN_DELETE_LABEL"
 msgid "Remove"
 msgstr "Supprimer"
+
 msgctxt "PANOPTICON_PASSKEYS_MANAGE_BTN_EDIT_LABEL"
 msgid "Edit name"
 msgstr "Modifier le nom"
@@ -11957,6 +11854,11 @@ msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_UPDATE_FOUND"
 msgid "Extension Update Available"
 msgstr "Mise à jour d'extension disponible"
 
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Security Update Available"
+msgstr "Mise à jour de sécurité disponible"
+
 msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions Updated"
 msgstr "Extensions mises à jour"
@@ -12004,6 +11906,7 @@ msgstr "Site à nouveau en ligne"
 msgctxt "PANOPTICON_WEBPUSH_BODY_JOOMLAUPDATE_FOUND"
 msgid "A new Joomla version is available for [SITE_NAME]."
 msgstr "Une nouvelle version de Joomla est disponible pour [SITE_NAME]."
+
 msgctxt "PANOPTICON_WEBPUSH_BODY_JOOMLAUPDATE_WILL_INSTALL"
 msgid "A Joomla update has been scheduled for [SITE_NAME]."
 msgstr "Une mise à jour Joomla a été planifiée pour [SITE_NAME]."
@@ -12035,6 +11938,11 @@ msgstr "La mise à jour WordPress a échoué sur [SITE_NAME]."
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_UPDATE_FOUND"
 msgid "An extension update is available for [SITE_NAME]."
 msgstr "Une mise à jour d'extension est disponible pour [SITE_NAME]."
+
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "A security update ([SECURITY_LEVEL]) of [EXTENSION_NAME] is available for [SITE_NAME]."
+msgstr "Une mise à jour de sécurité ([SECURITY_LEVEL]) de [EXTENSION_NAME] est disponible pour [SITE_NAME]."
 
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions have been updated on [SITE_NAME]."
@@ -12480,16 +12388,12 @@ msgstr "Heure de la journée pour installer les mises à jour d'extension (Heure
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_FIELD_CONFIG_EXTENSIONS_UPDATE_TIME_HELP"
-msgid "The time expressed in the %s timezone. If updates are found <em>after</em> this time of the day the update installation will take place on the next calendar day. Avoid using the Daylight Savings Time changeover time of the day (usually: between 2am and 4am); otherwise, update scheduling will act in what you perceive to be a "weird" or "wrong" way if an update is found on the day of the Daylight Savings Time changeover. Manually-triggered updates always run immediately, regardless of this setting."
-msgstr "L'heure exprimée dans le fuseau horaire %s. Si des mises à jour sont trouvées <em>après</em> cette heure de la journée, l'installation de la mise à jour aura lieu le lendemain. Évitez d'utiliser l'heure de changement d'heure d'été (généralement entre 2h et 4h du matin) ; sinon, la planification des mises à jour se comportera de façon « étrange » ou « incorrecte » si une mise à jour est trouvée le jour du changement d'heure. Les mises à jour déclenchées manuellement s'exécutent toujours immédiatement, quel que soit ce paramètre."
+msgid "The time expressed in the %s timezone. If updates are found <em>after</em> this time of the day the update installation will take place on the next calendar day. Avoid using the Daylight Savings Time changeover time of the day (usually: between 2am and 4am); otherwise, update scheduling will act in what you perceive to be a “weird” or “wrong” way if an update is found on the day of the Daylight Savings Time changeover. Manually-triggered updates always run immediately, regardless of this setting."
+msgstr "L'heure exprimée dans le fuseau horaire %s. Si des mises à jour sont trouvées <em>après</em> cette heure de la journée, l'installation de la mise à jour aura lieu le lendemain. Évitez d'utiliser l'heure de changement d'heure d'été (généralement entre 2h et 4h du matin) ; sinon, la planification des mises à jour se comportera de façon anormale si une mise à jour est trouvée le jour du changement d'heure. Les mises à jour déclenchées manuellement s'exécutent toujours immédiatement, quel que soit ce paramètre."
 
 msgctxt "PANOPTICON_SITES_FIELD_CONFIG_EXTENSIONS_UPDATE_WHEN"
 msgid "When Should Updates Be Installed"
 msgstr "Quand les mises à jour doivent-elles être installées"
-
-msgctxt "PANOPTICON_SITES_OPT_CONFIG_EXTENSIONS_UPDATE_WHEN_IMMEDIATE"
-msgid "Immediately"
-msgstr "Immédiatement"
 
 msgctxt "PANOPTICON_SITES_OPT_CONFIG_EXTENSIONS_UPDATE_WHEN_TIME"
 msgid "Time of Day"
@@ -12514,70 +12418,6 @@ msgstr "Sélectionnez les groupes d'utilisateurs qui reçoivent le fichier journ
 msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_APITOKENS"
 msgid "API Tokens"
 msgstr "Jetons API"
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_2"
-msgid "Log into your site's backend. Go to Components, Akeeba Backup, Control Panel. Click on Options, Front-end Backup and set “Enable JSON API (remote backup)” to Yes. Enter a new “Secret Word”; you can create a new, random, secure secret word at <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Then, click on Save &amp Close in the toolbar."
-msgstr "Connectez-vous à l'administration de votre site. Accédez à Composants, Akeeba Backup, Panneau de contrôle. Cliquez sur Options, Sauvegarde frontale et définissez \"Activer l'API JSON (sauvegarde distante)\" sur Oui. Saisissez un nouveau \"Mot secret\" ; vous pouvez en créer un nouveau, aléatoire et sécurisé sur <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Cliquez ensuite sur Enregistrer &amp; Fermer dans la barre d'outils."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_2_WP"
-msgid "Log into your site's backend. Go to Akeeba Backup, System Configuration, Public API and set “Enable JSON API (remote backup)” to Yes. Enter a new “Secret Key”; you can create a new, random, secure key at <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Then, click on Save &amp Close in the toolbar."
-msgstr "Connectez-vous à l'administration de votre site. Accédez à Akeeba Backup, Configuration système, API publique et définissez \"Activer l'API JSON (sauvegarde distante)\" sur Oui. Saisissez une nouvelle \"Clé secrète\" ; vous pouvez en créer une nouvelle, aléatoire et sécurisée sur <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Cliquez ensuite sur Enregistrer &amp; Fermer dans la barre d'outils."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK1"
-msgid "Does your host, or your server configuration file (e.g. <code>.htaccess</code>), block access to the WordPress API Application endpoint (<span class=\"font-monospace\">%s</span>) altogether?"
-msgstr "Votre hébergeur ou votre fichier de configuration serveur (ex. <code>.htaccess</code>) bloque-t-il entièrement l'accès au point de terminaison de l'application API WordPress (<span class=\"font-monospace\">%s</span>) ?"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK2"
-msgid "Does your host have a server–side protection solution (such as Apache\'s mod_security2) which might be blocking the WordPress API Application endpoint (<span class=\"font-monospace\">%s</span>), your API token (<span class=\"font-monospace\">%s</span>), or the User-Agent of Panopticon (<span class=\"font-monospace\">panopticon/%s</span>)?"
-msgstr "Votre hébergeur dispose-t-il d'une solution de protection côté serveur (telle que mod_security2 d'Apache) susceptible de bloquer le point de terminaison de l'application API WordPress (<span class=\"font-monospace\">%s</span>), votre jeton API (<span class=\"font-monospace\">%s</span>) ou le User-Agent de Panopticon (<span class=\"font-monospace\">panopticon/%s</span>) ?"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_HTTPERROR_400"
-msgid "The HTTP status code 400 usually means that your site can only be accessed by a limited number of domain names; the one you tried using (<span class=\"font-monospace\">%s</span>) may not be one of them. Please contact your host if you are unsure why you are receiving this message."
-msgstr "Le code de statut HTTP 400 signifie généralement que votre site n'est accessible que par un nombre limité de noms de domaine ; celui que vous avez utilisé (<span class=\"font-monospace\">%s</span>) n'en fait peut-être pas partie. Veuillez contacter votre hébergeur si vous ne savez pas pourquoi vous recevez ce message."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WP_401_BLAH2"
-msgid "Make sure that the plugin “Akeeba Panopticon Connector for WordPress” is enabled on your site."
-msgstr "Assurez-vous que le plugin « Akeeba Panopticon Connector for WordPress » est activé sur votre site."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPITOKEN_BLAH2"
-msgid "Make sure that the plugin “Akeeba Panopticon Connector for WordPress” is enabled on your site."
-msgstr "Assurez-vous que le plugin « Akeeba Panopticon Connector for WordPress » est activé sur votre site."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH2"
-msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your site is on - which requires contacting the respective host to help you address."
-msgstr "Veuillez consulter la <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">référence des codes d'erreur de la bibliothèque cURL</a> pour plus d'informations sur l'erreur. Dans la plupart des cas, le problème est lié à la configuration réseau ou serveur – soit le serveur sur lequel Panopticon est installé, soit le serveur de votre site – ce qui nécessite de contacter l'hébergeur concerné pour vous aider à résoudre le problème."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPCONNECTOR_CHECK2"
-msgid "Go to wp-admin, Plugins. Is the “Akeeba Panopticon Connector for WordPress” plugin installed <em>and</em> activated?"
-msgstr "Accédez à wp-admin, Plugins. Le plugin « Akeeba Panopticon Connector for WordPress » est-il installé <em>et</em> activé ?"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_HEAD"
-msgid "Cannot communicate with the “System - Panopticon Connector for Joomla 3” plugin on your site"
-msgstr "Impossible de communiquer avec le plugin « System - Panopticon Connector for Joomla 3 » sur votre site"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_HEAD"
-msgid "Cannot communicate with the “Akeeba Panopticon Connector for WordPress” plugin on your site"
-msgstr "Impossible de communiquer avec le plugin « Akeeba Panopticon Connector for WordPress » sur votre site"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_BLAH1"
-msgid "Panopticon uses its own plugin, “Akeeba Panopticon Connector for WordPress”, to provide the necessary API through WordPress\' JSON services API (<code>wp-json</code>)."
-msgstr "Panopticon utilise son propre plugin, « Akeeba Panopticon Connector for WordPress », pour fournir l'API nécessaire via l'API de services JSON de WordPress (<code>wp-json</code>)."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_BLAH2"
-msgid "Please go to your site\'s wp-admin backend and click on Plugins. Search for the “Akeeba Panopticon Connector for WordPress” plugin and enable it."
-msgstr "Veuillez accéder à l'administration wp-admin de votre site et cliquer sur Plugins. Recherchez le plugin « Akeeba Panopticon Connector for WordPress » et activez-le."
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_REGISTRATION"
@@ -12845,16 +12685,6 @@ msgid "Enter the secret key from your hCaptcha dashboard."
 msgstr "Saisissez la clé secrète depuis votre tableau de bord hCaptcha."
 
 #, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGIN_UPDATE_FOUND"
-msgid "WordPress Plugin/Theme Update: Update Found"
-msgstr "Mise à jour du plugin/thème WordPress : Mise à jour trouvée"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGINS_UPDATE_DONE"
-msgid "WordPress Plugin/Theme Update: Autoupdate Results"
-msgstr "Mise à jour du plugin/thème WordPress : Résultats de la mise à jour automatique"
-
-#, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_CORE_CHECKSUMS_FOUND"
 msgid "Core File Integrity: Modified Files Found"
 msgstr "Intégrité des fichiers du noyau : Fichiers modifiés détectés"
@@ -12908,16 +12738,6 @@ msgstr "Le mot de passe est trop court. Veuillez utiliser au moins 12 caractère
 msgctxt "PANOPTICON_USERS_ERR_PASSWORD_WEAK"
 msgid "The password is too easy to guess. Please use a more complex password with a mix of letters, numbers, and symbols."
 msgstr "Le mot de passe est trop facile à deviner. Veuillez utiliser un mot de passe plus complexe avec un mélange de lettres, de chiffres et de symboles."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_FIELD_NAME"
-msgid "Full Name"
-msgstr "Nom complet"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD2"
-msgid "Confirm Password"
-msgstr "Confirmer le mot de passe"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSKEY_LOGIN_NO_PASSWORD"
@@ -13020,21 +12840,6 @@ msgid "Your registration has expired. Please register again."
 msgstr "Votre inscription a expiré. Veuillez vous inscrire à nouveau."
 
 #, phpformat
-msgctxt "PANOPTICON_CHECKSUMTASKS_LBL_TIMEZONE_NOTICE"
-msgid "The check schedule is a <a href=\'%s\' target=\'_blank\'>CRON expression</a>. It uses the %s time zone."
-msgstr "La planification de vérification est une <a href='%s' target='_blank'>expression CRON</a>. Elle utilise le fuseau horaire %s."
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_SELECT_SITE"
-msgid "Select site \"%s\""
-msgstr "Sélectionner le site \"%s\""
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_FIELD_CONFIG_EXTENSIONS_UPDATE_TIME_HELP"
-msgid "The time expressed in the %s timezone. If updates are found <em>after</em> this time of the day the update installation will take place on the next calendar day. Avoid using the Daylight Savings Time changeover time of the day (usually: between 2am and 4am); otherwise, update scheduling will act in what you perceive to be a “weird” or “wrong” way if an update is found on the day of the Daylight Savings Time changeover. Manually-triggered updates always run immediately, regardless of this setting."
-msgstr "L'heure exprimée dans le fuseau horaire %s. Si des mises à jour sont trouvées <em>après</em> cette heure de la journée, l'installation de la mise à jour aura lieu le lendemain. Évitez d'utiliser l'heure de changement d'heure d'été (généralement entre 2h et 4h du matin) ; sinon, la planification des mises à jour se comportera de façon anormale si une mise à jour est trouvée le jour du changement d'heure. Les mises à jour déclenchées manuellement s'exécutent toujours immédiatement, quel que soit ce paramètre."
-
-#, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_NO_PASSWORD_OPT_USER"
 msgid "Let the user decide"
 msgstr "Laisser l'utilisateur décider"
@@ -13043,81 +12848,6 @@ msgstr "Laisser l'utilisateur décider"
 msgctxt "PANOPTICON_SITES_OPT_CONFIG_EXTENSIONS_UPDATE_WHEN_IMMEDIATELY"
 msgid "Immediately"
 msgstr "Immédiatement"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_FORCED_MFA_COMPLETE"
-msgid "You can now click on the Cancel button in the toolbar to return to the application."
-msgstr "Vous pouvez maintenant cliquer sur le bouton Annuler dans la barre d'outils pour revenir à l'application."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_PWRESET_PROMPT"
-msgid "Forgot your password?"
-msgstr "Mot de passe oublié ?"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_PWRESET_HEAD"
-msgid "Request Password Reset"
-msgstr "Demander la réinitialisation du mot de passe"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_PWRESET_INFO"
-msgid "Enter your username and email address in the form below. An email will be sent to you with instructions to reset your password."
-msgstr "Saisissez votre nom d'utilisateur et votre adresse e-mail dans le formulaire ci-dessous. Un e-mail vous sera envoyé avec les instructions pour réinitialiser votre mot de passe."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_PWRESET_SUBMIT_BUTTON"
-msgid "Request password reset"
-msgstr "Demander la réinitialisation du mot de passe"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_PWRESET_SENT"
-msgid "Your password reset request has been submitted."
-msgstr "Votre demande de réinitialisation du mot de passe a été soumise."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_PWRESET_RESET"
-msgid "Your password has been reset. You can now log in."
-msgstr "Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_PWRESET_NOT_RESET"
-msgid "Your password has not been reset."
-msgstr "Votre mot de passe n'a pas été réinitialisé."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_CONFIRMRESET_HEAD"
-msgid "Confirm Password Reset"
-msgstr "Confirmer la réinitialisation du mot de passe"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_CONFIRMRESET_TOKEN"
-msgid "Token"
-msgstr "Jeton"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_CONFIRMRESET_PASSWORD"
-msgid "New Password"
-msgstr "Nouveau mot de passe"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_CONFIRMRESET_SUBMIT_BUTTON"
-msgid "Reset Password"
-msgstr "Réinitialiser le mot de passe"
-
-#, phpformat
-msgctxt "PANOPTICON_PASSKEYS_MANAGE_BTN_DELETE_LABEL"
-msgid "Remove"
-msgstr "Supprimer"
-
-#, phpformat
-msgctxt "PANOPTICON_WEBPUSH_BODY_JOOMLAUPDATE_FOUND"
-msgid "A new Joomla version is available for [SITE_NAME]."
-msgstr "Une nouvelle version de Joomla est disponible pour [SITE_NAME]."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_APITOKENS"
-msgid "API Tokens"
-msgstr "Jetons API"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_MCP"
@@ -13186,7 +12916,7 @@ msgstr "Outils MCP désactivés"
 
 #, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_MCP_DISALLOWED_TOOLS_HELP"
-msgid "MCP tools that members of this group may NOT use. Important: access is granted if ANY of a user\'s groups allows a tool. A tool is only blocked for a user when EVERY group they belong to disables it. This is the opposite of Joomla\'s \"deny wins\" logic. The globally disabled tools list in System Configuration always takes precedence."
+msgid "MCP tools that members of this group may NOT use. Important: access is granted if ANY of a user\'s groups allows a tool. A tool is only blocked for a user when EVERY group they belong to disables it. This is the opposite of Joomla\'s “deny wins” logic. The globally disabled tools list in System Configuration always takes precedence."
 msgstr "Outils MCP que les membres de ce groupe ne sont PAS autorisés à utiliser. Important : l\'accès est accordé si AU MOINS UN des groupes de l\'utilisateur autorise un outil. Un outil n\'est bloqué pour un utilisateur que si TOUS les groupes auxquels il appartient le désactivent. C\'est l\'inverse de la logique \"le refus l\'emporte\" de Joomla. La liste des outils désactivés globalement dans la Configuration système est toujours prioritaire."
 
 
@@ -13199,3 +12929,98 @@ msgstr "Filtrer par action"
 msgctxt "PANOPTICON_REPORTS_LBL_SITE_ACTION"
 msgid "Site action"
 msgstr "Action du site"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_LOW"
+msgid "Low"
+msgstr "Faible"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_MEDIUM"
+msgid "Medium"
+msgstr "Moyen"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_HIGH"
+msgid "High"
+msgstr "Élevé"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_CRITICAL"
+msgid "Critical"
+msgstr "Critique"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_BADGE"
+msgid "Security: %s"
+msgstr "Sécurité : %s"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_NONE"
+msgid "None (no action based on security)"
+msgstr "Aucun (aucune action selon la sécurité)"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_LOW"
+msgid "Low or higher"
+msgstr "Faible ou supérieur"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_MEDIUM"
+msgid "Medium or higher"
+msgstr "Moyen ou supérieur"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_HIGH"
+msgid "High and Critical"
+msgstr "Élevé et Critique"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_CRITICAL"
+msgid "Critical"
+msgstr "Critique"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ALL"
+msgid "Any (regardless of security level)"
+msgstr "Tous (quel que soit le niveau de sécurité)"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_LOW"
+msgid "Low or higher"
+msgstr "Faible ou supérieur"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_MEDIUM"
+msgid "Medium or higher"
+msgstr "Moyen ou supérieur"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_HIGH"
+msgid "High and Critical"
+msgstr "Élevé et Critique"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_CRITICAL"
+msgid "Critical"
+msgstr "Critique"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_FILTER"
+msgid "Security level"
+msgstr "Niveau de sécurité"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY"
+msgid "Security Update Override"
+msgstr "Remplacement pour les mises à jour de sécurité"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY_HELP"
+msgid "Applies to Joomla! extensions only. Installs an extension update automatically when its developer has marked it as a security release at or above this level. This overrides the update preference above, even when it is set to Do nothing. You can override this for any individual extension below, and for any individual extension and site in each site's configuration page."
+msgstr "S'applique uniquement aux extensions Joomla!. Installe automatiquement une mise à jour d'extension lorsque son développeur l'a marquée comme version de sécurité de ce niveau ou supérieur. Cela remplace la préférence de mise à jour ci-dessus, même si elle est définie sur Ne rien faire. Vous pouvez le remplacer pour chaque extension ci-dessous, ainsi que pour chaque extension et site dans la page de configuration de chaque site."
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_SECURITY_PREFERENCE"
+msgid "Security Override"
+msgstr "Remplacement de sécurité"

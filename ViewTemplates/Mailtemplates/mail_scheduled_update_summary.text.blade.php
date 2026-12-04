@@ -63,7 +63,7 @@ There are {{ count($extensionUpdates) }} pending extension updates.
 
 @endif
 @foreach($extensionUpdates as $item)
- * @if($site->cmsType() === CMSType::WORDPRESS)@if($item['type'] === 'plugin')[Plugin]@else[Theme]@endif@else#{{ $item['id'] }}@endif “{{{ strip_tags($item['name']) }}}” @if (!empty(trim($item['author_url'] ?? ''))) by {{{ strip_tags($item['author']) }}} @endif – from {{{ $item['current'] }}} to {{{ $item['new'] }}}
+ * @if($site->cmsType() === CMSType::WORDPRESS)@if($item['type'] === 'plugin')[Plugin]@else[Theme]@endif@else#{{ $item['id'] }}@endif “{{{ strip_tags($item['name']) }}}” @if (!empty(trim($item['author_url'] ?? ''))) by {{{ strip_tags($item['author']) }}} @endif – from {{{ $item['current'] }}} to {{{ $item['new'] }}}@if (\Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel::fromMixed($item['security'] ?? null) !== null) – {{{ sprintf($this->getLanguage()->text('PANOPTICON_EXTSECURITY_LBL_BADGE'), $this->getLanguage()->text(\Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel::fromMixed($item['security'])->languageKey())) }}}@endif
 @endforeach
 @endif
 

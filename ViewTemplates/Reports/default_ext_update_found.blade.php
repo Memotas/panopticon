@@ -32,3 +32,8 @@ $newVersion = $item->context->get('newVersion');
         {{{ $newVersion }}}
     </div>
 @endif
+@if ($item->getSecurityLevel() !== null)
+    <div>
+        @include('Common/securitybadge', ['level' => $item->getSecurityLevel()])
+    </div>
+@endif

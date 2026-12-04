@@ -10,6 +10,7 @@ namespace Akeeba\Panopticon\Task;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Library\Enumerations\CMSType;
+use Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel;
 use Akeeba\Panopticon\Library\Task\AbstractCallback;
 use Akeeba\Panopticon\Library\Task\Attribute\AsTask;
 use Akeeba\Panopticon\Library\Task\Status;
@@ -537,7 +538,15 @@ class RefreshInstalledExtensions extends AbstractCallback
 			);
 	}
 
-	private function mapJoomlaExtensionsList(array $items): array
+	/**
+	 * Maps the extensions list returned by the Joomla! connector to the format stored in the site configuration.
+	 *
+	 * @param   array  $items  Items returned by the connector's `v1/panopticon/extensions` endpoint
+	 *
+	 * @return  array
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public static function mapJoomlaExtensionsList(array $items): array
 	{
 		if (empty($items))
 		{
@@ -568,8 +577,9 @@ class RefreshInstalledExtensions extends AbstractCallback
 				'protected'      => $item?->protected ?? null,
 				'locked'         => $item?->locked ?? null,
 				'version'        => (object) [
-					'current' => $item?->version ?? null,
-					'new'     => $item?->new_version ?? null,
+					'current'  => $item?->version ?? null,
+					'new'      => $item?->new_version ?? null,
+					'security' => ExtensionSecurityLevel::fromMixed($item?->security ?? null)?->value,
 				],
 				'author'         => $item?->author ?? null,
 				'authorUrl'      => $item?->authorUrl ?? null,

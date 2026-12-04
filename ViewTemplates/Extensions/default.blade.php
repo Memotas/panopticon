@@ -8,7 +8,6 @@
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Library\Enumerations\CMSType;
-use Akeeba\Panopticon\Library\Version\Version;
 
 /**
  * @var \Akeeba\Panopticon\View\Extensions\Html $this
@@ -18,35 +17,31 @@ use Akeeba\Panopticon\Library\Version\Version;
 $model     = $this->getModel();
 $mainModel = $this->getModel('main');
 
-$willAutoUpdate = function (string $key, ?string $oldVersion, ?string $newVersion, \Akeeba\Panopticon\Model\Site $site
+$willAutoUpdate = function (string $key, ?string $oldVersion, ?string $newVersion, \Akeeba\Panopticon\Model\Site $site,
+	?int $securityLevel = null
 ): bool {
-	static $updateInfo, $globalUpdateInfo, $defaultPreference;
+	static $siteInfo = [], $globalUpdateInfo, $defaultPreference;
 
 	if (empty($oldVersion) || empty($newVersion) || empty($key) || version_compare($oldVersion, $newVersion, 'ge'))
 	{
 		return false;
 	}
 
-	if ($updateInfo === null)
-	{
-		$updateInfo        = $this->getModel('Sysconfig')->getExtensionPreferencesAndMeta($site->id);
-		$globalUpdateInfo  = $this->getModel('Sysconfig')->getExtensionPreferencesAndMeta();
-		$defaultPreference = $this->container->appConfig->get('tasks_extupdate_install', 'none');
-	}
+	$globalUpdateInfo  ??= $this->getModel('Sysconfig')->getExtensionPreferencesAndMeta();
+	$defaultPreference ??= $this->container->appConfig->get('tasks_extupdate_install', 'none');
+	$siteInfo[$site->id] ??= $this->getModel('Sysconfig')->getExtensionPreferencesAndMeta($site->id);
+	$updateInfo        = $siteInfo[$site->id];
 
 	$updatePreference = ($updateInfo[$key]?->preference ?? '')
 		?: ($globalUpdateInfo[$key]?->preference ?? '')
 			?: $defaultPreference;
-	$vOld             = Version::create($oldVersion);
-	$vNew             = Version::create($newVersion);
 
-	return match ($updatePreference)
-	{
-		default => false,
-		'major' => true,
-		'minor' => $vOld->major() === $vNew->major(),
-		'patch' => $vOld->versionFamily() === $vNew->versionFamily(),
-	};
+	$securityPreference = $this->getModel('Sysconfig')
+		->getEffectiveExtensionSecurityPreference($key, $updateInfo, $globalUpdateInfo);
+
+	return \Akeeba\Panopticon\Library\Version\ExtensionAutoUpdateResolver::willAutoUpdate(
+		(string) $updatePreference, $oldVersion, $newVersion, $securityLevel, $securityPreference
+	);
 };
 
 $js = <<< JS
@@ -239,8 +234,24 @@ JS;
                     )
                 }}
             </div>
+            @if ($model->isSecurityFilterApplicable())
+                {{-- Security level --}}
+                <div>
+                    <label class="visually-hidden" for="security_level">@lang('PANOPTICON_EXTSECURITY_LBL_FILTER')</label>
+                    {{ $this->container->html->select->genericList(
+                        \Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityThreshold::filterOptions(),
+                        'security_level',
+                        [
+                            'class' => 'form-select akeebaGridViewAutoSubmitOnChange',
+                        ],
+                        selected: $model->getActiveSecurityThreshold()?->value ?? '',
+                        idTag: 'security_level',
+                        translate: true
+                    ) }}
+                </div>
+            @endif
             <div>
-                <a href="@route('index.php?view=extensions&task=main&search=&group=&site_id=&cmsFamily=&phpFamily=&extension_name=&extension_author=&extension_author_url=&installed_version=&version_status=&filter_order=&filter_order_Dir=&limitstart=0')"
+                <a href="@route('index.php?view=extensions&task=main&search=&group=&site_id=&cmsFamily=&phpFamily=&extension_name=&extension_author=&extension_author_url=&installed_version=&version_status=&security_level=&filter_order=&filter_order_Dir=&limitstart=0')"
                    class="btn btn-outline-secondary" role="button">
                     <span class="fa fa-undo" aria-hidden="true"></span>
                     @lang('PANOPTICON_EXTENSIONS_BTN_RESET')
@@ -280,6 +291,7 @@ JS;
 					);
 				$currentVersion    = $item->version?->current;
 				$latestVersion     = $item->version?->new;
+				$securityLevel     = \Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel::fromExtension($item)?->value;
 				$missingDownloadID = ($item->downloadkey?->supported ?? false)
 				                     && !($item->downloadkey?->valid ?? false);
 				$naughtyUpdates    = $item->naughtyUpdates === 'parent';
@@ -396,12 +408,12 @@ JS;
                                   data-bs-title="@lang('PANOPTICON_SITE_LBL_EXTENSIONS_SCHEDULED_UPDATE')"></span>
                             <span class="visually-hidden">@lang('PANOPTICON_SITE_LBL_EXTENSIONS_SCHEDULED_UPDATE')</span>
                         </span>
-                        @elseif ($hasUpdate && !$error && $willAutoUpdate($key, $currentVersion, $latestVersion, $site))
+                        @elseif ($hasUpdate && !$error && $willAutoUpdate($key, $currentVersion, $latestVersion, $site, $securityLevel))
                             <span class="fa fa-magic-wand-sparkles text-success ms-2" aria-hidden="true"
                                   data-bs-toggle="tooltip" data-bs-placement="top"
                                   data-bs-title="@lang('PANOPTICON_SITE_LBL_EXTENSIONS_WILL_AUTOUPDATE')"></span>
                             <span class="visually-hidden">@lang('PANOPTICON_SITE_LBL_EXTENSIONS_WILL_AUTOUPDATE')</span>
-                        @elseif ($hasUpdate && $error && $willAutoUpdate($key, $currentVersion, $latestVersion, $site))
+                        @elseif ($hasUpdate && $error && $willAutoUpdate($key, $currentVersion, $latestVersion, $site, $securityLevel))
                             <span class="fa fa-magic text-danger ms-2" aria-hidden="true"
                                   data-bs-toggle="tooltip" data-bs-placement="top"
                                   data-bs-title="@lang('PANOPTICON_SITE_LBL_EXTENSIONS_WILL_NOT_AUTOUPDATE')"></span>
@@ -437,6 +449,7 @@ JS;
                                 {{{ $item->version->new }}}
                             </span>
                             <span class="fa fa-lock text-danger" aria-hidden="true"></span>
+                            @include('Common/securitybadge', ['level' => $securityLevel])
                         </div>
                     @elseif ($hasUpdate)
                         <span class="text-muted">
@@ -448,6 +461,7 @@ JS;
                             <span class="fw-medium text-success-emphasis fw-bold">
                                 {{{ $item->version->new }}}
                             </span>
+                            @include('Common/securitybadge', ['level' => $securityLevel])
                         </div>
                     @else
                         {{{ $item->version->current }}}

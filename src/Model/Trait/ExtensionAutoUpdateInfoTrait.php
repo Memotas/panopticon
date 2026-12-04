@@ -10,6 +10,7 @@ namespace Akeeba\Panopticon\Model\Trait;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Factory;
+use Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel;
 use Akeeba\Panopticon\Library\Version\ExtensionAutoUpdateResolver;
 use Akeeba\Panopticon\Model\Site;
 use Akeeba\Panopticon\Model\Sysconfig;
@@ -88,8 +89,15 @@ trait ExtensionAutoUpdateInfoTrait
 			?: ($this->_cacheExtensionUpdatePreferencesGlobal[$key]?->preference ?? '')
 				?: $this->_cacheExtensionUpdateDefaultPreference;
 
+		$securityPreference = $sysConfigModel->getEffectiveExtensionSecurityPreference(
+			$key,
+			$this->_cacheExtensionUpdatePreferencesBySite[$site->getId()],
+			$this->_cacheExtensionUpdatePreferencesGlobal
+		);
+
 		return ExtensionAutoUpdateResolver::willAutoUpdate(
-			(string) $updatePreference, (string) $oldVersion, (string) $newVersion
+			(string) $updatePreference, (string) $oldVersion, (string) $newVersion,
+			ExtensionSecurityLevel::fromExtension($extension)?->value, $securityPreference
 		);
 	}
 }

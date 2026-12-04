@@ -1225,7 +1225,7 @@ msgstr "Sicherung vor der Aktualisierung von Website %d (%s) wird fortgesetzt"
 
 #, phpformat
 msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_LOG_BACKUP_FAIL"
-msgid "Failed to take a backup before updating site %d (%s); update canceled"
+msgid "Failed to take a backup before updating site %d (%s); update cancelled"
 msgstr "Sicherung vor der Aktualisierung von Website %d (%s) fehlgeschlagen; Aktualisierung abgebrochen"
 
 #, phpformat
@@ -2812,6 +2812,16 @@ msgstr "Es sind %d Erweiterungs-Updates verfügbar"
 msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADE_N_1"
 msgid "There is one extension update available"
 msgstr "Es ist ein Erweiterungs-Update verfügbar"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N"
+msgid "including %d security updates"
+msgstr "davon %d Sicherheits-Updates"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N_1"
+msgid "including one security update"
+msgstr "davon ein Sicherheits-Update"
 
 #, phpformat
 msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADES_FOUND"
@@ -4875,7 +4885,7 @@ msgstr "Einige Linux-Distributionen, wie Red Hat Enterprise Linux und Ubuntu Ser
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_PHP_LTS_P2"
-msgid "Please note that this typically requires an additional, often expensive, per-server license. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
+msgid "Please note that this typically requires an additional, often expensive, per-server licence. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
 msgstr "Bitte beachten Sie, dass dafür in der Regel eine zusätzliche, oft teure Pro-Server-Lizenz erforderlich ist. Darüber hinaus können einige Sicherheitskorrekturen, die Änderungen an der internen PHP-Architektur erfordern, nicht auf diese alten PHP-Versionen angewendet werden. Schließlich werden funktionale Probleme („Bugs\") und die Kompatibilität mit neueren Internetstandards und Best Practices <em>niemals</em> behoben."
 
 #, phpformat
@@ -5252,6 +5262,10 @@ msgstr "Automatische Aktualisierungen verfügbar"
 msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_UNSCHEDULED"
 msgid "Manual Updates Available"
 msgstr "Manuelle Aktualisierungen verfügbar"
+
+msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_SECURITY"
+msgid "Security Updates Available"
+msgstr "Sicherheits-Updates verfügbar"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_BACKUP_HEAD"
@@ -6660,7 +6674,7 @@ msgstr "Sie können die Systemkonfiguration in Panopticon nicht anzeigen oder be
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_ERR_USING_ENVIRONMENT"
-msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerized and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
+msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerised and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
 msgstr "Sie können die Systemkonfiguration in Panopticon nicht anzeigen oder bearbeiten, wenn es containerisiert läuft und Sie die Umgebungsvariable <code>PANOPTICON_USING_ENV</code> auf 1 gesetzt haben. Bitte konfigurieren Sie Panopticon stattdessen über Umgebungsvariablen."
 
 #, phpformat
@@ -8319,6 +8333,11 @@ msgid "Joomla! Extension Update: Update Found"
 msgstr "Joomla! Erweiterungs-Aktualisierung: Aktualisierung gefunden"
 
 #, phpformat
+msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Joomla! Extension Update: Security Update Found"
+msgstr "Joomla! Erweiterungs-Aktualisierung: Sicherheitsaktualisierung gefunden"
+
+#, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSIONS_UPDATE_DONE"
 msgid "Joomla! Extension Update: Autoupdate Results"
 msgstr "Joomla! Erweiterungs-Aktualisierung: Ergebnisse der automatischen Aktualisierung"
@@ -9225,7 +9244,7 @@ msgstr "Über"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_LICENSE"
-msgid "License"
+msgid "Licence"
 msgstr "Lizenz"
 
 #, phpformat
@@ -9245,7 +9264,7 @@ msgstr "Copyright &copy; %s Akeeba Ltd"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_PLEASE_READ_LICENSE"
-msgid "For the complete text of the software license, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
+msgid "For the complete text of the software licence, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
 msgstr "Den vollständigen Text der Softwarelizenz finden Sie in der <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a>-Datei, die der Software beiliegt."
 
 #, phpformat
@@ -9255,7 +9274,7 @@ msgstr "Enthaltene Drittanbieter-Software"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_3PD_SOFTWARE_ABOUT"
-msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive license. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
+msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive licence. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
 msgstr "Software entsteht nicht im luftleeren Raum. Wir bauen auf der Arbeit anderer Personen und Organisationen auf, die freundlicherweise ihre Software-Bibliotheken unter einer freizügigen Lizenz zur Verfügung gestellt haben. Nachfolgend finden Sie die in Akeeba Panopticon enthaltene Drittanbieter-Software, ihre Versionsnummern und ihre Integritätsprüfsummen – im Wesentlichen eine Software-Stückliste (SBOM), die Sie möglicherweise aus Compliance-Gründen benötigen."
 
 #, phpformat
@@ -10100,7 +10119,7 @@ msgstr "<p>Dies ist ein Demo-Multi-Faktor-Authentifizierungs-Plugin für Panopti
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE"
-msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customized by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customised by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
 msgstr "<p class=\"alert alert-info\">Die Nachrichten, die ober- und unterhalb des Codebereichs erscheinen, können durch Überschreiben der Sprachzeichenfolgen <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> und <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code> angepasst werden.</p>"
 
 #, phpformat
@@ -10115,7 +10134,7 @@ msgstr "<p>Geben Sie unten ein Passwort ein. Dieses Passwort muss nach der Anmel
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE"
-msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customized by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customised by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
 msgstr "<p class=\"alert alert-info\">Die Nachrichten, die ober- und unterhalb des Einrichtungsbereichs erscheinen, können durch Überschreiben der Sprachzeichenfolgen <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> und <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code> angepasst werden.</p>"
 
 #, phpformat
@@ -11539,6 +11558,11 @@ msgid "Installed software update"
 msgstr "Software-Aktualisierung installiert"
 
 #, phpformat
+msgctxt "PANOPTICON_REPORTS_LBL_EXT_UPDATE_SECURITY_INSTALLED"
+msgid "Security release, level %s"
+msgstr "Sicherheitsversion, Stufe %s"
+
+#, phpformat
 msgctxt "PANOPTICON_REPORTS_EXT_CORE_UPDATE_INSTALLED_FAILURE"
 msgid "Failed to install software update"
 msgstr "Software-Aktualisierung fehlgeschlagen"
@@ -12579,6 +12603,11 @@ msgid "Extension Update Available"
 msgstr "Erweiterungs-Aktualisierung verfügbar"
 
 #, phpformat
+msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Security Update Available"
+msgstr "Sicherheitsaktualisierung verfügbar"
+
+#, phpformat
 msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions Updated"
 msgstr "Erweiterungen aktualisiert"
@@ -12677,6 +12706,11 @@ msgstr "Die WordPress-Aktualisierung ist auf [SITE_NAME] fehlgeschlagen."
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_UPDATE_FOUND"
 msgid "An extension update is available for [SITE_NAME]."
 msgstr "Eine Erweiterungs-Aktualisierung ist für [SITE_NAME] verfügbar."
+
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "A security update ([SECURITY_LEVEL]) of [EXTENSION_NAME] is available for [SITE_NAME]."
+msgstr "Für [SITE_NAME] ist eine Sicherheitsaktualisierung ([SECURITY_LEVEL]) von [EXTENSION_NAME] verfügbar."
 
 #, phpformat
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSIONS_UPDATE_DONE"
@@ -12906,7 +12940,7 @@ msgstr "Sie haben die maximale Anzahl aktivierter API-Token erreicht. Bitte lös
 #, phpformat
 msgctxt "PANOPTICON_APITOKENS_LBL_QUOTA_STATUS"
 msgid "%1$d of %2$d API tokens created"
-msgstr "%1$d von %2$d API-Token erstellt"
+msgstr "%1\$d von %2\$d API-Token erstellt"
 
 #, phpformat
 msgctxt "PANOPTICON_APITOKENS_LBL_API_ACCESS_DENIED"
@@ -13179,11 +13213,6 @@ msgid "Invalid JSON in request body."
 msgstr "Ungültiger JSON im Anfrage-Body."
 
 #, phpformat
-msgctxt "PANOPTICON_APITOKENS_LBL_QUOTA_STATUS"
-msgid "%1\$d of %2\$d API tokens created"
-msgstr "%1\$d von %2\$d API-Token erstellt"
-
-#, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_MCP"
 msgid "MCP Server"
 msgstr "MCP-Server"
@@ -13247,3 +13276,98 @@ msgstr "Nach Aktion filtern"
 msgctxt "PANOPTICON_REPORTS_LBL_SITE_ACTION"
 msgid "Site action"
 msgstr "Website-Aktion"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_LOW"
+msgid "Low"
+msgstr "Niedrig"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_MEDIUM"
+msgid "Medium"
+msgstr "Mittel"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_HIGH"
+msgid "High"
+msgstr "Hoch"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_CRITICAL"
+msgid "Critical"
+msgstr "Kritisch"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_BADGE"
+msgid "Security: %s"
+msgstr "Sicherheit: %s"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_NONE"
+msgid "None (no action based on security)"
+msgstr "Keine (keine Aktion aufgrund der Sicherheit)"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_LOW"
+msgid "Low or higher"
+msgstr "Niedrig oder höher"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_MEDIUM"
+msgid "Medium or higher"
+msgstr "Mittel oder höher"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_HIGH"
+msgid "High and Critical"
+msgstr "Hoch und Kritisch"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_CRITICAL"
+msgid "Critical"
+msgstr "Kritisch"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ALL"
+msgid "Any (regardless of security level)"
+msgstr "Beliebig (unabhängig von der Sicherheitsstufe)"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_LOW"
+msgid "Low or higher"
+msgstr "Niedrig oder höher"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_MEDIUM"
+msgid "Medium or higher"
+msgstr "Mittel oder höher"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_HIGH"
+msgid "High and Critical"
+msgstr "Hoch und Kritisch"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_CRITICAL"
+msgid "Critical"
+msgstr "Kritisch"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_FILTER"
+msgid "Security level"
+msgstr "Sicherheitsstufe"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY"
+msgid "Security Update Override"
+msgstr "Überschreibung für Sicherheitsupdates"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY_HELP"
+msgid "Applies to Joomla! extensions only. Installs an extension update automatically when its developer has marked it as a security release at or above this level. This overrides the update preference above, even when it is set to Do nothing. You can override this for any individual extension below, and for any individual extension and site in each site's configuration page."
+msgstr "Gilt nur für Joomla!-Erweiterungen. Installiert ein Erweiterungsupdate automatisch, wenn der Entwickler es als Sicherheitsrelease dieser Stufe oder höher gekennzeichnet hat. Dies überschreibt die obige Aktualisierungseinstellung, auch wenn diese auf Nichts tun gesetzt ist. Sie können dies für jede einzelne Erweiterung unten sowie für jede einzelne Erweiterung und Website auf der Konfigurationsseite der jeweiligen Website überschreiben."
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_SECURITY_PREFERENCE"
+msgid "Security Override"
+msgstr "Sicherheitsüberschreibung"

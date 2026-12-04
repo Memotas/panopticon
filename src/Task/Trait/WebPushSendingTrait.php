@@ -81,7 +81,8 @@ trait WebPushSendingTrait
 		}
 
 		// The click URL and the email variables are the same regardless of the recipient's language.
-		$emailVars = (array) $data->get('email_variables', []);
+		$emailVars       = (array) $data->get('email_variables', []);
+		$emailVarsByLang = (array) $data->get('email_variables_by_lang', []);
 		$clickUrl  = Uri::base();
 
 		if ($siteId)
@@ -114,8 +115,11 @@ trait WebPushSendingTrait
 		{
 			$languageObjects[$language] ??= $this->getLanguageObject($language);
 
+			// Per-language variables override the global ones, exactly as SendMail does for the email.
+			$languageVars = array_merge($emailVars, (array) ($emailVarsByLang[$language] ?? []));
+
 			$payload = $this->getWebPushPayload(
-				$languageObjects[$language], $template, $emailVars, $clickUrl, $siteId
+				$languageObjects[$language], $template, $languageVars, $clickUrl, $siteId
 			);
 
 			foreach ($languageSubscriptions as $subscription)
@@ -220,7 +224,8 @@ trait WebPushSendingTrait
 	 *
 	 * @param   Language  $lang       The language to compose the payload in
 	 * @param   string    $template   The email template this notification mirrors
-	 * @param   array     $emailVars  The email variables; used to substitute the site name
+	 * @param   array     $emailVars  The email variables (already merged with the per-language ones); used to substitute
+	 *                                placeholders in the body
 	 * @param   string    $clickUrl   The URL to open when the notification is clicked
 	 * @param   int|null  $siteId     The site ID this notification refers to
 	 *
@@ -257,6 +262,15 @@ trait WebPushSendingTrait
 		if (isset($emailVars['SITENAME']))
 		{
 			$body = str_replace('[SITENAME]', $emailVars['SITENAME'], $body);
+		}
+
+		// Substitute the other scalar variables, e.g. [EXTENSION_NAME] and [SECURITY_LEVEL]
+		foreach ($emailVars as $key => $value)
+		{
+			if (is_scalar($value) && $body !== '')
+			{
+				$body = str_replace('[' . $key . ']', (string) $value, $body);
+			}
 		}
 
 		return json_encode([

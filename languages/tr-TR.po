@@ -1071,7 +1071,7 @@ msgid "Continuing the backup before updating site %d (%s)"
 msgstr "%d (%s) sitesi güncellenmeden önce yedeklemeye devam ediliyor"
 
 msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_LOG_BACKUP_FAIL"
-msgid "Failed to take a backup before updating site %d (%s); update canceled"
+msgid "Failed to take a backup before updating site %d (%s); update cancelled"
 msgstr ""
 "%d (%s) sitesi güncellenmeden önce yedekleme alınamadı; güncelleme iptal edildi"
 
@@ -2801,6 +2801,14 @@ msgstr "%d eklenti güncellemesi mevcut"
 msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADE_N_1"
 msgid "There is one extension update available"
 msgstr "Bir eklenti güncellemesi mevcut"
+
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N"
+msgid "including %d security updates"
+msgstr "%d güvenlik güncellemesi dahil"
+
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N_1"
+msgid "including one security update"
+msgstr "bir güvenlik güncellemesi dahil"
 
 msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADES_FOUND"
 msgid "Updates found:"
@@ -4888,12 +4896,7 @@ msgstr ""
 "sunabilir."
 
 msgctxt "PANOPTICON_SITE_LBL_PHP_LTS_P2"
-msgid ""
-"Please note that this typically requires an additional, often expensive, per-"
-"server license. Moreover, some security fixes which require changes in the "
-"internal PHP architecture cannot be applied in these old PHP versions. Finally, "
-"functional issues (‘bugs’) and compatibility with newer Internet standards and "
-"best practices are <em>never</em> addressed."
+msgid "Please note that this typically requires an additional, often expensive, per-server licence. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
 msgstr ""
 "Bunun genellikle sunucu başına ek ve genellikle pahalı bir lisans gerektirdiğini "
 "lütfen unutmayın. Üstelik PHP'nin dahili mimarisinde değişiklik yapılmasını "
@@ -5260,6 +5263,10 @@ msgstr "Otomatik Güncellemeler Mevcut"
 msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_UNSCHEDULED"
 msgid "Manual Updates Available"
 msgstr "Elle Güncellemeler Mevcut"
+
+msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_SECURITY"
+msgid "Security Updates Available"
+msgstr "Güvenlik Güncellemeleri Mevcut"
 
 msgctxt "PANOPTICON_SITE_LBL_BACKUP_HEAD"
 msgid "Backup"
@@ -7126,11 +7133,7 @@ msgstr ""
 "kendisini düzenleyin."
 
 msgctxt "PANOPTICON_SYSCONFIG_ERR_USING_ENVIRONMENT"
-msgid ""
-"You cannot view or modify the System Configuration in Panopticon when it runs "
-"containerized and you have set the <code>PANOPTICON_USING_ENV</code> environment "
-"variable to 1. Please configure Panopticon by setting environment variables "
-"instead."
+msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerised and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
 msgstr ""
 "Panopticon, konteyner ortamında çalıştırıldığında ve <code>PANOPTICON_USING_ENV</"
 "code> ortam değişkenini 1 olarak ayarladığınızda, Sistem Yapılandırmasını "
@@ -8678,6 +8681,11 @@ msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_UPDATE_FOUND"
 msgid "Joomla! Extension Update: Update Found"
 msgstr "Joomla Eklenti Güncellemesi: Güncelleme Bulundu"
 
+#, phpformat
+msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Joomla! Extension Update: Security Update Found"
+msgstr "Joomla! Uzantı Güncellemesi: Güvenlik Güncellemesi Bulundu"
+
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSIONS_UPDATE_DONE"
 msgid "Joomla! Extension Update: Autoupdate Results"
 msgstr "Joomla Eklenti Güncellemesi: Otomatik Güncelleme Sonuçları"
@@ -9481,7 +9489,7 @@ msgid "About"
 msgstr "Hakkında"
 
 msgctxt "PANOPTICON_ABOUT_LBL_LICENSE"
-msgid "License"
+msgid "Licence"
 msgstr "Lisans"
 
 msgctxt "PANOPTICON_ABOUT_LBL_LICENSE_IMAGE_ALT"
@@ -9497,10 +9505,7 @@ msgid "Copyright &copy; %s Akeeba Ltd"
 msgstr "Telif Hakkı &copy; %s Akeeba Ltd"
 
 msgctxt "PANOPTICON_ABOUT_LBL_PLEASE_READ_LICENSE"
-msgid ""
-"For the complete text of the software license, please read the <a class=\"text-"
-"body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the "
-"software."
+msgid "For the complete text of the software licence, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
 msgstr ""
 "Yazılım lisansının tam metni için lütfen yazılımla birlikte verilen <a "
 "class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> dosyasını "
@@ -9511,13 +9516,7 @@ msgid "Third Party Software Included"
 msgstr "Üçüncü Taraf Yazılım Dahil"
 
 msgctxt "PANOPTICON_ABOUT_LBL_3PD_SOFTWARE_ABOUT"
-msgid ""
-"Software is not made in a vacuum, or by virgin birth. We build upon the work of "
-"other people and organisations who have kindly provided their software libraries "
-"under a permissive license. Below, you can find the third party software which "
-"is included in Akeeba Panopticon, its version numbers, and its integrity "
-"checksum - essentially a Software Bill Of Materials (SBOM) which you might need "
-"for compliance reasons."
+msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive licence. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
 msgstr ""
 "Yazılım bir boşlukta ya da bakir bir doğumla yapılmaz. Yazılım kütüphanelerini "
 "izin verilen bir lisans altında sağlama nezaketini gösteren diğer kişi ve "
@@ -10476,11 +10475,7 @@ msgstr ""
 "şifre olarak çalışır.</p>"
 
 msgctxt "PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE"
-msgid ""
-"<p class=\"alert alert-info\">The messages appearing above and below the code "
-"area can be customized by overriding the language strings "
-"<code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and "
-"<code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customised by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
 msgstr "<p class=\"alert alert-info\">Kod alanının üstünde ve altında görünen mesajlar, <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> ve <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code> dil dizeleri geçersiz kılınarak özelleştirilebilir.</p>"
 
 msgctxt "PANOPTICON_MFA_FIXED_LBL_DEFAULTTITLE"
@@ -10496,11 +10491,7 @@ msgstr ""
 "şifreyi girmeniz gerekecektir.</p>"
 
 msgctxt "PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE"
-msgid ""
-"<p class=\"alert alert-info\">The messages appearing above and below the setup "
-"area can be customized by overriding the language strings "
-"<code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and "
-"<code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customised by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
 msgstr "<p class=\"alert alert-info\">Kurulum alanının üstünde ve altında görünen mesajlar, <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> ve <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code> dil dizeleri geçersiz kılınarak özelleştirilebilir</p>"
 
 msgctxt "PANOPTICON_MFA_FIXED_ERR_EMPTYCODE"
@@ -11814,6 +11805,11 @@ msgctxt "PANOPTICON_REPORTS_LBL_EXT_UPDATE_INSTALLED_SUCCESS"
 msgid "Installed software update"
 msgstr "Yüklü Yazılım Güncellemesi"
 
+#, phpformat
+msgctxt "PANOPTICON_REPORTS_LBL_EXT_UPDATE_SECURITY_INSTALLED"
+msgid "Security release, level %s"
+msgstr "Güvenlik sürümü, seviye %s"
+
 msgctxt "PANOPTICON_REPORTS_EXT_CORE_UPDATE_INSTALLED_FAILURE"
 msgid "Failed to install software update"
 msgstr "Yazılım güncellemesi yüklenemedi"
@@ -12792,6 +12788,11 @@ msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_UPDATE_FOUND"
 msgid "Extension Update Available"
 msgstr "Eklenti Güncellemesi Mevcut"
 
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Security Update Available"
+msgstr "Güvenlik Güncellemesi Mevcut"
+
 msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions Updated"
 msgstr "Eklentiler Güncellendi"
@@ -12871,6 +12872,11 @@ msgstr "[SITE_NAME] sitesinde WordPress güncellemesi başarısız oldu."
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_UPDATE_FOUND"
 msgid "An extension update is available for [SITE_NAME]."
 msgstr "[SITE_NAME] için bir eklenti güncellemesi mevcut."
+
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "A security update ([SECURITY_LEVEL]) of [EXTENSION_NAME] is available for [SITE_NAME]."
+msgstr "[SITE_NAME] için [EXTENSION_NAME] uzantısının bir güvenlik güncellemesi ([SECURITY_LEVEL]) mevcut."
 
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions have been updated on [SITE_NAME]."
@@ -13557,3 +13563,98 @@ msgstr "Eyleme göre filtrele"
 msgctxt "PANOPTICON_REPORTS_LBL_SITE_ACTION"
 msgid "Site action"
 msgstr "Site eylemi"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_LOW"
+msgid "Low"
+msgstr "Düşük"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_MEDIUM"
+msgid "Medium"
+msgstr "Orta"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_HIGH"
+msgid "High"
+msgstr "Yüksek"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_CRITICAL"
+msgid "Critical"
+msgstr "Kritik"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_BADGE"
+msgid "Security: %s"
+msgstr "Güvenlik: %s"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_NONE"
+msgid "None (no action based on security)"
+msgstr "Yok (güvenliğe dayalı işlem yapma)"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_LOW"
+msgid "Low or higher"
+msgstr "Düşük veya üstü"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_MEDIUM"
+msgid "Medium or higher"
+msgstr "Orta veya üstü"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_HIGH"
+msgid "High and Critical"
+msgstr "Yüksek ve Kritik"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_CRITICAL"
+msgid "Critical"
+msgstr "Kritik"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ALL"
+msgid "Any (regardless of security level)"
+msgstr "Herhangi biri (güvenlik düzeyinden bağımsız)"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_LOW"
+msgid "Low or higher"
+msgstr "Düşük veya üstü"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_MEDIUM"
+msgid "Medium or higher"
+msgstr "Orta veya üstü"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_HIGH"
+msgid "High and Critical"
+msgstr "Yüksek ve Kritik"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_CRITICAL"
+msgid "Critical"
+msgstr "Kritik"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_FILTER"
+msgid "Security level"
+msgstr "Güvenlik düzeyi"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY"
+msgid "Security Update Override"
+msgstr "Güvenlik Güncellemesi Geçersiz Kılma"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY_HELP"
+msgid "Applies to Joomla! extensions only. Installs an extension update automatically when its developer has marked it as a security release at or above this level. This overrides the update preference above, even when it is set to Do nothing. You can override this for any individual extension below, and for any individual extension and site in each site's configuration page."
+msgstr "Yalnızca Joomla! eklentileri için geçerlidir. Geliştirici bir eklenti güncellemesini bu veya daha yüksek düzeyde güvenlik sürümü olarak işaretlediğinde güncellemeyi otomatik olarak yükler. Bu, Hiçbir şey yapma olarak ayarlanmış olsa bile yukarıdaki güncelleme tercihini geçersiz kılar. Bunu aşağıdaki her bir eklenti için ve her sitenin yapılandırma sayfasında her bir eklenti ve site için geçersiz kılabilirsiniz."
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_SECURITY_PREFERENCE"
+msgid "Security Override"
+msgstr "Güvenlik Geçersiz Kılma"

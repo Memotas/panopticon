@@ -2019,6 +2019,14 @@ class Sites extends DataController
 				$sysconfigModel = $this->getModel('Sysconfig');
 				$sysconfigModel->saveExtensionPreferences($data, $model->getId());
 
+				// Security update override preferences (Joomla sites only). The model whitelists the values.
+				if ($model->cmsType() === CMSType::JOOMLA)
+				{
+					$data = $this->input->get('extupdates_security', [], 'raw');
+					$data = is_array($data) ? $data : [];
+					$sysconfigModel->saveExtensionSecurityPreferences($data, $model->getId());
+				}
+
 				// Update core information, update extensions information as necessary
 				$config = $model->getConfig();
 

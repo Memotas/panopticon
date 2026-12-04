@@ -736,7 +736,7 @@ msgstr "© 2023–%s <a href=\"https://www.akeeba.com\" target=\"_blank\">Akeeba
 #, phpformat
 msgctxt "PANOPTICON_APP_LBL_LICENSE"
 msgid "%s is Free Software distributed under the <a href=\"https://www.gnu.org/licenses/agpl-3.0.html\" target=\"_blank\">GNU Affero GPL version 3</a> or any later version published by the Free Software Foundation."
-msgstr "%s является свободным программным обеспечением, распространяемым на условиях <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank">GNU Affero GPL версии 3</a> или любой более поздней версии, опубликованной Free Software Foundation."
+msgstr "%s является свободным программным обеспечением, распространяемым на условиях <a href=\"https://www.gnu.org/licenses/agpl-3.0.html\" target=\"_blank\">GNU Affero GPL версии 3</a> или любой более поздней версии, опубликованной Free Software Foundation."
 
 #, phpformat
 msgctxt "PANOPTICON_APP_LBL_SOURCE_CODE"
@@ -1096,7 +1096,7 @@ msgstr "Недопустимый JSON-ответ от скрипта распа�
 #, phpformat
 msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_ERR_EXTRACTION_FAILED"
 msgid "The update extraction has failed; the site may be broken. Returned error message: “%s”"
-msgstr "Извлечение обновления завершилось ошибкой; сайт может быть повреждён. Возвращённое сообщение об ошибке: "%s""
+msgstr "Извлечение обновления завершилось ошибкой; сайт может быть повреждён. Возвращённое сообщение об ошибке: \"%s\""
 
 #, phpformat
 msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_ERR_NO_FACTORY"
@@ -1210,7 +1210,7 @@ msgstr "Продолжение резервного копирования пе�
 
 #, phpformat
 msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_LOG_BACKUP_FAIL"
-msgid "Failed to take a backup before updating site %d (%s); update canceled"
+msgid "Failed to take a backup before updating site %d (%s); update cancelled"
 msgstr "Не удалось создать резервную копию перед обновлением сайта %d (%s); обновление отменено"
 
 #, phpformat
@@ -2376,7 +2376,7 @@ msgstr "Что дальше?"
 #, phpformat
 msgctxt "PANOPTICON_SETUP_LBL_CRON_WHAT_NEXT_BENCHMARK_INFO"
 msgid "A few seconds to a minute after you set up your CRON job this page will change to a benchmark. Don\'t close this browser tab, don\'t change to a different browser tab / window or application, don\'t turn off or let your device sleep, don\'t feed your <em title=\"These are the gremlins before they become gremlins. Are we showing our age with this outdated popular culture reference?\">mogwai</em> after midnight. Pretty straightforward, right?"
-msgstr "Через несколько секунд или минуту после настройки задания CRON на этой странице появится тест производительности. Не закрывайте эту вкладку браузера, не переключайтесь на другую вкладку/окно или приложение, не выключайте устройство и не переводите его в режим сна, не кормите вашего <em title="Это гремлины до того, как они стали гремлинами. Стареем вместе с устаревшей отсылкой к поп-культуре?">могваи</em> после полуночи. Всё просто, правда?"
+msgstr "Через несколько секунд или минуту после настройки задания CRON на этой странице появится тест производительности. Не закрывайте эту вкладку браузера, не переключайтесь на другую вкладку/окно или приложение, не выключайте устройство и не переводите его в режим сна, не кормите вашего <em title=\"Это гремлины до того, как они стали гремлинами. Стареем вместе с устаревшей отсылкой к поп-культуре?\">могваи</em> после полуночи. Всё просто, правда?"
 
 #, phpformat
 msgctxt "PANOPTICON_SETUP_LBL_CRON_WHAT_NEXT_YOU_CAN_COME_BACK_LATER"
@@ -2797,6 +2797,16 @@ msgstr "Доступно обновлений расширений: %d"
 msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADE_N_1"
 msgid "There is one extension update available"
 msgstr "Доступно одно обновление расширения"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N"
+msgid "including %d security updates"
+msgstr "включая обновлений безопасности: %d"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N_1"
+msgid "including one security update"
+msgstr "включая одно обновление безопасности"
 
 #, phpformat
 msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADES_FOUND"
@@ -4286,7 +4296,7 @@ msgstr "Перезагрузить информацию об обновлени�
 #, phpformat
 msgctxt "PANOPTICON_SITE_BTN_CMSUPDATE_RELOAD_SR"
 msgid "Reload Update information for site “%s”"
-msgstr "Обновить информацию об обновлениях для сайта "%s""
+msgstr "Обновить информацию об обновлениях для сайта \"%s\""
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_SCHEDULE_OK"
@@ -4331,7 +4341,7 @@ msgstr "Перезагрузить информацию об обновлени�
 #, phpformat
 msgctxt "PANOPTICON_SITE_BTN_JUPDATE_RELOAD_SR"
 msgid "Reload Joomla!&reg; Update information for site “%s”"
-msgstr "Обновить информацию об обновлениях Joomla!&reg; для сайта "%s""
+msgstr "Обновить информацию об обновлениях Joomla!&reg; для сайта \"%s\""
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_LAST_CHECKED"
@@ -4461,22 +4471,22 @@ msgstr "Перейдите в административную часть: Си�
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_NOT_SCHEDULED"
 msgid "The update is <span class=\"text-danger fw-semibold\">not scheduled</span> to run automatically. You can run the update manually on your site, or click on the button below."
-msgstr "Обновление <span class="text-danger fw-semibold">не запланировано</span> для автоматического выполнения. Вы можете запустить обновление вручную на своём сайте или нажать кнопку ниже."
+msgstr "Обновление <span class=\"text-danger fw-semibold\">не запланировано</span> для автоматического выполнения. Вы можете запустить обновление вручную на своём сайте или нажать кнопку ниже."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_SCHEDULED"
 msgid "The update is <span class=\"fw-semibold text-success\">scheduled</span> to run automatically after %s."
-msgstr "Обновление <span class="fw-semibold text-success">запланировано</span> для автоматического выполнения после %s."
+msgstr "Обновление <span class=\"fw-semibold text-success\">запланировано</span> для автоматического выполнения после %s."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_SCHEDULED_ASAP"
 msgid "The update is <span class=\"fw-semibold text-success\">scheduled</span> to run automatically as soon as possible."
-msgstr "Обновление <span class="fw-semibold text-success">запланировано</span> для автоматического выполнения как можно скорее."
+msgstr "Обновление <span class=\"fw-semibold text-success\">запланировано</span> для автоматического выполнения как можно скорее."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_RUNNING"
 msgid "The update is <span class=\"fw-semibold text-success\">currently taking place</span>"
-msgstr "Обновление <span class="fw-semibold text-success">выполняется в настоящее время</span>"
+msgstr "Обновление <span class=\"fw-semibold text-success\">выполняется в настоящее время</span>"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_ERRORED"
@@ -4541,17 +4551,17 @@ msgstr "Обновление файлов ядра Joomla! <em>всегда бе
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_REFRESH_SCHEDULED"
 msgid "The core files refresh is <span class=\"fw-semibold text-success\">scheduled</span> to run automatically after %s."
-msgstr "Обновление файлов ядра <span class="fw-semibold text-success">запланировано</span> для автоматического выполнения после %s."
+msgstr "Обновление файлов ядра <span class=\"fw-semibold text-success\">запланировано</span> для автоматического выполнения после %s."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_REFRESH_SCHEDULED_ASAP"
 msgid "The core files refresh is <span class=\"fw-semibold text-success\">scheduled</span> to run automatically as soon as possible."
-msgstr "Обновление файлов ядра <span class="fw-semibold text-success">запланировано</span> для автоматического выполнения как можно скорее."
+msgstr "Обновление файлов ядра <span class=\"fw-semibold text-success\">запланировано</span> для автоматического выполнения как можно скорее."
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_REFRESH_RUNNING"
 msgid "The core files refresh is <span class=\"fw-semibold text-success\">currently taking place</span>"
-msgstr "Обновление файлов ядра <span class="fw-semibold text-success">выполняется в настоящее время</span>"
+msgstr "Обновление файлов ядра <span class=\"fw-semibold text-success\">выполняется в настоящее время</span>"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_REFRESH_ERRORED"
@@ -4676,7 +4686,7 @@ msgstr "Перезагрузить информацию об обновлени�
 #, phpformat
 msgctxt "PANOPTICON_SITE_BTN_WPUPDATE_RELOAD_SR"
 msgid "Reload WordPress update information for site “%s”"
-msgstr "Обновить информацию об обновлениях WordPress для сайта "%s""
+msgstr "Обновить информацию об обновлениях WordPress для сайта \"%s\""
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_WPUPDATE_SOURCE_INFO"
@@ -4781,7 +4791,7 @@ msgstr "Перезагрузить информацию о расширения�
 #, phpformat
 msgctxt "PANOPTICON_SITE_BTN_EXTENSIONS_RELOAD_SR"
 msgid "Reload Extensions Information for site “%s”"
-msgstr "Обновить информацию о расширениях для сайта "%s""
+msgstr "Обновить информацию о расширениях для сайта \"%s\""
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_PHP_MISSING"
@@ -4825,7 +4835,7 @@ msgstr "Некоторые дистрибутивы Linux, такие как Red
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_PHP_LTS_P2"
-msgid "Please note that this typically requires an additional, often expensive, per-server license. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
+msgid "Please note that this typically requires an additional, often expensive, per-server licence. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
 msgstr "Обратите внимание, что это обычно требует дополнительной, нередко дорогостоящей лицензии на каждый сервер. Кроме того, некоторые исправления безопасности, требующие изменений во внутренней архитектуре PHP, не могут быть применены в этих старых версиях PHP. Наконец, функциональные проблемы («ошибки») и совместимость с новыми стандартами и лучшими практиками интернета <em>никогда</em> не устраняются."
 
 #, phpformat
@@ -5202,6 +5212,10 @@ msgstr "Доступны автоматические обновления"
 msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_UNSCHEDULED"
 msgid "Manual Updates Available"
 msgstr "Доступны обновления вручную"
+
+msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_SECURITY"
+msgid "Security Updates Available"
+msgstr "Доступны обновления безопасности"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_BACKUP_HEAD"
@@ -5856,12 +5870,12 @@ msgstr "API-приложение Joomla! заблокировано (ошибк�
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_API403_WHATIS"
 msgid "Something on your server - such as the server configuration controlled by your host, a server configuration file such as <code>.htaccess</code>, or a plugin of your site - is blocking Panopticon from accessing your site\'s API application (<span class=\"font-monospace\">%s</span>)."
-msgstr "Что-то на вашем сервере — например, конфигурация сервера, контролируемая вашим хостинг-провайдером, файл конфигурации сервера, такой как <code>.htaccess</code>, или плагин вашего сайта — блокирует доступ Panopticon к API-приложению вашего сайта (<span class="font-monospace">%s</span>)."
+msgstr "Что-то на вашем сервере — например, конфигурация сервера, контролируемая вашим хостинг-провайдером, файл конфигурации сервера, такой как <code>.htaccess</code>, или плагин вашего сайта — блокирует доступ Panopticon к API-приложению вашего сайта (<span class=\"font-monospace\">%s</span>)."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_API403_WHATIS_J3"
 msgid "Something on your server - such as the server configuration controlled by your host, a server configuration file such as <code>.htaccess</code>, or a plugin of your site - is blocking Panopticon from accessing the URL of the API plugin (<span class=\"font-monospace\">%s</span>) on your site."
-msgstr "Что-то на вашем сервере — например, конфигурация сервера, контролируемая вашим хостинг-провайдером, файл конфигурации сервера, такой как <code>.htaccess</code>, или плагин вашего сайта — блокирует доступ Panopticon к URL плагина API (<span class="font-monospace">%s</span>) на вашем сайте."
+msgstr "Что-то на вашем сервере — например, конфигурация сервера, контролируемая вашим хостинг-провайдером, файл конфигурации сервера, такой как <code>.htaccess</code>, или плагин вашего сайта — блокирует доступ Panopticon к URL плагина API (<span class=\"font-monospace\">%s</span>) на вашем сайте."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_API403_TOCHECK"
@@ -5871,22 +5885,22 @@ msgstr "Что следует проверить:"
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_API403_CHECK1"
 msgid "Does your host, or your server configuration file (e.g. <code>.htaccess</code>), block access to the Joomla! API Application endpoint (<span class=\"font-monospace\">%s</span>) altogether?"
-msgstr "Блокирует ли ваш хостинг-провайдер или файл конфигурации сервера (например, <code>.htaccess</code>) доступ к конечной точке API-приложения Joomla! (<span class="font-monospace">%s</span>) полностью?"
+msgstr "Блокирует ли ваш хостинг-провайдер или файл конфигурации сервера (например, <code>.htaccess</code>) доступ к конечной точке API-приложения Joomla! (<span class=\"font-monospace\">%s</span>) полностью?"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_API403_CHECK1_J3"
 msgid "Does your host, or your server configuration file (e.g. <code>.htaccess</code>), block access to the API plugin endpoint (<span class=\"font-monospace\">%s</span>) altogether?"
-msgstr "Блокирует ли ваш хостинг-провайдер или файл конфигурации сервера (например, <code>.htaccess</code>) доступ к конечной точке плагина API (<span class="font-monospace">%s</span>) полностью?"
+msgstr "Блокирует ли ваш хостинг-провайдер или файл конфигурации сервера (например, <code>.htaccess</code>) доступ к конечной точке плагина API (<span class=\"font-monospace\">%s</span>) полностью?"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_API403_CHECK2"
 msgid "Does your host have a server–side protection solution (such as Apache\'s mod_security2) which might be blocking the Joomla! API Application endpoint (<span class=\"font-monospace\">%s</span>), your API token (<span class=\"font-monospace\">%s</span>), or the User-Agent of Panopticon (<span class=\"font-monospace\">panopticon/%s</span>)?"
-msgstr "Имеется ли на вашем сервере решение для защиты на стороне сервера (например, mod_security2 для Apache), которое может блокировать конечную точку API-приложения Joomla! (<span class="font-monospace">%s</span>), ваш токен API (<span class="font-monospace">%s</span>) или User-Agent Panopticon (<span class="font-monospace">panopticon/%s</span>)?"
+msgstr "Имеется ли на вашем сервере решение для защиты на стороне сервера (например, mod_security2 для Apache), которое может блокировать конечную точку API-приложения Joomla! (<span class=\"font-monospace\">%s</span>), ваш токен API (<span class=\"font-monospace\">%s</span>) или User-Agent Panopticon (<span class=\"font-monospace\">panopticon/%s</span>)?"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_API403_CHECK2_J3"
 msgid "Does your host have a server–side protection solution (such as Apache\'s mod_security2) which might be blocking the API plugin endpoint (<span class=\"font-monospace\">%s</span>), your API token (<span class=\"font-monospace\">%s</span>), or the User-Agent of Panopticon (<span class=\"font-monospace\">panopticon/%s</span>)?"
-msgstr "Имеется ли на вашем сервере решение для защиты на стороне сервера (например, mod_security2 для Apache), которое может блокировать конечную точку плагина API (<span class="font-monospace">%s</span>), ваш токен API (<span class="font-monospace">%s</span>) или User-Agent Panopticon (<span class="font-monospace">panopticon/%s</span>)?"
+msgstr "Имеется ли на вашем сервере решение для защиты на стороне сервера (например, mod_security2 для Apache), которое может блокировать конечную точку плагина API (<span class=\"font-monospace\">%s</span>), ваш токен API (<span class=\"font-monospace\">%s</span>) или User-Agent Panopticon (<span class=\"font-monospace\">panopticon/%s</span>)?"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_API403_CHECK3"
@@ -5941,7 +5955,7 @@ msgstr "Код состояния HTTP %s означает ошибку серв
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_HTTPERROR_400"
 msgid "The HTTP status code 400 usually means that your site can only be accessed by a limited number of domain names; the one you tried using (<span class=\"font-monospace\">%s</span>) may not be one of them."
-msgstr "Код состояния HTTP 400 обычно означает, что ваш сайт доступен только по ограниченному числу доменных имён; используемое вами имя (<span class="font-monospace">%s</span>) может не входить в их число."
+msgstr "Код состояния HTTP 400 обычно означает, что ваш сайт доступен только по ограниченному числу доменных имён; используемое вами имя (<span class=\"font-monospace\">%s</span>) может не входить в их число."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_HTTPERROR_400_ATPRO"
@@ -6045,8 +6059,8 @@ msgstr "Библиотека связи, используемая PHP (cURL), с
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH2"
-msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your Joomla! site is on - which requires contacting the respective host to help you address."
-msgstr "Пожалуйста, обратитесь к <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">справочнику кодов ошибок библиотеки cURL</a> для получения дополнительной информации об ошибке. В большинстве случаев проблема связана с конфигурацией сети или сервера, что требует обращения к соответствующему хостинг-провайдеру."
+msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your site is on - which requires contacting the respective host to help you address."
+msgstr "Пожалуйста, обратитесь к <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">документации по ошибкам libcurl</a>, чтобы понять значение данного кода ошибки."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_GUZZLE_HEAD"
@@ -6066,7 +6080,7 @@ msgstr "Это неожиданная ситуация, которая може�
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_DNS_HEAD"
 msgid "The host name of your site (<span class=\"font-monospace\">%s</span>) cannot be resolved to an IP address."
-msgstr "Имя хоста вашего сайта (<span class="font-monospace">%s</span>) не может быть разрешено."
+msgstr "Имя хоста вашего сайта (<span class=\"font-monospace\">%s</span>) не может быть разрешено."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_DNS_CHECK"
@@ -6360,7 +6374,7 @@ msgstr "Вы не можете просматривать или изменят�
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_ERR_USING_ENVIRONMENT"
-msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerized and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
+msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerised and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
 msgstr "Вы не можете просматривать или изменять системную конфигурацию в Panopticon, когда он запущен в контейнере и вы задали переменной окружения <code>PANOPTICON_USING_ENV</code> значение 1. Вместо этого настраивайте Panopticon с помощью переменных окружения."
 
 #, phpformat
@@ -7709,18 +7723,23 @@ msgid "Joomla! Extension Update: Update Found"
 msgstr "Обновление расширения Joomla!: найдено обновление"
 
 #, phpformat
+msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Joomla! Extension Update: Security Update Found"
+msgstr "Обновление расширения Joomla!: найдено обновление безопасности"
+
+#, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSIONS_UPDATE_DONE"
 msgid "Joomla! Extension Update: Autoupdate Results"
 msgstr "Обновление расширения Joomla!: результаты автообновления"
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGIN_UPDATE_FOUND"
-msgid "Wordpress Plugin/Theme Update: Update Found"
+msgid "WordPress Plugin/Theme Update: Update Found"
 msgstr "Обновление плагина/темы WordPress: найдено обновление"
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGINS_UPDATE_DONE"
-msgid "Wordpress Plugin/Theme Update: Autoupdate Results"
+msgid "WordPress Plugin/Theme Update: Autoupdate Results"
 msgstr "Обновление плагина/темы WordPress: результаты автообновления"
 
 #, phpformat
@@ -7851,7 +7870,7 @@ msgstr "Невозможно загрузить обновления"
 #, phpformat
 msgctxt "PANOPTICON_SELFUPDATE_LBL_NOT_LOADED_BODY"
 msgid "The update information source URL, <span class=\"font-monospace\">%s</span>, does not seem to contain update information for this application."
-msgstr "URL источника информации об обновлениях, <span class="font-monospace">%s</span>, не возвращает корректных данных."
+msgstr "URL источника информации об обновлениях, <span class=\"font-monospace\">%s</span>, не возвращает корректных данных."
 
 #, phpformat
 msgctxt "PANOPTICON_SELFUPDATE_LBL_UPTODATE_HEAD"
@@ -8230,7 +8249,7 @@ msgstr "Имя пользователя"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_NAME"
-msgid "Full name"
+msgid "Full Name"
 msgstr "Полное имя"
 
 #, phpformat
@@ -8250,8 +8269,8 @@ msgstr "Пароль"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD2"
-msgid "Password (repeat)"
-msgstr "Пароль (повторить)"
+msgid "Confirm Password"
+msgstr "Подтверждение пароля"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD_HELP"
@@ -8365,7 +8384,7 @@ msgstr "О программе"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_LICENSE"
-msgid "License"
+msgid "Licence"
 msgstr "Лицензия"
 
 #, phpformat
@@ -8385,7 +8404,7 @@ msgstr "Copyright &copy; %s Akeeba Ltd"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_PLEASE_READ_LICENSE"
-msgid "For the complete text of the software license, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
+msgid "For the complete text of the software licence, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
 msgstr "Полный текст лицензии на программное обеспечение см. в файле <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a>, поставляемом вместе с программой."
 
 #, phpformat
@@ -8395,7 +8414,7 @@ msgstr "Включённое стороннее программное обес�
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_3PD_SOFTWARE_ABOUT"
-msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive license. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
+msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive licence. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
 msgstr "Программное обеспечение не создаётся в вакууме. Мы опираемся на работу многих людей и организаций, которые создали программное обеспечение с открытым исходным кодом."
 
 #, phpformat
@@ -8446,7 +8465,7 @@ msgstr "Аватар пользователя %s"
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_CONTRIBUTIONS"
 msgid "Contributions: <span class=\"font-monospace text-success\">%d</span>"
-msgstr "Вклад: <span class="font-monospace text-success">%d</span>"
+msgstr "Вклад: <span class=\"font-monospace text-success\">%d</span>"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_GITHUB_PROFILE"
@@ -8461,7 +8480,7 @@ msgstr "Профиль GitHub пользователя %s"
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_VISIT_GITHUB"
 msgid "For a complete list of Panopticon\'s contributors please visit <a href=\"%s\">its GitHub repository</a>."
-msgstr "Полный список участников Panopticon можно найти на <a href="%s">GitHub</a>."
+msgstr "Полный список участников Panopticon можно найти на <a href=\"%s\">GitHub</a>."
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_ARE_YOU_MISSING"
@@ -8921,7 +8940,7 @@ msgstr "Методы многофакторной аутентификации �
 #, phpformat
 msgctxt "PANOPTICON_MFA_LBL_IS_ACTIVE"
 msgid "Multi-factor Authentication is <span class=\"%s\">enabled</span> on your account."
-msgstr "Многофакторная аутентификация <span class="%s">включена</span> для вашего аккаунта."
+msgstr "Многофакторная аутентификация <span class=\"%s\">включена</span> для вашего аккаунта."
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_LBL_TURN_OFF"
@@ -8931,7 +8950,7 @@ msgstr "Отключить"
 #, phpformat
 msgctxt "PANOPTICON_MFA_LBL_IS_DISABLED"
 msgid "Multi-factor Authentication is <span class=\"%s\">disabled</span> on your account."
-msgstr "Многофакторная аутентификация <span class="%s">отключена</span> для вашего аккаунта."
+msgstr "Многофакторная аутентификация <span class=\"%s\">отключена</span> для вашего аккаунта."
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_LBL_LIST_DEFAULTTAG"
@@ -9021,7 +9040,7 @@ msgstr "Пожалуйста, выберите способ подтвержде
 #, phpformat
 msgctxt "PANOPTICON_MFA_LBL_BACKUPCODES"
 msgid "Backup Codes (Emergency Access)<br><small class=\"text-muted\">Use these if you get locked out.</small>"
-msgstr "Резервные коды (Экстренный доступ)<br><small class="text-muted">Используйте их, если другие методы недоступны.</small>"
+msgstr "Резервные коды (Экстренный доступ)<br><small class=\"text-muted\">Используйте их, если другие методы недоступны.</small>"
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_LBL_BACKUPCODES_METHOD_NAME"
@@ -9090,7 +9109,7 @@ msgstr "<p>Это демонстрационный плагин многофак
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE"
-msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customized by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customised by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
 msgstr "<p class=\"alert alert-info\">Сообщения, отображаемые выше и ниже области кода, можно настроить, переопределив языковые строки <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> и <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
 
 #, phpformat
@@ -9105,7 +9124,7 @@ msgstr "<p>Введите пароль ниже. Этот пароль потр�
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE"
-msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customized by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customised by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
 msgstr "<p class=\"alert alert-info\">Сообщения, отображаемые выше и ниже области настройки, можно настроить, переопределив языковые строки <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> и <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
 
 #, phpformat
@@ -9221,7 +9240,7 @@ msgstr "Отсканируйте этот QR-код&trade;."
 #, phpformat
 msgctxt "PANOPTICON_MFA_TOTP_QR_LBL_INSTRUCTIONS_OPT2"
 msgid "Use this <a href=\"%s\">link</a>."
-msgstr "Используйте эту <a href="%s">ссылку</a>."
+msgstr "Используйте эту <a href=\"%s\">ссылку</a>."
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_TOTP_QR_LBL_INSTRUCTIONS_OPT3"
@@ -9791,7 +9810,7 @@ msgstr "Таблица сайтов с доступными обновления
 #, phpformat
 msgctxt "PANOPTICON_COREUPDATES_LBL_SELECT_SITE"
 msgid "Select site “%s”"
-msgstr "Выбрать сайт "%s""
+msgstr "Выбрать сайт \"%s\""
 
 #, phpformat
 msgctxt "PANOPTICON_COREUPDATES_LBL_SELECT_CURRENT"
@@ -10287,6 +10306,11 @@ msgstr "Найдено обновление расширения"
 msgctxt "PANOPTICON_REPORTS_LBL_EXT_UPDATE_INSTALLED_SUCCESS"
 msgid "Installed software update"
 msgstr "Обновление программного обеспечения установлено"
+
+#, phpformat
+msgctxt "PANOPTICON_REPORTS_LBL_EXT_UPDATE_SECURITY_INSTALLED"
+msgid "Security release, level %s"
+msgstr "Релиз безопасности, уровень %s"
 
 #, phpformat
 msgctxt "PANOPTICON_REPORTS_EXT_CORE_UPDATE_INSTALLED_FAILURE"
@@ -10935,29 +10959,14 @@ msgid "Log into your site's backend. Go to Akeeba Backup, System Configuration, 
 msgstr "Войдите в административную часть вашего сайта. Перейдите в Akeeba Backup, «Конфигурация системы», «Публичный API» и установите «Включить JSON API (удалённое резервное копирование)» в значение «Да». Введите новый «Секретный ключ»; вы можете создать новый случайный безопасный ключ на <a href=\"https://www.random.org/passwords/?num=1&len=32&format=html&rnd=new\">random.org</a>. Затем нажмите «Сохранить и закрыть» в панели инструментов."
 
 ##, ,,  , p, h, p, f, o, r, m, a, t
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_HEAD"
-msgid "The WordPress JSON API application is blocked (HTTP error 403)"
-msgstr "Приложение JSON API WordPress заблокировано (ошибка HTTP 403)"
-
-##, ,,  , p, h, p, f, o, r, m, a, t
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK1"
 msgid "Does your host, or your server configuration file (e.g. <code>.htaccess</code>), block access to the WordPress API Application endpoint (<span class=\"font-monospace\">%s</span>) altogether?"
-msgstr "Блокирует ли ваш хостинг-провайдер или файл конфигурации сервера (например, <code>.htaccess</code>) доступ к конечной точке API-приложения WordPress (<span class="font-monospace">%s</span>) полностью?"
+msgstr "Блокирует ли ваш хостинг-провайдер или файл конфигурации сервера (например, <code>.htaccess</code>) доступ к конечной точке API-приложения WordPress (<span class=\"font-monospace\">%s</span>) полностью?"
 
 ##, ,,  , p, h, p, f, o, r, m, a, t
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK2"
 msgid "Does your host have a server–side protection solution (such as Apache\'s mod_security2) which might be blocking the WordPress API Application endpoint (<span class=\"font-monospace\">%s</span>), your API token (<span class=\"font-monospace\">%s</span>), or the User-Agent of Panopticon (<span class=\"font-monospace\">panopticon/%s</span>)?"
-msgstr "Имеется ли на вашем сервере решение для защиты на стороне сервера (например, mod_security2 для Apache), которое может блокировать конечную точку API-приложения WordPress (<span class="font-monospace">%s</span>), ваш токен API (<span class="font-monospace">%s</span>) или User-Agent Panopticon (<span class="font-monospace">panopticon/%s</span>)?"
-
-##, ,,  , p, h, p, f, o, r, m, a, t
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK3"
-msgid "Do you have a security, SEO, or other similar plugin which may be blocking the above?"
-msgstr "Есть ли у вас плагин безопасности, SEO или аналогичный, который может блокировать вышеуказанное?"
-
-##, ,,  , p, h, p, f, o, r, m, a, t
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_DIRTYOUTPUTWP_HEAD"
-msgid "The WordPress JSON API Application response includes non-API output"
-msgstr "Ответ JSON API-приложения WordPress содержит нежелательный вывод"
+msgstr "Имеется ли на вашем сервере решение для защиты на стороне сервера (например, mod_security2 для Apache), которое может блокировать конечную точку API-приложения WordPress (<span class=\"font-monospace\">%s</span>), ваш токен API (<span class=\"font-monospace\">%s</span>) или User-Agent Panopticon (<span class=\"font-monospace\">panopticon/%s</span>)?"
 
 ##, ,,  , p, h, p, f, o, r, m, a, t
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_DIRTYOUTPUTWP_BLAH1"
@@ -10968,21 +10977,6 @@ msgstr "Ответ API предваряется и/или сопровождае
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_DIRTYOUTPUTWP_BLAH2"
 msgid "Make sure PHP on your server is configured with <code>display_errors</code> disabled, and that you have not enabled <code>WP_DEBUG</code> in your site\'s <code>wp-config.php</code> file. This prevents PHP from printing messages which pollute the API response."
 msgstr "Убедитесь, что PHP на вашем сервере настроен с отключённым <code>display_errors</code>, и что вы не включили <code>WP_DEBUG</code> в файле <code>wp-config.php</code> вашего сайта. Это предотвратит вывод PHP-сообщений, которые засоряют ответ API."
-
-##, ,,  , p, h, p, f, o, r, m, a, t
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_DIRTYOUTPUTWP_BLAH3"
-msgid "If this is not enough, it is possible that a third party plugin is causing an error in the API application. Check if there are any third party plugins, including any must-use plugins (<code>mu-plugins</code>), which may be accidentally breaking the API plugin and contact their author."
-msgstr "Если этого недостаточно, возможно, сторонний плагин вызывает ошибку в API-приложении. Проверьте, нет ли сторонних плагинов, включая обязательные плагины (<code>mu-plugins</code>), которые могут непреднамеренно нарушать работу плагина API, и свяжитесь с их автором."
-
-##, ,,  , p, h, p, f, o, r, m, a, t
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPNOTJSON_HEAD"
-msgid "The WordPress JSON API application responded with non-JSON data"
-msgstr "Приложение JSON API WordPress ответило данными не в формате JSON"
-
-##, ,,  , p, h, p, f, o, r, m, a, t
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPNOTJSON_BLAH1"
-msgid "The WordPress JSON API application is supposed to respond with JSON data. Your server returned non-JSON data. This means that something is broken on your site."
-msgstr "Приложение JSON API WordPress должно отвечать данными в формате JSON. Ваш сервер вернул данные не в формате JSON. Это означает, что на вашем сайте что-то не работает."
 
 ##, ,,  , p, h, p, f, o, r, m, a, t
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPNOTJSON_BLAH2"
@@ -11058,11 +11052,6 @@ msgstr "Также возможно, что что-то на вашем серв
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPITOKEN_BLAH4"
 msgid "Please check your installed plugins. Kindly note that no, Admin Tools Professional for WordPress <em>does not</em> interfere with the Panopticon API Token. If this does not help please contact your host."
 msgstr "Пожалуйста, проверьте установленные плагины. Обратите внимание, что Admin Tools Professional для WordPress <em>не</em> вмешивается в API-токен Panopticon. Если это не поможет, обратитесь к вашему хостинг-провайдеру."
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH2"
-msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your site is on - which requires contacting the respective host to help you address."
-msgstr "Пожалуйста, обратитесь к <a href="https://curl.se/libcurl/c/libcurl-errors.html" target="_blank">документации по ошибкам libcurl</a>, чтобы понять значение данного кода ошибки."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH3"
@@ -11385,16 +11374,6 @@ msgid "Enter the secret key from your hCaptcha dashboard."
 msgstr "Введите секретный ключ из панели управления hCaptcha."
 
 #, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGIN_UPDATE_FOUND"
-msgid "WordPress Plugin/Theme Update: Update Found"
-msgstr "Обновление плагина/темы WordPress: найдено обновление"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGINS_UPDATE_DONE"
-msgid "WordPress Plugin/Theme Update: Autoupdate Results"
-msgstr "Обновление плагина/темы WordPress: результаты автообновления"
-
-#, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_CORE_CHECKSUMS_FOUND"
 msgid "Core File Integrity: Modified Files Found"
 msgstr "Целостность основных файлов: найдены изменённые файлы"
@@ -11448,16 +11427,6 @@ msgstr "Пароль слишком короткий. Используйте н�
 msgctxt "PANOPTICON_USERS_ERR_PASSWORD_WEAK"
 msgid "The password is too easy to guess. Please use a more complex password with a mix of letters, numbers, and symbols."
 msgstr "Пароль слишком простой. Пожалуйста, используйте более сложный пароль с сочетанием заглавных и строчных букв, цифр и специальных символов."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_FIELD_NAME"
-msgid "Full Name"
-msgstr "Полное имя"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD2"
-msgid "Confirm Password"
-msgstr "Подтверждение пароля"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSKEY_LOGIN_NO_PASSWORD"
@@ -11797,7 +11766,7 @@ msgstr "Шаг 2: Проверка и установка"
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_SELECT_SITE"
 msgid "Select site \"%s\""
-msgstr "Выбрать сайт "%s""
+msgstr "Выбрать сайт \"%s\""
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_CONTINUE"
@@ -12530,6 +12499,11 @@ msgid "Extension Update Available"
 msgstr "Доступно обновление расширения"
 
 #, phpformat
+msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Security Update Available"
+msgstr "Доступно обновление безопасности"
+
+#, phpformat
 msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions Updated"
 msgstr "Расширения обновлены"
@@ -12628,6 +12602,11 @@ msgstr "Обновление WordPress не выполнено на [SITE_NAME].
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_UPDATE_FOUND"
 msgid "An extension update is available for [SITE_NAME]."
 msgstr "Для [SITE_NAME] доступно обновление расширения."
+
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "A security update ([SECURITY_LEVEL]) of [EXTENSION_NAME] is available for [SITE_NAME]."
+msgstr "Для [SITE_NAME] доступно обновление безопасности ([SECURITY_LEVEL]) расширения [EXTENSION_NAME]."
 
 #, phpformat
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSIONS_UPDATE_DONE"
@@ -13291,7 +13270,7 @@ msgstr "Отключённые инструменты MCP"
 
 #, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_MCP_DISALLOWED_TOOLS_HELP"
-msgid "MCP tools that members of this group may NOT use. Important: access is granted if ANY of a user\'s groups allows a tool. A tool is only blocked for a user when EVERY group they belong to disables it. This is the opposite of Joomla\'s \"deny wins\" logic. The globally disabled tools list in System Configuration always takes precedence."
+msgid "MCP tools that members of this group may NOT use. Important: access is granted if ANY of a user\'s groups allows a tool. A tool is only blocked for a user when EVERY group they belong to disables it. This is the opposite of Joomla\'s “deny wins” logic. The globally disabled tools list in System Configuration always takes precedence."
 msgstr "Инструменты MCP, которые участники этой группы НЕ могут использовать. Важно: доступ предоставляется, если хотя бы одна из групп пользователя разрешает инструмент. Инструмент блокируется для пользователя только тогда, когда КАЖДАЯ группа, к которой он принадлежит, его отключает. Это противоположно логике Joomla \"запрет побеждает\". Список глобально отключённых инструментов в системной конфигурации всегда имеет приоритет."
 
 #, phpformat
@@ -13303,3 +13282,98 @@ msgstr "Фильтр по действию"
 msgctxt "PANOPTICON_REPORTS_LBL_SITE_ACTION"
 msgid "Site action"
 msgstr "Действие сайта"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_LOW"
+msgid "Low"
+msgstr "Низкий"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_MEDIUM"
+msgid "Medium"
+msgstr "Средний"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_HIGH"
+msgid "High"
+msgstr "Высокий"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_CRITICAL"
+msgid "Critical"
+msgstr "Критический"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_BADGE"
+msgid "Security: %s"
+msgstr "Безопасность: %s"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_NONE"
+msgid "None (no action based on security)"
+msgstr "Нет (никаких действий на основе безопасности)"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_LOW"
+msgid "Low or higher"
+msgstr "Низкий или выше"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_MEDIUM"
+msgid "Medium or higher"
+msgstr "Средний или выше"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_HIGH"
+msgid "High and Critical"
+msgstr "Высокий и критический"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_CRITICAL"
+msgid "Critical"
+msgstr "Критический"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ALL"
+msgid "Any (regardless of security level)"
+msgstr "Любой (независимо от уровня безопасности)"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_LOW"
+msgid "Low or higher"
+msgstr "Низкий или выше"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_MEDIUM"
+msgid "Medium or higher"
+msgstr "Средний или выше"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_HIGH"
+msgid "High and Critical"
+msgstr "Высокий и критический"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_CRITICAL"
+msgid "Critical"
+msgstr "Критический"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_FILTER"
+msgid "Security level"
+msgstr "Уровень безопасности"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY"
+msgid "Security Update Override"
+msgstr "Переопределение для обновлений безопасности"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY_HELP"
+msgid "Applies to Joomla! extensions only. Installs an extension update automatically when its developer has marked it as a security release at or above this level. This overrides the update preference above, even when it is set to Do nothing. You can override this for any individual extension below, and for any individual extension and site in each site's configuration page."
+msgstr "Применяется только к расширениям Joomla!. Автоматически устанавливает обновление расширения, если разработчик пометил его как обновление безопасности этого уровня или выше. Это переопределяет приведённую выше настройку обновления, даже если выбрано «Ничего не делать». Вы можете переопределить это для каждого отдельного расширения ниже, а также для каждого отдельного расширения и сайта на странице настроек соответствующего сайта."
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_SECURITY_PREFERENCE"
+msgid "Security Override"
+msgstr "Переопределение безопасности"

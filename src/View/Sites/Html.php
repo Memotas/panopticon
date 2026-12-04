@@ -78,6 +78,14 @@ class Html extends DataViewHtml
 
 	protected string $defaultExtUpdatePreference = 'none';
 
+	/**
+	 * Global default security override threshold for extension updates
+	 *
+	 * @var   string
+	 * @since __DEPLOY_VERSION__
+	 */
+	protected string $defaultExtSecurityPreference = 'none';
+
 	protected bool $hasAdminTools = false;
 
 	protected bool $hasAdminToolsPro = false;
@@ -104,6 +112,7 @@ class Html extends DataViewHtml
 		'filter-naughty'     => 'fa-bug',
 		'filter-scheduled'   => 'fa-hourglass-half',
 		'filter-unscheduled' => 'fa-bolt',
+		'filter-security'    => 'fa-shield-halved',
 	];
 
 	/**
@@ -396,6 +405,7 @@ class Html extends DataViewHtml
 		$this->extUpdatePreferences       = $sysConfigModel->getExtensionPreferencesAndMeta($this->item->id);
 		$this->globalExtUpdatePreferences = $sysConfigModel->getExtensionPreferencesAndMeta(null);
 		$this->defaultExtUpdatePreference = $this->container->appConfig->get('tasks_extupdate_install', 'none');
+		$this->defaultExtSecurityPreference = $this->container->appConfig->get('tasks_extupdate_security', 'none');
 
 		$this->connectionError = $this->container->segment->getFlash('site_connection_error');
 		$this->httpCode        = $this->container->segment->getFlash('site_connection_http_code');
@@ -469,6 +479,7 @@ class Html extends DataViewHtml
 			unset($this->extensionFilters['filter-dlid']);
 			unset($this->extensionFilters['filter-naughty']);
 			unset($this->extensionFilters['filter-updatesite']);
+			unset($this->extensionFilters['filter-security']);
 		}
 
 		try

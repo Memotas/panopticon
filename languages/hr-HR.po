@@ -1210,7 +1210,7 @@ msgstr "Nastavak sigurnosnog kopiranja prije ažuriranja web-mjesta %d (%s)"
 
 #, phpformat
 msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_LOG_BACKUP_FAIL"
-msgid "Failed to take a backup before updating site %d (%s); update canceled"
+msgid "Failed to take a backup before updating site %d (%s); update cancelled"
 msgstr "Sigurnosno kopiranje prije ažuriranja web-mjesta %d (%s) nije uspjelo; ažuriranje otkazano"
 
 #, phpformat
@@ -2797,6 +2797,16 @@ msgstr "Dostupno je %d ažuriranja proširenja"
 msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADE_N_1"
 msgid "There is one extension update available"
 msgstr "Dostupno je jedno ažuriranje proširenja"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N"
+msgid "including %d security updates"
+msgstr "uključujući %d sigurnosna ažuriranja"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N_1"
+msgid "including one security update"
+msgstr "uključujući jedno sigurnosno ažuriranje"
 
 #, phpformat
 msgctxt "PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADES_FOUND"
@@ -4825,7 +4835,7 @@ msgstr "Neke Linux distribucije, kao što su RedHat Enterprise Linux i Ubuntu Se
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_PHP_LTS_P2"
-msgid "Please note that this typically requires an additional, often expensive, per-server license. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
+msgid "Please note that this typically requires an additional, often expensive, per-server licence. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
 msgstr "Napominjemo da to obično zahtijeva dodatnu, često skupu, licencu po poslužitelju. Nadalje, neke sigurnosne ispravke koje zahtijevaju promjene u internoj arhitekturi PHP-a ne mogu se primijeniti u ovim starim verzijama PHP-a. Konačno, funkcionalni problemi („greške“) i kompatibilnost s novijim internetskim standardima i najboljim praksama <em>nikada</em> se ne rješavaju."
 
 #, phpformat
@@ -5202,6 +5212,10 @@ msgstr "Dostupna automatska ažuriranja"
 msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_UNSCHEDULED"
 msgid "Manual Updates Available"
 msgstr "Dostupna ručna ažuriranja"
+
+msgctxt "PANOPTICON_SITE_LBL_EXTENSIONS_FILTER_SECURITY"
+msgid "Security Updates Available"
+msgstr "Dostupna sigurnosna ažuriranja"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_BACKUP_HEAD"
@@ -6045,8 +6059,8 @@ msgstr "Komunikacijska knjižnica korištena od PHP-a (cURL) je prijavila sljede
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH2"
-msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your Joomla! site is on - which requires contacting the respective host to help you address."
-msgstr ""
+msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your site is on - which requires contacting the respective host to help you address."
+msgstr "Molimo pogledajte <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">referencu kôdova pogreške cURL knjižnice</a> za više informacija."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_GUZZLE_HEAD"
@@ -6215,8 +6229,8 @@ msgstr "Idite na backend vašeg web-mjesta i kliknite na Sustav, Upravljanje, Pr
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_HEAD"
-msgid "Cannot communicate to the “System - Panopticon Connector for Joomla 3” plugin on your site"
-msgstr ""
+msgid "Cannot communicate with the “System - Panopticon Connector for Joomla 3” plugin on your site"
+msgstr "Nije moguće komunicirati s dodatkom \"System - Panopticon Connector for Joomla 3\" na vašem web-miestu"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_BLAH1"
@@ -6360,7 +6374,7 @@ msgstr "Ne možete pregledavati niti mijenjati Konfiguraciju sustava u Panoptico
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_ERR_USING_ENVIRONMENT"
-msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerized and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
+msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerised and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
 msgstr "Ne možete pregledavati niti mijenjati Konfiguraciju sustava u Panopticonu kada radi u kontejneru i imate postavljenu varijablu okruženja <code>PANOPTICON_USING_ENV</code>."
 
 #, phpformat
@@ -7709,19 +7723,24 @@ msgid "Joomla! Extension Update: Update Found"
 msgstr "Ažuriranje Joomla! proširenja: Pronađeno ažuriranje"
 
 #, phpformat
+msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Joomla! Extension Update: Security Update Found"
+msgstr "Ažuriranje Joomla! proširenja: pronađeno sigurnosno ažuriranje"
+
+#, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSIONS_UPDATE_DONE"
 msgid "Joomla! Extension Update: Autoupdate Results"
 msgstr "Ažuriranje Joomla! proširenja: Rezultati automatskog ažuriranja"
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGIN_UPDATE_FOUND"
-msgid "Wordpress Plugin/Theme Update: Update Found"
-msgstr ""
+msgid "WordPress Plugin/Theme Update: Update Found"
+msgstr "Ažuriranje WordPress dodataka/tema: Pronađeno ažuriranje"
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGINS_UPDATE_DONE"
-msgid "Wordpress Plugin/Theme Update: Autoupdate Results"
-msgstr ""
+msgid "WordPress Plugin/Theme Update: Autoupdate Results"
+msgstr "Ažuriranje WordPress dodataka/tema: Rezultati automatskog ažuriranja"
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_SELFUPDATE_FOUND"
@@ -8230,8 +8249,8 @@ msgstr "Korisničko ime"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_NAME"
-msgid "Full name"
-msgstr ""
+msgid "Full Name"
+msgstr "Puno ime"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_EMAIL"
@@ -8250,8 +8269,8 @@ msgstr "Lozinka"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD2"
-msgid "Password (repeat)"
-msgstr ""
+msgid "Confirm Password"
+msgstr "Potvrdi lozinku"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD_HELP"
@@ -8365,7 +8384,7 @@ msgstr "O programu"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_LICENSE"
-msgid "License"
+msgid "Licence"
 msgstr "Licencija"
 
 #, phpformat
@@ -8385,7 +8404,7 @@ msgstr "Autorska prava &copy; %s Akeeba Ltd"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_PLEASE_READ_LICENSE"
-msgid "For the complete text of the software license, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
+msgid "For the complete text of the software licence, please read the <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> file supplied with the software."
 msgstr "Za cijeli tekst softverske licencije, molimo pročitajte datoteku <a class=\"text-body-tertiary\" href=\"%sLICENSE.txt\">LICENSE.txt</a> priloženu sa softverom."
 
 #, phpformat
@@ -8395,7 +8414,7 @@ msgstr "Uključen softver trećih strana"
 
 #, phpformat
 msgctxt "PANOPTICON_ABOUT_LBL_3PD_SOFTWARE_ABOUT"
-msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive license. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
+msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive licence. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
 msgstr "Softver se ne stvara u vakuumu. Gradimo na radu drugih ljudi i organizacija koji su ljubazno stavili na raspolaganje svoje softverske knjižnice pod dopuštajućom licencijom. U nastavku možete pronaći softver trećih strana koji je uključen u Akeeba Panopticon, brojeve verzija i kontrolne zbroje integriteta — u biti Popis materijala softvera (SBOM) koji vam može biti potreban iz razloga usklađenosti."
 
 #, phpformat
@@ -9090,7 +9109,7 @@ msgstr "<p>Ovo je demonstracijski dodatak višefaktorske autentičnosti za Panop
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE"
-msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customized by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customised by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
 msgstr "<p class=\"alert alert-info\">Poruke koje se pojavljuju iznad i ispod područja za kod mogu se prilagoditi prepisivanjem jezičnih nizova <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> i <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
 
 #, phpformat
@@ -9105,7 +9124,7 @@ msgstr "<p>Unesite lozinku ispod. Ova lozinka bit će potrebna za unos nakon pri
 
 #, phpformat
 msgctxt "PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE"
-msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customized by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
+msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customised by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
 msgstr "<p class=\"alert alert-info\">Poruke koje se pojavljuju iznad i ispod područja za postavljanje mogu se prilagoditi prepisivanjem jezičnih nizova <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> i <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
 
 #, phpformat
@@ -10289,6 +10308,11 @@ msgid "Installed software update"
 msgstr "Instalirana je nadogradnja programa"
 
 #, phpformat
+msgctxt "PANOPTICON_REPORTS_LBL_EXT_UPDATE_SECURITY_INSTALLED"
+msgid "Security release, level %s"
+msgstr "Sigurnosno izdanje, razina %s"
+
+#, phpformat
 msgctxt "PANOPTICON_REPORTS_EXT_CORE_UPDATE_INSTALLED_FAILURE"
 msgid "Failed to install software update"
 msgstr "Nadogradnja programa nije uspjela"
@@ -10821,30 +10845,18 @@ msgstr "Čišćenje isteklih registracija korisnika"
 #, phpformat
 msgctxt "PANOPTICON_TASKTYPE_EXTENSIONINSTALL"
 msgid "Remote Extension Installation"
-msgstr "Daljinska instalacija proširenja"
+msgstr "Udaljeno instaliranje proširenja"
+
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_ACCURATE_PHP_CLI"
 msgid "Accurate PHP-CLI path"
-msgstr "Ruta exacta de PHP-CLI"
+msgstr "Precizna putanja PHP-CLI"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_ACCURATE_PHP_CLI_HELP"
 msgid "Enable to have Akeeba Panopticon try to detect the accurate PHP-CLI path on your server. Disable if your server does not allow you to do that, locking your IP address out of your site for several minutes to hours when this happens (for example IONOS)."
-msgstr "Active esta opción para que Akeeba Panopticon intente detectar la ruta exacta de PHP-CLI en su servidor."
-#, phpformat
-msgctxt "PANOPTICON_TASKTYPE_CORECHECKSUMS"
-msgid "Core File Integrity Check"
-msgstr "Provjera integriteta datoteka jezgre"
+msgstr "Omogućite da Akeeba Panopticon pokuša otkriti preciznu PHP-CLI putanju na vašem poslužitelju. Onemogućite ako vaš poslužitelj to ne dopušta."
 
-#, phpformat
-msgctxt "PANOPTICON_TASKTYPE_REGISTRATIONCLEANUP"
-msgid "Clean up expired user registrations"
-msgstr "Čišćenje isteklih registracija korisnika"
-
-#, phpformat
-msgctxt "PANOPTICON_TASKTYPE_EXTENSIONINSTALL"
-msgid "Remote Extension Installation"
-msgstr "Daljinska instalacija proširenja"
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIPS"
 msgid "Tips to connect Akeeba Panopticon to Akeeba Backup Professional"
@@ -10853,7 +10865,8 @@ msgstr "Savjeti za spajanje Akeeba Panopticona na Akeeba Backup Professional"
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_1"
 msgid "Make sure that you have installed and enabled the Akeeba Backup Professional component, and the Web Services - Akeeba Backup plugin on your site. Akeeba Backup Core <em>is not</em> compatible with Akeeba Panopticon."
-msgstr "Provjerite jeste li instalirali i omogućili Akeeba Backup Professional komponentu i Web Services - Akeeba Backup dodatak na vašem web-miestu. Akeeba Backup Core <em>nije</em> kompatibilan s Akeeba Panopticonom."
+msgstr "Provjerite jeste li instalirali i omogućili komponentu Akeeba Backup Professional te priključak Web Services - Akeeba Backup na svojem web-mjestu. Akeeba Backup Core <em>nije</em> kompatibilan s Akeeba Panopticon."
+
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_1_WP"
 msgid "Make sure that you have installed and enabled the Akeeba Backup Professional plugin on your site. Akeeba Backup Core <em>is not</em> compatible with Akeeba Panopticon."
@@ -10923,6 +10936,7 @@ msgstr "Pokreni provjeru"
 msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_SCHEDULE"
 msgid "Schedule"
 msgstr "Zakaži"
+
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_HEAD"
 msgid "The WordPress JSON API application is blocked (HTTP error 403)"
@@ -11049,14 +11063,10 @@ msgid "Please check your installed plugins. Kindly note that no, Admin Tools Pro
 msgstr "Provjerite vaše instalirane dodatke. Napominjemo da Admin Tools Professional za WordPress <em>ne</em> ometa Panopticon API aplikaciju."
 
 #, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH2"
-msgid "Please consult the <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">cURL library error code reference</a> for more information about the error. In most cases the problem is a network or server configuration issue - either the server you have installed Panopticon on, or the server your site is on - which requires contacting the respective host to help you address."
-msgstr "Molimo pogledajte <a href=\"https://curl.se/libcurl/c/libcurl-errors.html\" target=\"_blank\">referencu kôdova pogreške cURL knjižnice</a> za više informacija."
-
-#, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH3"
 msgid "In rare circumstances the problem may be caused by a third party plugin –especially security, cache, and SEO plugins– or an external CDN, proxy, or firewall which may modify or redirect the API request, even if they are not supposed to do so."
-msgstr "U rijetkim slučajevima problem može biti uzrokovan dodatkom treće strane - posebno sigurnosnim, predmemoriji i SEO dodacima - ili vanjskim CDN-om, proxy-jem ili vatrozidom."
+msgstr "U rijetkim okolnostima problem može biti uzrokovan priključkom treće strane – posebno sigurnosnim, predmemorije i SEO priključcima – ili vanjskim CDN-om, proxyjem ili vatrozidom koji mogu promijeniti ili preusmjeriti API zahtjev, čak i ako to ne bi trebali."
+
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPCONNECTOR_HEAD"
 msgid "The Akeeba Panopticon Connector for WordPress plugin is not enabled on your site"
@@ -11081,11 +11091,6 @@ msgstr "Jeste li instalirali Akeeba Panopticon Connector za WordPress dodatak na
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPCONNECTOR_CHECK2"
 msgid "Go to wp-admin, Plugins. Is the “Akeeba Panopticon Connector for WordPress” plugin installed <em>and</em> activated?"
 msgstr "Idite na wp-admin, Dodaci. Je li \"Akeeba Panopticon Connector for WordPress\" dodatak instaliran <em>i</em> aktiviran?"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_HEAD"
-msgid "Cannot communicate with the “System - Panopticon Connector for Joomla 3” plugin on your site"
-msgstr "Nije moguće komunicirati s dodatkom \"System - Panopticon Connector for Joomla 3\" na vašem web-miestu"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_WP_HEAD"
@@ -11115,16 +11120,7 @@ msgstr "Prijava pristupnim ključem"
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_PWRESET"
 msgid "Self-service Password Reset"
-msgstr "Samoposlužno resetiranje lozinke"
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_ACCURATE_PHP_CLI"
-msgid "Accurate PHP-CLI path"
-msgstr "Precizna putanja PHP-CLI"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_ACCURATE_PHP_CLI_HELP"
-msgid "Enable to have Akeeba Panopticon try to detect the accurate PHP-CLI path on your server. Disable if your server does not allow you to do that, locking your IP address out of your site for several minutes to hours when this happens (for example IONOS)."
-msgstr "Omogućite da Akeeba Panopticon pokuša otkriti preciznu PHP-CLI putanju na vašem poslužitelju. Onemogućite ako vaš poslužitelj to ne dopušta."
+msgstr "Samostalna obnova lozinke"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN"
@@ -11159,7 +11155,8 @@ msgstr "Prisili prijavu pristupnim ključem za Superuporabnike"
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_FORCE_ADMIN"
 msgid "Force passkey login for Administrators"
-msgstr "Prisili prijavu pristupnim ključem za Administratore"
+msgstr "Prisili prijavu putem ključa za administratore"
+
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET"
 msgid "Allow self-service password reset"
@@ -11368,16 +11365,7 @@ msgstr "hCaptcha tajni ključ"
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CAPTCHA_HCAPTCHA_SECRET_KEY_HELP"
 msgid "Enter the secret key from your hCaptcha dashboard."
-msgstr "Unesite tajni ključ iz vaše hCaptcha nadzorne ploče."
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGIN_UPDATE_FOUND"
-msgid "WordPress Plugin/Theme Update: Update Found"
-msgstr "Ažuriranje WordPress dodataka/tema: Pronađeno ažuriranje"
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_PLUGINS_UPDATE_DONE"
-msgid "WordPress Plugin/Theme Update: Autoupdate Results"
-msgstr "Ažuriranje WordPress dodataka/tema: Rezultati automatskog ažuriranja"
+msgstr "Unesite tajni ključ s vašeg hCaptcha nadzornog zaslona."
 
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_CORE_CHECKSUMS_FOUND"
@@ -11417,7 +11405,8 @@ msgstr "Registracija: Račun istekao"
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_INSTALL_SUMMARY"
 msgid "Remote Extension Installation: Summary"
-msgstr "Daljinska instalacija proširenja: Sažetak"
+msgstr "Udaljeno instaliranje proširenja: Sažetak"
+
 #, phpformat
 msgctxt "PANOPTICON_USERS_ERR_PASSWORD_BANNED"
 msgid "The password you entered is in a list of commonly used passwords. Please choose a different password."
@@ -11432,16 +11421,6 @@ msgstr "Lozinka je prekratka. Molimo koristite najmanje 12 znakova."
 msgctxt "PANOPTICON_USERS_ERR_PASSWORD_WEAK"
 msgid "The password is too easy to guess. Please use a more complex password with a mix of letters, numbers, and symbols."
 msgstr "Lozinka je previše jednostavna za pogoditi. Molimo koristite složeniju lozinku s kombinacijom slova, brojeva i simbola."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_FIELD_NAME"
-msgid "Full Name"
-msgstr "Puno ime"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD2"
-msgid "Confirm Password"
-msgstr "Potvrdi lozinku"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSKEY_LOGIN_NO_PASSWORD"
@@ -11592,6 +11571,7 @@ msgstr "Aktiviraj račun"
 msgctxt "PANOPTICON_USERS_LBL_ACTIVATE_SUCCESS"
 msgid "Your account has been activated. You can now log in."
 msgstr "Vaš račun je aktiviran. Sada se možete prijaviti."
+
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_ACTIVATE_FAILED"
 msgid "Activation failed. Please check your username, password, and token."
@@ -11601,6 +11581,7 @@ msgstr "Aktivacija nije uspjela. Molimo provjerite vaše korisničko ime, lozink
 msgctxt "PANOPTICON_USERS_LBL_ACTIVATE_EXPIRED"
 msgid "Your registration has expired. Please register again."
 msgstr "Vaša registracija je istekla. Molimo registrirajte se ponovo."
+
 #, phpformat
 msgctxt "PANOPTICON_CHECKSUMTASKS_TITLE"
 msgid "Core File Integrity Check Schedules"
@@ -11750,6 +11731,7 @@ msgstr "Otkriveno %d izmijenjenih datoteka jezgre"
 msgctxt "PANOPTICON_CORECHECKSUMS_LBL_FILE_PATH"
 msgid "File Path"
 msgstr "Putanja datoteke"
+
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONINSTALL_TITLE"
 msgid "Install Extension"
@@ -11809,6 +11791,7 @@ msgstr "CMS"
 msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_CMS_VERSION"
 msgid "CMS Version"
 msgstr "Verzija CMS-a"
+
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_PHP_VERSION"
 msgid "PHP Version"
@@ -11988,66 +11971,6 @@ msgstr "Odabrana paketna datoteka prevelika je za slanje. Premašuje ograničenj
 msgctxt "PANOPTICON_EXTENSIONINSTALL_TABLE_COMMENT"
 msgid "Table of selected sites for extension installation"
 msgstr "Tablica odabranih web-mjesta za instalaciju proširenja"
-
-#, phpformat
-msgctxt "PANOPTICON_TASKTYPE_EXTENSIONINSTALL"
-msgid "Remote Extension Installation"
-msgstr "Udaljeno instaliranje proširenja"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_TIP_1"
-msgid "Make sure that you have installed and enabled the Akeeba Backup Professional component, and the Web Services - Akeeba Backup plugin on your site. Akeeba Backup Core <em>is not</em> compatible with Akeeba Panopticon."
-msgstr "Provjerite jeste li instalirali i omogućili komponentu Akeeba Backup Professional te priključak Web Services - Akeeba Backup na svojem web-mjestu. Akeeba Backup Core <em>nije</em> kompatibilan s Akeeba Panopticon."
-
-#, phpformat
-msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_SCHEDULE"
-msgid "Schedule"
-msgstr "Zakaži"
-
-#, phpformat
-msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_CURL_BLAH3"
-msgid "In rare circumstances the problem may be caused by a third party plugin –especially security, cache, and SEO plugins– or an external CDN, proxy, or firewall which may modify or redirect the API request, even if they are not supposed to do so."
-msgstr "U rijetkim okolnostima problem može biti uzrokovan priključkom treće strane – posebno sigurnosnim, predmemorije i SEO priključcima – ili vanjskim CDN-om, proxyjem ili vatrozidom koji mogu promijeniti ili preusmjeriti API zahtjev, čak i ako to ne bi trebali."
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_PWRESET"
-msgid "Self-service Password Reset"
-msgstr "Samostalna obnova lozinke"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_FORCE_ADMIN"
-msgid "Force passkey login for Administrators"
-msgstr "Prisili prijavu putem ključa za administratore"
-
-#, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CAPTCHA_HCAPTCHA_SECRET_KEY_HELP"
-msgid "Enter the secret key from your hCaptcha dashboard."
-msgstr "Unesite tajni ključ s vašeg hCaptcha nadzornog zaslona."
-
-#, phpformat
-msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_INSTALL_SUMMARY"
-msgid "Remote Extension Installation: Summary"
-msgstr "Udaljeno instaliranje proširenja: Sažetak"
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_ACTIVATE_SUCCESS"
-msgid "Your account has been activated. You can now log in."
-msgstr "Vaš račun je aktiviran. Sada se možete prijaviti."
-
-#, phpformat
-msgctxt "PANOPTICON_USERS_LBL_ACTIVATE_EXPIRED"
-msgid "Your registration has expired. Please register again."
-msgstr "Vaša registracija je istekla. Molimo registrirajte se ponovo."
-
-#, phpformat
-msgctxt "PANOPTICON_CORECHECKSUMS_LBL_FILE_PATH"
-msgid "File Path"
-msgstr "Putanja datoteke"
-
-#, phpformat
-msgctxt "PANOPTICON_EXTENSIONINSTALL_LBL_CMS_VERSION"
-msgid "CMS Version"
-msgstr "Verzija CMS-a"
 
 #, phpformat
 msgctxt "PANOPTICON_REPORTS_LBL_CORECHECKSUMS_SUCCESS"
@@ -12570,6 +12493,11 @@ msgid "Extension Update Available"
 msgstr "Dostupno ažuriranje proširenja"
 
 #, phpformat
+msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "Security Update Available"
+msgstr "Dostupno sigurnosno ažuriranje"
+
+#, phpformat
 msgctxt "PANOPTICON_WEBPUSH_TITLE_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions Updated"
 msgstr "Proširenja ažurirana"
@@ -12668,6 +12596,11 @@ msgstr "Ažuriranje WordPressa nije uspjelo na [SITE_NAME]."
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_UPDATE_FOUND"
 msgid "An extension update is available for [SITE_NAME]."
 msgstr "Ažuriranje proširenja je dostupno za [SITE_NAME]."
+
+#, phpformat
+msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_SECURITY_UPDATE_FOUND"
+msgid "A security update ([SECURITY_LEVEL]) of [EXTENSION_NAME] is available for [SITE_NAME]."
+msgstr "Za [SITE_NAME] dostupno je sigurnosno ažuriranje ([SECURITY_LEVEL]) proširenja [EXTENSION_NAME]."
 
 #, phpformat
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSIONS_UPDATE_DONE"
@@ -13331,7 +13264,7 @@ msgstr "Onemogućeni MCP alati"
 
 #, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_MCP_DISALLOWED_TOOLS_HELP"
-msgid "MCP tools that members of this group may NOT use. Important: access is granted if ANY of a user's groups allows a tool. A tool is only blocked for a user when EVERY group they belong to disables it. This is the opposite of Joomla's \"deny wins\" logic. The globally disabled tools list in System Configuration always takes precedence."
+msgid "MCP tools that members of this group may NOT use. Important: access is granted if ANY of a user\'s groups allows a tool. A tool is only blocked for a user when EVERY group they belong to disables it. This is the opposite of Joomla\'s “deny wins” logic. The globally disabled tools list in System Configuration always takes precedence."
 msgstr "MCP alati koje članovi ove grupe NE smiju koristiti. Važno: pristup se odobrava ako BILO KOJA od korisnikovih grupa dopušta alat. Alat je blokiran za korisnika samo kada ga onemogućuju SVE grupe kojima pripada. Ovo je suprotno od Joomline logike \"zabrana pobjeđuje\". Popis globalno onemogućenih alata u Sistemskoj konfiguraciji uvijek ima prednost."
 
 
@@ -13344,3 +13277,98 @@ msgstr "Filtriraj prema radnji"
 msgctxt "PANOPTICON_REPORTS_LBL_SITE_ACTION"
 msgid "Site action"
 msgstr "Radnja web-mjesta"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_LOW"
+msgid "Low"
+msgstr "Niska"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_MEDIUM"
+msgid "Medium"
+msgstr "Srednja"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_HIGH"
+msgid "High"
+msgstr "Visoka"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_CRITICAL"
+msgid "Critical"
+msgstr "Kritična"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_BADGE"
+msgid "Security: %s"
+msgstr "Sigurnost: %s"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_NONE"
+msgid "None (no action based on security)"
+msgstr "Nema (nikakva radnja na temelju sigurnosti)"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_LOW"
+msgid "Low or higher"
+msgstr "Niska ili viša"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_MEDIUM"
+msgid "Medium or higher"
+msgstr "Srednja ili viša"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_HIGH"
+msgid "High and Critical"
+msgstr "Visoka i kritična"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_PREF_CRITICAL"
+msgid "Critical"
+msgstr "Kritična"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_ALL"
+msgid "Any (regardless of security level)"
+msgstr "Bilo koja (bez obzira na razinu sigurnosti)"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_LOW"
+msgid "Low or higher"
+msgstr "Niska ili viša"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_MEDIUM"
+msgid "Medium or higher"
+msgstr "Srednja ili viša"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_HIGH"
+msgid "High and Critical"
+msgstr "Visoka i kritična"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_OPT_FILTER_CRITICAL"
+msgid "Critical"
+msgstr "Kritična"
+
+#, phpformat
+msgctxt "PANOPTICON_EXTSECURITY_LBL_FILTER"
+msgid "Security level"
+msgstr "Razina sigurnosti"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY"
+msgid "Security Update Override"
+msgstr "Nadjačavanje sigurnosnih ažuriranja"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_SECURITY_HELP"
+msgid "Applies to Joomla! extensions only. Installs an extension update automatically when its developer has marked it as a security release at or above this level. This overrides the update preference above, even when it is set to Do nothing. You can override this for any individual extension below, and for any individual extension and site in each site's configuration page."
+msgstr "Odnosi se samo na Joomla! ekstenzije. Automatski instalira ažuriranje ekstenzije kada ga je programer označio kao sigurnosno izdanje na ovoj razini ili višoj. Ovo nadjačava gornju postavku ažuriranja, čak i ako je postavljena na Ne radi ništa. Možete ga nadjačati za svaku pojedinu ekstenziju u nastavku te za svaku pojedinu ekstenziju i web-mjesto na stranici konfiguracije pojedinog web-mjesta."
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_SECURITY_PREFERENCE"
+msgid "Security Override"
+msgstr "Sigurnosno nadjačavanje"

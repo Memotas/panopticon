@@ -12,12 +12,14 @@ defined('AKEEBA') || die;
 use Akeeba\Panopticon\Model\Groups;
 use Akeeba\Panopticon\Model\Site;
 use Akeeba\Panopticon\View\Trait\AkeebaBackupTooOldTrait;
+use Akeeba\Panopticon\View\Trait\ExtensionUpdateCountsTrait;
 use Awf\Registry\Registry;
 use Awf\Uri\Uri;
 
 class Raw extends \Awf\Mvc\DataView\Raw
 {
 	use AkeebaBackupTooOldTrait;
+	use ExtensionUpdateCountsTrait;
 
 	/**
 	 * The groups currently used in sites.
@@ -155,33 +157,6 @@ class Raw extends \Awf\Mvc\DataView\Raw
 	protected function getExtensions(Registry $config): array
 	{
 		return get_object_vars($config->get('extensions.list', new \stdClass()));
-	}
-
-	/**
-	 * Retrieves the number of extensions that have updates available.
-	 *
-	 * @param   array  $extensions  An array of extension objects.
-	 *
-	 * @return  int  The number of extensions with available updates.
-	 * @since   1.0.6
-	 */
-	protected function getNumberOfExtensionUpdates(array $extensions): int
-	{
-		return array_reduce(
-			$extensions,
-			function (int $carry, object $item): int {
-				$current = $item?->version?->current;
-				$new     = $item?->version?->new;
-
-				if (empty($new))
-				{
-					return $carry;
-				}
-
-				return $carry + ((empty($current) || version_compare($current, $new, 'ge')) ? 0 : 1);
-			},
-			0
-		);
 	}
 
 	/**

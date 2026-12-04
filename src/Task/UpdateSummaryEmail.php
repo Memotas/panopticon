@@ -11,6 +11,7 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Helper\Html2Text;
 use Akeeba\Panopticon\Helper\LanguageListTrait;
+use Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel;
 use Akeeba\Panopticon\Library\Task\AbstractCallback;
 use Akeeba\Panopticon\Library\Task\Attribute\AsTask;
 use Akeeba\Panopticon\Library\Task\Status;
@@ -280,6 +281,7 @@ class UpdateSummaryEmail extends AbstractCallback
 				'author_url' => $item->authorUrl,
 				'current'    => $item->version?->current,
 				'new'        => $item->version?->new,
+				'security'   => ExtensionSecurityLevel::fromExtension($item)?->value,
 			],
 			array_filter(
 				(array) ($siteConfig->get('extensions.list', []) ?: []),

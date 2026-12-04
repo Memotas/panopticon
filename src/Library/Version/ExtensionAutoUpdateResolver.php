@@ -11,6 +11,8 @@ namespace Akeeba\Panopticon\Library\Version;
 
 defined('AKEEBA') || die;
 
+use Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityThreshold;
+
 /**
  * Pure decision helper: should a given extension auto-update?
  *
@@ -22,33 +24,71 @@ defined('AKEEBA') || die;
 abstract class ExtensionAutoUpdateResolver
 {
 	/**
-	 * Decide whether an extension should auto-update, given the applicable preference and the
-	 * installed vs available versions. Pure logic extracted from ExtensionAutoUpdateInfoTrait.
+	 * Decide what to do about an available extension update.
 	 *
-	 * @param   string  $preference   none|major|minor|patch (anything else => false)
-	 * @param   string  $oldVersion   Installed version
-	 * @param   string  $newVersion   Available version
+	 * The security override beats every version preference, including `none`, but only turns a non-install into an
+	 * install. The installed version must still be older than the available one.
+	 *
+	 * @param   string    $versionPreference   none|email|major|minor|patch (anything else => 'none')
+	 * @param   string    $oldVersion          Installed version
+	 * @param   string    $newVersion          Available version
+	 * @param   int|null  $securityLevel       Security level of the update; NULL if not a security release / unknown
+	 * @param   string    $securityPreference  An ExtensionSecurityThreshold value
+	 *
+	 * @return  string  'none' (do nothing) | 'email' (notify only) | 'update' (install)
+	 * @since   __DEPLOY_VERSION__
 	 */
-	public static function willAutoUpdate(string $preference, string $oldVersion, string $newVersion): bool
+	public static function decide(
+		string $versionPreference, string $oldVersion, string $newVersion,
+		?int $securityLevel = null, string $securityPreference = 'none'
+	): string
 	{
-		// Not actually an upgrade => never auto-update.
+		// Not actually an upgrade => never do anything.
 		if ($oldVersion === '' || $newVersion === '' || version_compare($oldVersion, $newVersion, 'ge'))
 		{
-			return false;
+			return 'none';
 		}
 
-		if (!in_array($preference, ['minor', 'patch'], true))
+		if (ExtensionSecurityThreshold::tryFrom($securityPreference)?->isMetBy($securityLevel) ?? false)
 		{
-			return $preference === 'major';
+			return 'update';
 		}
 
-		$vOld = Version::create($oldVersion);
-		$vNew = Version::create($newVersion);
-
-		return match ($preference)
+		switch ($versionPreference)
 		{
-			'minor' => $vOld->major() === $vNew->major(),
-			'patch' => $vOld->versionFamily() === $vNew->versionFamily(),
-		};
+			case 'email':
+				return 'email';
+
+			case 'major':
+				return 'update';
+
+			case 'minor':
+				return Version::create($oldVersion)->major() === Version::create($newVersion)->major()
+					? 'update' : 'email';
+
+			case 'patch':
+				return Version::create($oldVersion)->versionFamily() === Version::create($newVersion)->versionFamily()
+					? 'update' : 'email';
+
+			default:
+				return 'none';
+		}
+	}
+
+	/**
+	 * Decide whether an extension should auto-update (install), given the applicable preferences.
+	 *
+	 * @param   string    $preference          none|major|minor|patch (anything else => false)
+	 * @param   string    $oldVersion          Installed version
+	 * @param   string    $newVersion          Available version
+	 * @param   int|null  $securityLevel       Security level of the update; NULL if not a security release / unknown
+	 * @param   string    $securityPreference  An ExtensionSecurityThreshold value
+	 */
+	public static function willAutoUpdate(
+		string $preference, string $oldVersion, string $newVersion,
+		?int $securityLevel = null, string $securityPreference = 'none'
+	): bool
+	{
+		return self::decide($preference, $oldVersion, $newVersion, $securityLevel, $securityPreference) === 'update';
 	}
 }

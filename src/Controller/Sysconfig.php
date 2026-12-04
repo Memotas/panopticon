@@ -173,6 +173,12 @@ class Sysconfig extends Controller
 
 		$this->getModel()->saveExtensionPreferences($data);
 
+		// Save the extension security update override preferences. The model whitelists the values.
+		$data = $this->input->get('extupdates_security', [], 'raw');
+		$data = is_array($data) ? $data : [];
+
+		$this->getModel()->saveExtensionSecurityPreferences($data);
+
 		$url = ReturnUrl::fromBase64(
 			$urlRedirect ? (string) $urlRedirect : null,
 			$this->container->router->route('index.php')

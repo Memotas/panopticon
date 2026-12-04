@@ -11,6 +11,7 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Library\Cache\CallbackController;
 use Akeeba\Panopticon\Library\Enumerations\CMSType;
+use Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel;
 use Akeeba\Panopticon\Library\Enumerations\JoomlaUpdateRunState;
 use Akeeba\Panopticon\Library\Enumerations\WordPressUpdateRunState;
 use Akeeba\Panopticon\Library\Security\ForbiddenIpRanges;
@@ -971,9 +972,10 @@ class Site extends DataModel
 		$extensions ??= $this->getExtensionsList();
 
 		$ret = (object) [
-			'update' => 0,
-			'key'    => 0,
-			'site'   => 0,
+			'update'   => 0,
+			'security' => 0,
+			'key'      => 0,
+			'site'     => 0,
 		];
 
 		/** @var \Akeeba\Panopticon\Model\Sysconfig $sysConfigModel */
@@ -1015,6 +1017,11 @@ class Site extends DataModel
 			if ($hasUpdate)
 			{
 				$ret->update++;
+
+				if (ExtensionSecurityLevel::fromExtension($item) !== null)
+				{
+					$ret->security++;
+				}
 			}
 		}
 

@@ -357,8 +357,9 @@ defined('AKEEBA') || die;
                                         <span v-if="(site.cms ?? 'joomla') === 'wordpress'">@lang('PANOPTICON_MAIN_DASH_LBL_EXTENSIONS_WP_UPDATE_ERROR')</span>
                                     </span>
 
-                                    <span class="badge text-bg-warning"
-                                          v-bs:tooltip="akeeba.System.Text.plural('PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADE_N', site.extensions)"
+                                    <span class="badge"
+                                          :class="site.extensionsSecurity > 0 ? 'text-bg-danger' : 'text-bg-warning'"
+                                          v-bs:tooltip="akeeba.System.Text.plural('PANOPTICON_MAIN_SITES_LBL_EXT_UPGRADE_N', site.extensions) + (site.extensionsSecurity > 0 ? ', ' + akeeba.System.Text.plural('PANOPTICON_MAIN_SITES_LBL_EXT_SECURITY_UPGRADE_N', site.extensionsSecurity) : '')"
                                     >
                                         <span class="fa fa-fw fa-box-open" aria-hidden="true"></span>
                                         @{{ site.extensions }}
